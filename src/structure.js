@@ -26,6 +26,4 @@ const ADDON_SHOTS = {
   'broadcast-studio': ['overlay-studio', 'overlay-builder', 'phone-remote'], api: ['results'], 'extra-track': ['hardware'],
 };
 const PHONE_SHOTS = { hub: 'phone-hub', live: 'phone-live', control: 'phone-race-control', screen: 'phone-race-screen', results: 'phone-results', checkin: 'phone-signin', team: 'phone-team', remote: 'phone-remote', scrut: 'phone-scrut' };
-// the bundles and what they hold
-const BUNDLES = [['Race Club', ['championship-plus', 'endurance-plus', 'event-manager']], ['Broadcast', ['broadcast-studio', 'screen-studio']], ['Complete', ['championship-plus', 'endurance-plus', 'event-manager-plus', 'broadcast-studio', 'screen-studio', 'api']]];
-module.exports = { PAGES, HOME_ADDONS, CLUB_ADDONS, LANGS, SECTIONS, ADDON_SHOTS, PHONE_SHOTS, BUNDLES };
+module.exports = { PAGES, HOME_ADDONS, CLUB_ADDONS, LANGS, SECTIONS, ADDON_SHOTS, PHONE_SHOTS };
