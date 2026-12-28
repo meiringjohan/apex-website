@@ -218,7 +218,7 @@ module.exports = {
     qa: [
       ['Is Home really free?', 'Yes, with no key and no time limit. You race on one track with 2 to 4 lanes. Championship, Endurance and Stream Overlay are yearly add-ons.'],
       ['How long does a Club licence last?', 'Club is a yearly licence, for 1, 2 or 3 years at a time. The first 30 days are free.'],
-      ['What will it cost?', 'Home is free. The prices of Club and the add-ons are announced at launch, in February 2027.'],
+      ['What will it cost?', 'Home is free. The prices of Club and the add-ons are announced at launch.'],
       ['What happens when my Club licence ends?', 'APEX warns you 30 days before and keeps working for 14 days after. Then you can still see and print everything, but no new race starts until you enter a new key.'],
       ['Can I bring my Race Coordinator data?', 'Yes, with Club. Drivers, teams, cars, the track, race formats, points, rotation tables, seasons and past races with every lap. Trackmate, Race Coordinator AI, Excel and CSV work too, for the lists.'],
       ['Can I share my races with another club?', 'Yes. Save your templates, classes, penalties and championship settings as one file. The other club opens it and picks what to add. Drivers and results are never in it.'],
@@ -230,7 +230,7 @@ module.exports = {
       ['When can I get it?', 'February 2027. Leave your email and we’ll tell you.'],
     ],
   },
-  contact: { title: 'Contact · APEX Race Control', desc: 'Write to APEX Slotcar Systems, or ask to be told when APEX Race Control launches.', h1: 'Talk to us', p: 'Questions, or a club that wants to know more? Write to us.', k: 'Hear about the launch', kp: 'APEX Race Control launches in February 2027. Send us a short email and we’ll tell you when it’s ready.' },
+  contact: { title: 'Contact · APEX Race Control', desc: 'Write to APEX Slotcar Systems, or ask to be told when APEX Race Control launches.', h1: 'Talk to us', p: 'Questions, or a club that wants to know more? Write to us.', k: 'Hear about the launch', kp: 'Send us a short email and we’ll tell you when APEX is ready.' },
   addon: {
     home: 'Add-on for Home',
     club: 'Add-on for Club',

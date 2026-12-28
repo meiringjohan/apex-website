@@ -217,7 +217,7 @@ module.exports = {
     qa: [
       ['¿Home es gratis de verdad?', 'Sí, sin clave y sin límite de tiempo. Corres en una pista de 2 a 4 carriles. Championship, Endurance y Stream Overlay son complementos anuales.'],
       ['¿Cuánto dura una licencia Club?', 'Club es una licencia anual, por 1, 2 o 3 años cada vez. Los primeros 30 días son gratis.'],
-      ['¿Cuánto costará?', 'Home es gratis. Los precios de Club y de los complementos se anunciarán en el lanzamiento, en febrero de 2027.'],
+      ['¿Cuánto costará?', 'Home es gratis. Los precios de Club y de los complementos se anunciarán en el lanzamiento.'],
       ['¿Qué pasa cuando acaba mi licencia Club?', 'APEX te avisa 30 días antes y sigue funcionando 14 días después. Luego puedes ver e imprimir todo, pero no empieza ninguna carrera nueva hasta que pongas una clave nueva.'],
       ['¿Puedo traer mis datos de Race Coordinator?', 'Sí, con Club. Pilotos, equipos, coches, la pista, formatos de carrera, puntos, tablas de rotación, temporadas y carreras pasadas con cada vuelta. Para las listas también sirven Trackmate, Race Coordinator AI, Excel y CSV.'],
       ['¿Puedo compartir mis carreras con otro club?', 'Sí. Guarda tus plantillas, categorías, penalizaciones y ajustes de campeonato en un archivo. El otro club lo abre y elige qué añadir. Nunca lleva pilotos ni resultados.'],
@@ -229,7 +229,7 @@ module.exports = {
       ['¿Cuándo podré tenerlo?', 'En febrero de 2027. Déjanos tu correo y te avisamos.'],
     ],
   },
-  contact: { title: 'Contacto · APEX Race Control', desc: 'Escribe a APEX Slotcar Systems, o pide que te avisemos cuando salga APEX Race Control.', h1: 'Habla con nosotros', p: '¿Preguntas, o un club que quiere saber más? Escríbenos.', k: 'Entérate del lanzamiento', kp: 'APEX Race Control sale en febrero de 2027. Mándanos un correo corto y te diremos cuándo está listo.' },
+  contact: { title: 'Contacto · APEX Race Control', desc: 'Escribe a APEX Slotcar Systems, o pide que te avisemos cuando salga APEX Race Control.', h1: 'Habla con nosotros', p: '¿Preguntas, o un club que quiere saber más? Escríbenos.', k: 'Entérate del lanzamiento', kp: 'Mándanos un correo corto y te diremos cuándo está listo APEX.' },
   addon: {
     home: 'Complemento para Home',
     club: 'Complemento para Club',

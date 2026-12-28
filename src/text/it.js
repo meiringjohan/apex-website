@@ -217,7 +217,7 @@ module.exports = {
     qa: [
       ['Home è davvero gratis?', 'Sì, senza chiave e senza limite di tempo. Corri su una pista da 2 a 4 corsie. Championship, Endurance e Stream Overlay sono moduli annuali.'],
       ['Quanto dura una licenza Club?', 'Club è una licenza annuale, per 1, 2 o 3 anni alla volta. I primi 30 giorni sono gratis.'],
-      ['Quanto costerà?', 'Home è gratis. I prezzi di Club e dei moduli saranno annunciati al lancio, a febbraio 2027.'],
+      ['Quanto costerà?', 'Home è gratis. I prezzi di Club e dei moduli saranno annunciati al lancio.'],
       ['Cosa succede quando scade la licenza Club?', 'APEX ti avvisa 30 giorni prima e continua a funzionare per 14 giorni dopo. Poi puoi ancora vedere e stampare tutto, ma non parte nessuna nuova gara finché non inserisci una nuova chiave.'],
       ['Posso portare i miei dati di Race Coordinator?', 'Sì, con Club. Piloti, squadre, auto, la pista, formati di gara, punti, tabelle di rotazione, stagioni e gare passate con ogni giro. Per gli elenchi vanno bene anche Trackmate, Race Coordinator AI, Excel e CSV.'],
       ['Posso condividere le mie gare con un altro club?', 'Sì. Salva modelli, categorie, penalità e impostazioni dei campionati in un file. L’altro club lo apre e sceglie cosa aggiungere. Non contiene mai piloti né risultati.'],
@@ -229,7 +229,7 @@ module.exports = {
       ['Quando potrò averlo?', 'A febbraio 2027. Lasciaci la tua email e ti avvisiamo.'],
     ],
   },
-  contact: { title: 'Contatti · APEX Race Control', desc: 'Scrivi ad APEX Slotcar Systems, o chiedi di essere avvisato quando esce APEX Race Control.', h1: 'Parla con noi', p: 'Domande, o un club che vuole saperne di più? Scrivici.', k: 'Notizie sul lancio', kp: 'APEX Race Control esce a febbraio 2027. Mandaci una breve email e ti diremo quando è pronto.' },
+  contact: { title: 'Contatti · APEX Race Control', desc: 'Scrivi ad APEX Slotcar Systems, o chiedi di essere avvisato quando esce APEX Race Control.', h1: 'Parla con noi', p: 'Domande, o un club che vuole saperne di più? Scrivici.', k: 'Notizie sul lancio', kp: 'Mandaci una breve email e ti diremo quando APEX è pronto.' },
   addon: {
     home: 'Modulo per Home',
     club: 'Modulo per Club',

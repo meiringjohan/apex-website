@@ -217,7 +217,7 @@ module.exports = {
     qa: [
       ['Home est-il vraiment gratuit ?', 'Oui, sans clé et sans limite de durée. Vous courez sur un circuit de 2 à 4 pistes. Championship, Endurance et Stream Overlay sont des modules annuels.'],
       ['Combien de temps dure une licence Club ?', 'Club est une licence annuelle, pour 1, 2 ou 3 ans à la fois. Les 30 premiers jours sont gratuits.'],
-      ['Combien cela coûtera-t-il ?', 'Home est gratuit. Les prix de Club et des modules seront annoncés au lancement, en février 2027.'],
+      ['Combien cela coûtera-t-il ?', 'Home est gratuit. Les prix de Club et des modules seront annoncés au lancement.'],
       ['Que se passe-t-il quand ma licence Club se termine ?', 'APEX vous avertit 30 jours avant et continue de fonctionner 14 jours après. Ensuite, vous pouvez toujours tout voir et imprimer, mais aucune nouvelle course ne démarre avant la saisie d’une nouvelle clé.'],
       ['Puis-je apporter mes données Race Coordinator ?', 'Oui, avec Club. Pilotes, équipes, voitures, circuit, formats de course, points, tables de rotation, saisons et courses passées avec chaque tour. Pour les listes, Trackmate, Race Coordinator AI, Excel et CSV fonctionnent aussi.'],
       ['Puis-je partager mes courses avec un autre club ?', 'Oui. Enregistrez vos modèles, catégories, pénalités et réglages de championnat dans un fichier. L’autre club l’ouvre et choisit ce qu’il ajoute. Il ne contient jamais ni pilotes ni résultats.'],
@@ -229,7 +229,7 @@ module.exports = {
       ['Quand sera-t-il disponible ?', 'En février 2027. Laissez-nous votre e-mail et nous vous préviendrons.'],
     ],
   },
-  contact: { title: 'Contact · APEX Race Control', desc: 'Écrivez à APEX Slotcar Systems, ou demandez à être prévenu de la sortie d’APEX Race Control.', h1: 'Parlez-nous', p: 'Des questions, ou un club qui veut en savoir plus ? Écrivez-nous.', k: 'Être prévenu de la sortie', kp: 'APEX Race Control sort en février 2027. Envoyez-nous un court e-mail et nous vous dirons quand il est prêt.' },
+  contact: { title: 'Contact · APEX Race Control', desc: 'Écrivez à APEX Slotcar Systems, ou demandez à être prévenu de la sortie d’APEX Race Control.', h1: 'Parlez-nous', p: 'Des questions, ou un club qui veut en savoir plus ? Écrivez-nous.', k: 'Être prévenu de la sortie', kp: 'Envoyez-nous un court e-mail et nous vous dirons quand APEX est prêt.' },
   addon: {
     home: 'Module pour Home',
     club: 'Module pour Club',

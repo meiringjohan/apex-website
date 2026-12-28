@@ -217,7 +217,7 @@ module.exports = {
     qa: [
       ['Ist Home wirklich kostenlos?', 'Ja, ohne Schlüssel und ohne Zeitlimit. Du fährst auf einer Bahn mit 2 bis 4 Spuren. Championship, Endurance und Stream Overlay sind Jahresmodule.'],
       ['Wie lange gilt eine Club-Lizenz?', 'Club ist eine Jahreslizenz, für jeweils 1, 2 oder 3 Jahre. Die ersten 30 Tage sind kostenlos.'],
-      ['Was wird es kosten?', 'Home ist kostenlos. Die Preise für Club und die Module werden zum Start im Februar 2027 bekannt gegeben.'],
+      ['Was wird es kosten?', 'Home ist kostenlos. Die Preise für Club und die Module werden zum Start bekannt gegeben.'],
       ['Was passiert, wenn meine Club-Lizenz endet?', 'APEX warnt dich 30 Tage vorher und läuft danach noch 14 Tage weiter. Dann kannst du alles noch ansehen und drucken, aber kein neues Rennen startet, bis du einen neuen Schlüssel eingibst.'],
       ['Kann ich meine Daten aus Race Coordinator mitbringen?', 'Ja, mit Club. Fahrer, Teams, Autos, die Bahn, Rennformate, Punkte, Rotationstabellen, Saisons und frühere Rennen mit jeder Runde. Für die Listen gehen auch Trackmate, Race Coordinator AI, Excel und CSV.'],
       ['Kann ich meine Rennen mit einem anderen Club teilen?', 'Ja. Speichere Vorlagen, Klassen, Strafen und Meisterschaftseinstellungen als eine Datei. Der andere Club öffnet sie und wählt aus, was er übernimmt. Fahrer und Ergebnisse sind nie darin.'],
@@ -229,7 +229,7 @@ module.exports = {
       ['Wann kann ich es haben?', 'Im Februar 2027. Lass uns deine E-Mail da, dann melden wir uns.'],
     ],
   },
-  contact: { title: 'Kontakt · APEX Race Control', desc: 'Schreib an APEX Slotcar Systems oder lass dir Bescheid geben, wenn APEX Race Control erscheint.', h1: 'Sprich mit uns', p: 'Fragen, oder ein Club, der mehr wissen will? Schreib uns.', k: 'Erfahre vom Start', kp: 'APEX Race Control erscheint im Februar 2027. Schick uns eine kurze E-Mail, und wir sagen dir, wenn es so weit ist.' },
+  contact: { title: 'Kontakt · APEX Race Control', desc: 'Schreib an APEX Slotcar Systems oder lass dir Bescheid geben, wenn APEX Race Control erscheint.', h1: 'Sprich mit uns', p: 'Fragen, oder ein Club, der mehr wissen will? Schreib uns.', k: 'Erfahre vom Start', kp: 'Schick uns eine kurze E-Mail, und wir sagen dir, wenn APEX fertig ist.' },
   addon: {
     home: 'Modul für Home',
     club: 'Modul für Club',

@@ -217,7 +217,7 @@ module.exports = {
     qa: [
       ['Is Home echt gratis?', 'Ja, zonder sleutel en zonder tijdslimiet. Je racet op één baan met 2 tot 4 sporen. Championship, Endurance en Stream Overlay zijn jaarmodules.'],
       ['Hoe lang loopt een Club-licentie?', 'Club is een jaarlicentie, voor telkens 1, 2 of 3 jaar. De eerste 30 dagen zijn gratis.'],
-      ['Wat gaat het kosten?', 'Home is gratis. De prijzen van Club en de modules worden bekendgemaakt bij de lancering, in februari 2027.'],
+      ['Wat gaat het kosten?', 'Home is gratis. De prijzen van Club en de modules worden bekendgemaakt bij de lancering.'],
       ['Wat gebeurt er als mijn Club-licentie afloopt?', 'APEX waarschuwt je 30 dagen ervoor en blijft daarna nog 14 dagen werken. Dan kun je alles nog bekijken en printen, maar er start geen nieuwe race tot je een nieuwe sleutel invoert.'],
       ['Kan ik mijn gegevens uit Race Coordinator meenemen?', 'Ja, met Club. Rijders, teams, auto’s, de baan, raceformats, punten, rotatietabellen, seizoenen en eerdere races met elke ronde. Voor de lijsten werken Trackmate, Race Coordinator AI, Excel en CSV ook.'],
       ['Kan ik mijn races delen met een andere club?', 'Ja. Bewaar je sjablonen, klassen, straffen en kampioenschapsinstellingen als één bestand. De andere club opent het en kiest wat ze overneemt. Rijders en uitslagen zitten er nooit in.'],
@@ -229,7 +229,7 @@ module.exports = {
       ['Wanneer kan ik het krijgen?', 'In februari 2027. Laat je e-mail achter en we laten het je weten.'],
     ],
   },
-  contact: { title: 'Contact · APEX Race Control', desc: 'Schrijf naar APEX Slotcar Systems, of vraag om bericht als APEX Race Control verschijnt.', h1: 'Praat met ons', p: 'Vragen, of een club die meer wil weten? Schrijf ons.', k: 'Hoor over de lancering', kp: 'APEX Race Control verschijnt in februari 2027. Stuur ons een korte e-mail en we laten het weten als het klaar is.' },
+  contact: { title: 'Contact · APEX Race Control', desc: 'Schrijf naar APEX Slotcar Systems, of vraag om bericht als APEX Race Control verschijnt.', h1: 'Praat met ons', p: 'Vragen, of een club die meer wil weten? Schrijf ons.', k: 'Hoor over de lancering', kp: 'Stuur ons een korte e-mail en we laten het weten als APEX klaar is.' },
   addon: {
     home: 'Module voor Home',
     club: 'Module voor Club',
