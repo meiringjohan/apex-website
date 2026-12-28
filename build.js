@@ -50,11 +50,10 @@ function page(T, name, addon) {
   const body = addon ? addonPage(cx, addon) : VIEWS[name](cx);
   const title = addon ? `${addName(addon)} · APEX Race Control` : T[name === 'index' ? 'home' : name].title;
   const desc = addon ? A[addon][1] : T[name === 'index' ? 'home' : name].desc;
-  const nav = [['features', ui.features], ['timing', ui.timing], ['screens', ui.screens], ['phone', ui.phone], ['hardware', ui.hardware], ['pricing', ui.pricing]];
+  const nav = [['features', ui.features], ['timing', ui.timing], ['screens', ui.screens], ['phone', ui.phone], ['hardware', ui.hardware], ['packages', ui.packages]];
   const a = (p, t) => `<a href="${link(p + '.html')}"${p === name && !addon ? ' aria-current="page"' : ''}>${t}</a>`;
   const adds = (xs) => xs.map((x) => `<a href="${link(`add-ons/${x}.html`)}"${x === addon ? ' aria-current="page"' : ''}>${addName(x)}</a>`).join('');
   const langs = LANGS.map((x) => `<a href="${toLang(x)}" hreflang="${x}" lang="${x}" data-lang="${x}"${x === l ? ' aria-current="true"' : ''}>${TEXT[x].name}</a>`).join('');
-  const prices = name === 'pricing' || addon;
   return [file, `<!doctype html>
 <html lang="${l}">
 <head>
@@ -71,9 +70,9 @@ ${LANGS.map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).jo
 <link rel="preload" href="${up}fonts/Saira.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var t;try{t=localStorage.getItem('apex-look')}catch(e){}d.dataset.look=t||'auto';d.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'})(document.documentElement)</script>
 <link rel="stylesheet" href="${up}style.css">
-<script src="${up}site.js" defer></script>${prices ? `\n<script src="${up}pricing.js" defer></script>` : ''}
+<script src="${up}site.js" defer></script>
 </head>
-<body${prices ? ` data-free="${plain(ui.free)}" data-per-year="${plain(T.pricing.perYear)}" data-save="${plain(T.pricing.save)}" data-tba="${plain(T.pricing.clubPrice)}" data-zar="${plain(T.pricing.zar)}"` : ''} data-close="${plain(ui.close)}">
+<body data-close="${plain(ui.close)}">
 <a class="skip" href="#main">${ui.skip}</a>
 <div class="suggest" hidden data-suggest='${JSON.stringify(Object.fromEntries(LANGS.filter((x) => x !== l).map((x) => [x, [TEXT[x].ui.suggest, TEXT[x].ui.suggestGo, TEXT[x].ui.close]]))).replace(/'/g, '&#39;')}'></div>
 <header class="top"><div class="wrap bar">
@@ -103,6 +102,7 @@ ${body}
 // ---- the pages
 const split = (text, pic, flip = '') => `<section class="wrap split ${flip}"><div class="words">${text}</div><div class="pics">${pic}</div></section>`;
 const head = (h1, lead, more = '') => `<section class="wrap head"><h1>${h1}</h1><p class="lead">${lead}</p>${more}</section>`;
+const byPhone = (h) => `<section class="wrap tsec"><h2>${h.camH}</h2><p>${h.camP}</p><div class="eds">${[[h.camHomeH, h.camHome], [h.camClubH, h.camClub]].map(([t, l]) => `<article><p class="tag">${h.camTag}</p><h3>${t}</h3>${list(l)}</article>`).join('')}</div></section>`;
 const VIEWS = {
   index({ T, ui, link, shot, keep }) { const h = T.home, dec = (s) => (T.lang === 'en' ? s : s.replace('.', ','));
     const lines = h.iN; const go = (p, t) => `<p><a class="go" href="${link(p)}">${t}</a></p>`;
@@ -118,7 +118,7 @@ ${split(`<h2>${h.rH}</h2><p>${h.rP}</p>`, shot('race-control') + shot('phone-rac
 <section class="wrap band"><div class="words"><h2>${h.pH}</h2><p>${h.pP}</p>${go('phone.html', h.pCta)}</div><div class="phones">${['phone-hub', 'phone-live', 'phone-results', 'phone-signin'].map((n) => shot(n)).join('')}</div></section>
 <section class="wrap band"><div class="words"><h2>${h.sH}</h2><p>${h.sP}</p></div><div class="cards3">${['screen-builder', 'lane-screen', 'overlay-studio'].map((n, i) => { const [t, p] = h.sCards[i].split('|'); return `<article>${shot(n, '', false)}<h3>${t}</h3><p>${p}</p></article>`; }).join('')}</div>${go('screens.html', h.sCta)}</section>
 <section class="wrap split hs"><div class="words"><h2>${h.wH}</h2><p>${h.wP}</p><p class="small">${h.wNote}</p></div>${D.hotspot(T)}</section>
-<section class="wrap band"><h2>${h.eH}</h2><div class="eds"><article><h3>Home</h3><p>${h.eHome}</p></article><article><h3>Club</h3><p>${h.eClub}</p></article></div>${go('pricing.html', h.eCta)}</section>
+<section class="wrap band"><h2>${h.eH}</h2><div class="eds"><article><h3>Home</h3><p>${h.eHome}</p></article><article><h3>Club</h3><p>${h.eClub}</p></article></div>${go('packages.html', h.eCta)}</section>
 <section class="wrap band langs"><h2>${h.lH}</h2><p>${h.lP}</p><p class="lang-row">${LANGS.map((x) => `<span lang="${x}">${TEXT[x].name}</span>`).join('')}</p></section>`; },
 
   features({ T, ui, link, shot, addName }) { const f = T.features;
@@ -143,27 +143,27 @@ ${S.SECTIONS.map((s, i) => { const tags = s.tags.split(' '); return `<section cl
 + split(`<h2>${s.sH}</h2><p>${s.sP}</p><p><a class="go" href="${link('add-ons/stream-overlay.html')}">Stream Overlay</a></p>`, shot('overlay')); },
 
   phone({ T, shot }) { const p = T.phone;
-    return head(p.h1, p.lead) + `<div class="wrap pgrid">${p.blocks.map(([k, h, d, l]) => `<article>${shot(S.PHONE_SHOTS[k], '', false)}<div><h2>${h}</h2><p>${d}</p>${list(l)}</div></article>`).join('')}</div>`; },
+    return head(p.h1, p.lead) + `<div class="wrap pgrid">${p.blocks.map(([k, h, d, l]) => `<article>${shot(S.PHONE_SHOTS[k], '', false)}<div><h2>${h}</h2><p>${d}</p>${list(l)}</div></article>`).join('')}</div>${byPhone(T.hardware)}`; },
 
   hardware({ T, shot }) { const h = T.hardware;
-    return head(h.h1, h.lead) + `<section class="wrap tsec"><h2>${h.lcH}</h2>${table(h.lcCols, h.lcRows)}</section>` + split(`<h2>${h.trH}</h2>${list(h.trL)}`, shot('hardware'))
+    return head(h.h1, h.lead) + `<section class="wrap tsec"><h2>${h.lcH}</h2>${table(h.lcCols, h.lcRows, 'wide')}</section>` + byPhone(h) + split(`<h2>${h.trH}</h2>${list(h.trL)}`, shot('hardware'))
 + `<section class="wrap tsec"><h2>${h.coH}</h2>${table(h.coCols, h.coRows)}<p class="small">${h.coNote}</p></section><section class="wrap split hs"><div class="words"><h2>${h.wiH}</h2><p>${h.wiP}</p></div>${D.hotspot(T)}</section>`; },
 
-  pricing({ T, ui, link, keep, addName }) { const p = T.pricing, m = (k, t) => `<span data-price="${k}" data-term="${t}"></span>`, two = (k, t, y, b) => `${m(k, t)} <small>(<span data-price="${k}" data-term="${t}" data-mode="per_year"></span>)</small>${b ? `<small class="save-line" data-pack="${k}" data-years="${y}"></small>` : ''}`;
-    const row = (a) => { const k = S.priceKey(a); return [`<a href="${link(`add-ons/${a}.html`)}">${addName(a)}</a>`, m(k, '1y'), two(k, '2y', 2), two(k, '3y', 3)]; }, cols = (n) => [n, p.c1, p.c2, p.c3];
-    return head(p.h1, p.lead, `<p class="small">${p.soon}</p><p class="cur" role="group" aria-label="${ui.currency}"><button type="button" data-currency-btn="USD">USD</button><button type="button" data-currency-btn="ZAR">ZAR</button></p>`)
-+ `<section class="wrap eds"><article><h2>Home</h2><p class="price">${ui.free}</p><p>${p.home}</p><p data-price-html="${esc(p.homeAdd)}"></p>${keep()}</article><article><h2>Club</h2><p class="price" data-price="club_base" data-mode="per_year">${p.clubPrice}</p><p><b>${p.trial}</b></p><p>${p.club}</p>${keep()}</article></section>
+  packages({ T, ui, link, keep, addName }) { const p = T.packages, A = T.addon.a;
+    const add = (a) => `<article><h4><a href="${link(`add-ons/${a}.html`)}">${addName(a)}</a></h4><p>${A[a][1]}</p></article>`, pack = ([n, inc]) => `<article><h3>${n}</h3>${list(inc.map((a) => `<a href="${link(`add-ons/${a}.html`)}">${addName(a)}</a>`))}</article>`;
+    return head(p.h1, p.lead, `<p><b>${p.soon}</b></p>`)
++ `<section class="wrap eds"><article><h2>Home</h2><p class="price">${ui.free}</p><p>${p.home}</p><p>${p.homeAdd}</p>${keep()}</article><article><h2>Club</h2><p class="price">${p.atLaunch}</p><p><b>${p.trial}</b></p><p>${p.club}</p>${keep()}</article></section>
+<section class="wrap tsec"><h2>${p.buH}</h2><p>${p.buP}</p><div class="packs">${S.BUNDLES.map(pack).join('')}</div></section>
+<section class="wrap tsec"><h2>${p.addH}</h2><p>${p.addP}</p><h3>${ui.forHome}</h3><div class="packs">${S.HOME_ADDONS.map(add).join('')}</div><h3>${ui.forClub}</h3><div class="packs">${S.CLUB_ADDONS.map(add).join('')}</div></section>
 <section class="wrap tsec"><h2>${p.incH}</h2>${table(['', 'Home', 'Club'], p.rows, 'wide')}</section>
-<section class="wrap tsec"><h2>${p.addH}</h2><h3>${ui.forHome}</h3>${table(cols(''), [...S.HOME_ADDONS.map(row), ['Home Complete', m('home_complete', '1y'), two('home_complete', '2y', 2), two('home_complete', '3y', 3)]], 'money wide')}<h3>${ui.forClub}</h3>${table(cols(''), S.CLUB_ADDONS.map(row), 'money wide')}</section>
-<section class="wrap tsec"><h2>${p.buH}</h2><p>${p.buP}</p>${table(cols(''), S.BUNDLES.map(([n, k, inc]) => [`${n}<small>${inc.map(addName).join(', ')}</small>`, `${m(k, '1y')}<small><span data-separately="${k}"></span> ${p.sep}</small>`, two(k, '2y', 2, 1), two(k, '3y', 3, 1)]), 'money wide')}<p class="small" id="fx-note" hidden></p></section>
 <section class="wrap tsec"><h2>${p.gkH}</h2><dl class="dl">${p.gk.map((x) => { const [a, b] = x.split('|'); return `<div><dt>${a}</dt><dd>${b}</dd></div>`; }).join('')}</dl></section>`; },
 
   faq({ T }) { return head(T.faq.h1, '').replace('<p class="lead"></p>', '') + `<section class="wrap faq">${T.faq.qa.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`; },
   contact({ T, keep }) { const c = T.contact; return head(c.h1, c.p, '<p><a class="btn quiet" href="mailto:info@apexslotcarsystems.co.za">info@apexslotcarsystems.co.za</a></p>') + `<section class="wrap tsec"><h2>${c.k}</h2><p>${c.kp}</p><p>${keep()}</p><p class="small">${T.home.note}</p></section>`; },
 };
-function addonPage({ T, link, shot, keep }, a) { const t = T.addon, [n, one, who, what] = t.a[a], home = S.HOME_ADDONS.includes(a), k = S.priceKey(a);
+function addonPage({ T, link, shot, keep }, a) { const t = T.addon, [n, one, who, what] = t.a[a], home = S.HOME_ADDONS.includes(a);
   return `<section class="wrap head"><p class="tag">${home ? `${t.home} · ${t.inClub}` : t.club}</p><h1>${n}</h1><p class="lead">${one}</p></section>
-<section class="wrap split top0"><div class="words"><h2>${t.does}</h2>${list(what)}<h2>${t.who}</h2><p>${who}</p><p class="price"><span data-price="${k}" data-mode="per_year"></span></p><p class="cta">${keep()}<a class="btn quiet" href="${link('pricing.html')}">${t.back}</a></p></div><div class="pics">${S.ADDON_SHOTS[a].map((x) => shot(x)).join('')}</div></section>`; }
+<section class="wrap split top0"><div class="words"><h2>${t.does}</h2>${list(what)}<h2>${t.who}</h2><p>${who}</p><p><b>${T.packages.atLaunch}</b></p><p class="cta">${keep()}<a class="btn quiet" href="${link('packages.html')}">${t.back}</a></p></div><div class="pics">${S.ADDON_SHOTS[a].map((x) => shot(x)).join('')}</div></section>`; }
 
 // ---- write
 /** A number stays with its unit, and French punctuation with its word. */
@@ -174,6 +174,8 @@ for (const l of LANGS) for (const [n, a] of [...S.PAGES.map((p) => [p]), ...[...
   fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, tidy(html));
   urls.push([l, file]);
 }
+// the old address of the packages page, for links and search engines that still have it
+for (const l of LANGS) fs.writeFileSync(path.join(__dirname, l === 'en' ? '' : l, 'pricing.html'), `<!doctype html>\n<html lang="${l}"><head><meta charset="utf-8"><title>${esc(TEXT[l].packages.title)}</title><link rel="canonical" href="${SITE}/${l === 'en' ? '' : l + '/'}packages.html"><meta http-equiv="refresh" content="0; url=packages.html"></head><body><p><a href="packages.html">${TEXT[l].ui.packages}</a></p></body></html>\n`);
 const at = (l, f) => `${SITE}/${l === 'en' ? '' : l + '/'}${f === 'index.html' ? '' : f}`;
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(([l, f]) => `<url><loc>${at(l, f)}</loc>${LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${at(x, f)}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(__dirname, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

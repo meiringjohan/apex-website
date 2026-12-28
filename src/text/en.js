@@ -3,8 +3,8 @@
 module.exports = {
   lang: 'en', name: 'English',
   ui: {
-    features: 'Features', timing: 'Timing', screens: 'Screens', phone: 'Phone', hardware: 'Hardware', pricing: 'Pricing', addons: 'Add-ons', faq: 'FAQ', contact: 'Contact', home: 'Home page',
-    menu: 'Menu', language: 'Language', look: 'Look', auto: 'Automatic', light: 'Light', dark: 'Dark', currency: 'Currency', close: 'Close', enlarge: 'Enlarge', skip: 'Skip to the content',
+    features: 'Features', timing: 'Timing', screens: 'Screens', phone: 'Phone', hardware: 'Hardware', packages: 'Packages', addons: 'Add-ons', faq: 'FAQ', contact: 'Contact', home: 'Home page',
+    menu: 'Menu', language: 'Language', look: 'Look', auto: 'Automatic', light: 'Light', dark: 'Dark', close: 'Close', enlarge: 'Enlarge', skip: 'Skip to the content',
     keep: 'Keep me posted', all: 'See every feature', free: 'Free', forHome: 'For Home', forClub: 'For Club',
     legal: 'All other product names and trademarks belong to their respective owners. APEX Race Control is not affiliated with or endorsed by them.',
     editions: 'Home and Club editions', suggest: 'This page is also in English.', suggestGo: 'Read it in English',
@@ -113,15 +113,16 @@ module.exports = {
   hardware: {
     title: 'Hardware and lap counters · APEX Race Control', desc: 'Lap counters, computers and track hardware that work with APEX Race Control: APEX lap counter, Trackmate, Race Coordinator Arduino, Raspberry Pi, Windows and Mac.',
     h1: 'Works with what you have', lead: 'APEX is software. You bring the computer, the screen and a lap counter it supports.',
-    lcH: 'Lap counters', lcCols: ['Lap counter', 'What to know'], lcRows: [['APEX lap counter', 'An Arduino Uno. 6 lanes with five start lights, or 8 lanes with one. APEX loads the program over USB.'], ['Trackmate', 'The red, black and blue interfaces.'], ['Race Coordinator Arduino', 'Uno, Nano or Mega, with your own pin wiring. The wiring can come along when you import from Race Coordinator.']],
+    lcH: 'Timing devices', lcCols: ['Device', 'Which ones', 'What to know'], lcRows: [['APEX lap counter', 'Arduino Uno', '6 lanes with five start lights, or 8 lanes with one. APEX loads the program over USB.'], ['Trackmate', 'The red, black (SCL3USB, SCL81) and blue interfaces', 'Up to 8 lanes, with infrared, dead strip or reed sensors. The start lights show on the race screens.'], ['Race Coordinator Arduino', 'Uno, Nano or Mega, with the Race Coordinator 1.0 or Race Coordinator AI program', 'Up to 8 lanes, relays, a track call button and five start lights, with your own pin wiring. The wiring can come along when you import from Race Coordinator.']],
+    camH: 'Coming: timing by phone', camP: 'A phone on a clamp films the line and sees every car cross it. We are testing it now, for iPhone and Android.', camTag: 'Coming', camHomeH: 'Home: a phone times the laps', camHome: ['One iPhone or Android phone at the start/finish line', 'No Arduino and no sensors in the track', 'The phone sends each crossing to APEX over Wi-Fi; the video stays on the phone', 'It can’t switch the track’s power'], camClubH: 'Club: sector times by phone', camClub: ['One or two iPhones or Android phones around the track, for two or three sectors', 'Your lap counter keeps timing every official lap', 'Shows where each driver wins and loses time', 'Planned as an add-on, with nothing to rewire'],
     coH: 'Computers', coCols: ['Edition', 'Runs on'], coRows: [['Home', 'Raspberry Pi 3B+, 4 or 5, a Windows PC, or a Mac with Apple Silicon'], ['Club', 'Raspberry Pi 4 or 5, a Windows PC, or a Mac with Apple Silicon']], coNote: 'The Raspberry Pi image starts straight into APEX.',
     wiH: 'No network? The Pi makes one.', wiP: 'Give the Pi’s own Wi-Fi a name and a password, and phones, tablets and a second screen join it. There is no internet on it, and the race doesn’t need any. It works in Home and in Club, and suits about ten devices at a time.',
     trH: 'On the track', trL: ['2 to 8 lanes, odd numbers too, each with its name and colour', 'Five start lights, or one light and a buzzer', 'A power relay for each lane, or one for the track', 'Track call buttons', 'Infrared, dead strip or reed sensors', 'Test every relay, light and sensor from the screen', 'A simulator, to try it all without a track'],
   },
-  pricing: {
-    title: 'Home, Club and prices · APEX Race Control', desc: 'Compare APEX Home and Club, and see the yearly add-ons and bundles. Home is free. Club is a yearly licence with a 30-day free trial.',
-    h1: 'Home and Club', lead: 'Home is free. The prices below pay for development, fixes and updates.', soon: 'APEX launches in February 2027. Prices can still change before then.',
-    home: 'No cost, no key and no time limit. One track with 2 to 4 lanes.', club: 'A yearly licence for 1, 2 or 3 years. Championship, Endurance and Stream Overlay are included.', clubPrice: 'Price to follow', trial: 'Free for the first 30 days', homeAdd: 'Add Championship, Endurance or Stream Overlay for {home_championship} a year each, or all three for {home_complete}.',
+  packages: {
+    title: 'Home, Club and packages · APEX Race Control', desc: 'Compare APEX Home and Club, and see the yearly add-ons and bundles. Home is free. Club is a yearly licence with a 30-day free trial.',
+    h1: 'Packages', lead: 'Start with Home or Club, then add only what you need. Home is free.', soon: 'APEX launches in February 2027. Prices come at launch.',
+    home: 'No cost, no key and no time limit. One track with 2 to 4 lanes.', club: 'A yearly licence for 1, 2 or 3 years. Championship, Endurance and Stream Overlay are included.', atLaunch: 'Price at launch, February 2027', trial: 'Free for the first 30 days', homeAdd: 'Championship, Endurance and Stream Overlay are yearly add-ons. Home Complete has all three.',
     incH: 'What’s included', rows: [
       ['Made for', 'Racing at home with friends', 'Club nights, championships and open events'],
       ['Races', 'Quick race and races of your own; championships and endurance as add-ons', 'Club races, championships, endurance and qualifying; events as add-ons'],
@@ -134,8 +135,8 @@ module.exports = {
       ['Results', 'On phones and as PDF reports', 'On phones and as PDF reports; Excel, CSV and JSON with most add-ons'],
       ['Runs on', 'Raspberry Pi 3B+, 4 or 5, Windows or Mac', 'Raspberry Pi 4 or 5, Windows or Mac'],
     ],
-    addH: 'Yearly add-ons', c1: '1 year', c2: '2 years (15% off)', c3: '3 years (25% off)', year: 'a year', perYear: '/yr', save: 'You save', sep: 'bought one by one',
-    buH: 'Bundles for Club', buP: 'About 15% less than one by one, and up to 25% more off for 2 or 3 years.', zar: 'Rand prices are converted at R{rate} to the US dollar and rounded up to the nearest R5.',
+    addH: 'Yearly add-ons', addP: 'Take an add-on for 1, 2 or 3 years. Prices come at launch.',
+    buH: 'Bundles for Club', buP: 'Add-ons that go together, in one package. Prices come at launch.',
     gkH: 'Good to know', gk: ['The trial|30 days of the Club base. The Club add-ons are not part of it.', 'When the Club licence ends|You get a warning 30 days before, and 14 days of grace after. Then everything stays to view and print, and a new key carries on where you left off.', 'The key|It belongs to one computer and is checked offline. The add-ons and the Club licence can end on the same day.', 'Hardware|None is included. You bring the computer, the screen and a lap counter.'],
   },
   faq: {
@@ -143,6 +144,7 @@ module.exports = {
     qa: [
       ['Is Home really free?', 'Yes, with no key and no time limit. You race on one track with 2 to 4 lanes. Championship, Endurance and Stream Overlay are yearly add-ons.'],
       ['Do I pay for Club once or every year?', 'Club is a yearly licence, for 1, 2 or 3 years at a time. The first 30 days are free.'],
+      ['What will it cost?', 'Home is free. The prices of Club, the add-ons and the bundles come at launch, in February 2027.'],
       ['What happens when my Club licence ends?', 'APEX warns you 30 days before and keeps working for 14 days after. Then you can still see and print everything, but no new race starts until you enter a new key.'],
       ['Can I bring my Race Coordinator data?', 'Yes, with Club. Drivers, teams, cars, the track, race formats, points, rotation tables, seasons and past races with every lap. Trackmate, Race Coordinator AI, Excel and CSV work too, for the lists.'],
       ['Can I share my races with another club?', 'Yes. Save your templates, classes, penalties and championship settings as one file. The other club opens it and picks what to add. Drivers and results are never in it.'],
@@ -155,7 +157,7 @@ module.exports = {
     ],
   },
   contact: { title: 'Contact · APEX Race Control', desc: 'Write to APEX Slotcar Systems, or ask to be told when APEX Race Control launches.', h1: 'Talk to us', p: 'Questions, or a club that wants to know more? Write to us.', k: 'Hear about the launch', kp: 'APEX Race Control launches in February 2027. Send us a short email and we’ll tell you when it’s ready.' },
-  addon: { home: 'Add-on for Home', club: 'Add-on for Club', inClub: 'Included in Club', who: 'Who it’s for', does: 'What you get', back: 'All prices', a: {
+  addon: { home: 'Add-on for Home', club: 'Add-on for Club', inClub: 'Included in Club', who: 'Who it’s for', does: 'What you get', back: 'All packages', a: {
     championship: ['Championship', 'Turn your home nights into a season.', 'Home tracks that race a season with friends.', ['A season of rounds on the race you choose', 'Points, total laps or average lap time', 'Dropped rounds, so one missed night doesn’t end a season', 'Seeding from qualifying, the standings or your own order', 'Standings after every round, with a PDF and graphs', 'The calendar, also on phones']],
     endurance: ['Endurance', 'One long race, with every car on every lane in turn.', 'Home teams and solo drivers who want stints, pits and lane changes.', ['By time or by laps', 'Teams that are fixed, drawn on the day or paired by pace', 'Lane changes with the time split evenly', 'Pit in and out, with a shortest stop', 'Track calls that stop the race time', 'A race that survives a power cut', 'Up to 4 teams and 12 drivers in Home']],
     'stream-overlay': ['Stream Overlay', 'Race graphics over your track camera.', 'Home racers who stream.', ['A see-through TV tower with laps, average, best lap and gap', 'A results board after each heat and at the end', 'Pick the corner, the size and the look; the stream follows at once', 'Video chapters for your recording', 'One browser source for OBS, Streamlabs, vMix, XSplit or Wirecast']],

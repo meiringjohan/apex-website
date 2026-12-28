@@ -2,8 +2,8 @@
 module.exports = {
   lang: 'de', name: 'Deutsch',
   ui: {
-    features: 'Funktionen', timing: 'Zeitmessung', screens: 'Bildschirme', phone: 'Handy', hardware: 'Hardware', pricing: 'Preise', addons: 'Module', faq: 'Fragen', contact: 'Kontakt', home: 'Startseite',
-    menu: 'Menü', language: 'Sprache', look: 'Aussehen', auto: 'Automatisch', light: 'Hell', dark: 'Dunkel', currency: 'Währung', close: 'Schließen', enlarge: 'Vergrößern', skip: 'Zum Inhalt',
+    features: 'Funktionen', timing: 'Zeitmessung', screens: 'Bildschirme', phone: 'Handy', hardware: 'Hardware', packages: 'Pakete', addons: 'Module', faq: 'Fragen', contact: 'Kontakt', home: 'Startseite',
+    menu: 'Menü', language: 'Sprache', look: 'Aussehen', auto: 'Automatisch', light: 'Hell', dark: 'Dunkel', close: 'Schließen', enlarge: 'Vergrößern', skip: 'Zum Inhalt',
     keep: 'Halte mich auf dem Laufenden', all: 'Alle Funktionen ansehen', free: 'Kostenlos', forHome: 'Für Home', forClub: 'Für Club',
     legal: 'Alle anderen Produktnamen und Marken gehören ihren jeweiligen Inhabern. APEX Race Control ist mit ihnen weder verbunden noch von ihnen empfohlen.',
     editions: 'Home und Club', suggest: 'Diese Seite gibt es auch auf Deutsch.', suggestGo: 'Auf Deutsch lesen',
@@ -112,15 +112,16 @@ module.exports = {
   hardware: {
     title: 'Hardware und Rundenzähler · APEX Race Control', desc: 'Rundenzähler, Computer und Bahntechnik für APEX Race Control: APEX-Rundenzähler, Trackmate, Arduino für Race Coordinator, Raspberry Pi, Windows und Mac.',
     h1: 'Läuft mit dem, was du hast', lead: 'APEX ist Software. Du bringst den Computer, den Bildschirm und einen unterstützten Rundenzähler mit.',
-    lcH: 'Rundenzähler', lcCols: ['Rundenzähler', 'Gut zu wissen'], lcRows: [['APEX-Rundenzähler', 'Ein Arduino Uno. 6 Spuren mit fünf Startlichtern oder 8 Spuren mit einem. APEX lädt das Programm über USB.'], ['Trackmate', 'Die Interfaces in Rot, Schwarz und Blau.'], ['Arduino für Race Coordinator', 'Uno, Nano oder Mega mit deiner eigenen Pinbelegung. Sie kann beim Import aus Race Coordinator mitkommen.']],
+    lcH: 'Geräte für die Zeitmessung', lcCols: ['Gerät', 'Welche', 'Gut zu wissen'], lcRows: [['APEX-Rundenzähler', 'Arduino Uno', '6 Spuren mit fünf Startlichtern oder 8 Spuren mit einem. APEX lädt das Programm über USB.'], ['Trackmate', 'Die Interfaces in Rot, Schwarz (SCL3USB, SCL81) und Blau', 'Bis zu 8 Spuren, mit Infrarot-, Stromlos- oder Reedsensoren. Die Startlichter erscheinen auf den Rennbildschirmen.'], ['Arduino für Race Coordinator', 'Uno, Nano oder Mega, mit dem Programm von Race Coordinator 1.0 oder Race Coordinator AI', 'Bis zu 8 Spuren, Relais, ein Knopf für den Chaos-Ruf und fünf Startlichter, mit deiner eigenen Pinbelegung. Sie kann beim Import aus Race Coordinator mitkommen.']],
+    camH: 'Kommt bald: Zeitmessung mit dem Handy', camP: 'Ein Handy an einer Klemme filmt die Linie und sieht jedes Auto darüberfahren. Wir testen es gerade, für iPhone und Android.', camTag: 'Kommt bald', camHomeH: 'Home: ein Handy misst die Runden', camHome: ['Ein iPhone oder Android-Handy an der Start-Ziel-Linie', 'Kein Arduino und keine Sensoren in der Bahn', 'Das Handy schickt jede Überfahrt per WLAN an APEX; das Video bleibt auf dem Handy', 'Es kann den Bahnstrom nicht schalten'], camClubH: 'Club: Sektorzeiten mit dem Handy', camClub: ['Ein oder zwei iPhones oder Android-Handys an der Bahn, für zwei oder drei Sektoren', 'Dein Rundenzähler misst weiter jede offizielle Runde', 'Zeigt, wo jeder Fahrer Zeit gewinnt und verliert', 'Als Modul geplant, ohne neue Verkabelung'],
     coH: 'Computer', coCols: ['Ausgabe', 'Läuft auf'], coRows: [['Home', 'Raspberry Pi 3B+, 4 oder 5, ein Windows-PC oder ein Mac mit Apple Silicon'], ['Club', 'Raspberry Pi 4 oder 5, ein Windows-PC oder ein Mac mit Apple Silicon']], coNote: 'Das Image für den Raspberry Pi startet direkt in APEX.',
     wiH: 'Kein Netzwerk? Der Pi macht eins.', wiP: 'Gib dem WLAN des Pi einen Namen und ein Passwort, und Handys, Tablets und ein zweiter Bildschirm verbinden sich damit. Internet gibt es darüber nicht, und das Rennen braucht keins. Es geht in Home und in Club und ist für etwa zehn Geräte gleichzeitig gedacht.',
     trH: 'An der Bahn', trL: ['2 bis 8 Spuren, auch ungerade Zahlen, jede mit Name und Farbe', 'Fünf Startlichter oder ein Licht und ein Summer', 'Ein Stromrelais je Spur oder eines für die ganze Bahn', 'Knöpfe für den Chaos-Ruf', 'Infrarot-, Stromlos- oder Reedsensoren', 'Teste jedes Relais, Licht und jeden Sensor vom Bildschirm aus', 'Ein Simulator, um alles ohne Bahn auszuprobieren'],
   },
-  pricing: {
-    title: 'Home, Club und Preise · APEX Race Control', desc: 'Vergleiche APEX Home und Club und sieh dir die Jahresmodule und Pakete an. Home ist kostenlos. Club ist eine Jahreslizenz mit 30 Tagen kostenloser Testzeit.',
-    h1: 'Home und Club', lead: 'Home ist kostenlos. Die Preise unten bezahlen Entwicklung, Fehlerbehebung und Updates.', soon: 'APEX erscheint im Februar 2027. Bis dahin können sich die Preise noch ändern.',
-    home: 'Keine Kosten, kein Schlüssel und kein Zeitlimit. Eine Bahn mit 2 bis 4 Spuren.', club: 'Eine Jahreslizenz für 1, 2 oder 3 Jahre. Championship, Endurance und Stream Overlay sind enthalten.', clubPrice: 'Preis folgt', trial: 'Die ersten 30 Tage kostenlos', homeAdd: 'Dazu Championship, Endurance oder Stream Overlay für je {home_championship} im Jahr, oder alle drei für {home_complete}.',
+  packages: {
+    title: 'Home, Club und Pakete · APEX Race Control', desc: 'Vergleiche APEX Home und Club und sieh dir die Jahresmodule und Pakete an. Home ist kostenlos. Club ist eine Jahreslizenz mit 30 Tagen kostenloser Testzeit.',
+    h1: 'Pakete', lead: 'Fang mit Home oder Club an und nimm nur dazu, was du brauchst. Home ist kostenlos.', soon: 'APEX erscheint im Februar 2027. Die Preise kommen zum Start.',
+    home: 'Keine Kosten, kein Schlüssel und kein Zeitlimit. Eine Bahn mit 2 bis 4 Spuren.', club: 'Eine Jahreslizenz für 1, 2 oder 3 Jahre. Championship, Endurance und Stream Overlay sind enthalten.', atLaunch: 'Preis zum Start, Februar 2027', trial: 'Die ersten 30 Tage kostenlos', homeAdd: 'Championship, Endurance und Stream Overlay sind Jahresmodule. Home Complete enthält alle drei.',
     incH: 'Was enthalten ist', rows: [
       ['Gemacht für', 'Rennen zu Hause mit Freunden', 'Clubabende, Meisterschaften und offene Events'],
       ['Rennen', 'Schnelles Rennen und eigene Rennen; Meisterschaften und Langstrecke als Module', 'Clubrennen, Meisterschaften, Langstrecke und Qualifying; Events als Module'],
@@ -133,8 +134,8 @@ module.exports = {
       ['Ergebnisse', 'Auf Handys und als PDF-Berichte', 'Auf Handys und als PDF-Berichte; Excel, CSV und JSON mit den meisten Modulen'],
       ['Läuft auf', 'Raspberry Pi 3B+, 4 oder 5, Windows oder Mac', 'Raspberry Pi 4 oder 5, Windows oder Mac'],
     ],
-    addH: 'Jahresmodule', c1: '1 Jahr', c2: '2 Jahre (15 % Rabatt)', c3: '3 Jahre (25 % Rabatt)', year: 'im Jahr', perYear: '/Jahr', save: 'Du sparst', sep: 'einzeln gekauft',
-    buH: 'Pakete für Club', buP: 'Etwa 15 % günstiger als einzeln, und bei 2 oder 3 Jahren noch einmal bis zu 25 % weniger.', zar: 'Preise in Rand sind mit R{rate} je US-Dollar umgerechnet und auf die nächsten R5 aufgerundet.',
+    addH: 'Jahresmodule', addP: 'Du nimmst ein Modul für 1, 2 oder 3 Jahre. Die Preise kommen zum Start.',
+    buH: 'Pakete für Club', buP: 'Module, die gut zusammenpassen, in einem Paket. Die Preise kommen zum Start.',
     gkH: 'Gut zu wissen', gk: ['Die Testzeit|30 Tage lang die Club-Basis. Die Club-Module gehören nicht dazu.', 'Wenn die Club-Lizenz endet|Du wirst 30 Tage vorher gewarnt und hast danach 14 Tage Kulanz. Dann bleibt alles zum Ansehen und Drucken da, und mit einem neuen Schlüssel machst du dort weiter, wo du warst.', 'Der Schlüssel|Er gehört zu einem Computer und wird offline geprüft. Module und Club-Lizenz können am selben Tag enden.', 'Hardware|Ist nicht dabei. Du bringst den Computer, den Bildschirm und einen Rundenzähler mit.'],
   },
   faq: {
@@ -142,6 +143,7 @@ module.exports = {
     qa: [
       ['Ist Home wirklich kostenlos?', 'Ja, ohne Schlüssel und ohne Zeitlimit. Du fährst auf einer Bahn mit 2 bis 4 Spuren. Championship, Endurance und Stream Overlay sind Jahresmodule.'],
       ['Zahle ich Club einmal oder jedes Jahr?', 'Club ist eine Jahreslizenz, für jeweils 1, 2 oder 3 Jahre. Die ersten 30 Tage sind kostenlos.'],
+      ['Was wird es kosten?', 'Home ist kostenlos. Die Preise für Club, die Module und die Pakete kommen zum Start im Februar 2027.'],
       ['Was passiert, wenn meine Club-Lizenz endet?', 'APEX warnt dich 30 Tage vorher und läuft danach noch 14 Tage weiter. Dann kannst du alles noch ansehen und drucken, aber kein neues Rennen startet, bis du einen neuen Schlüssel eingibst.'],
       ['Kann ich meine Daten aus Race Coordinator mitbringen?', 'Ja, mit Club. Fahrer, Teams, Autos, die Bahn, Rennformate, Punkte, Rotationstabellen, Saisons und frühere Rennen mit jeder Runde. Für die Listen gehen auch Trackmate, Race Coordinator AI, Excel und CSV.'],
       ['Kann ich meine Rennen mit einem anderen Club teilen?', 'Ja. Speichere Vorlagen, Klassen, Strafen und Meisterschaftseinstellungen als eine Datei. Der andere Club öffnet sie und wählt aus, was er übernimmt. Fahrer und Ergebnisse sind nie darin.'],
@@ -154,7 +156,7 @@ module.exports = {
     ],
   },
   contact: { title: 'Kontakt · APEX Race Control', desc: 'Schreib an APEX Slotcar Systems oder lass dir Bescheid geben, wenn APEX Race Control erscheint.', h1: 'Sprich mit uns', p: 'Fragen, oder ein Club, der mehr wissen will? Schreib uns.', k: 'Erfahre vom Start', kp: 'APEX Race Control erscheint im Februar 2027. Schick uns eine kurze E-Mail, und wir sagen dir, wenn es so weit ist.' },
-  addon: { home: 'Modul für Home', club: 'Modul für Club', inClub: 'In Club enthalten', who: 'Für wen es ist', does: 'Was du bekommst', back: 'Alle Preise', a: {
+  addon: { home: 'Modul für Home', club: 'Modul für Club', inClub: 'In Club enthalten', who: 'Für wen es ist', does: 'Was du bekommst', back: 'Alle Pakete', a: {
     championship: ['Championship', 'Mach aus deinen Abenden zu Hause eine Saison.', 'Heimbahnen, die mit Freunden eine Saison fahren.', ['Eine Saison mit Rennen deiner Wahl', 'Punkte, Gesamtrunden oder durchschnittliche Rundenzeit', 'Streichergebnisse, damit ein verpasster Abend nicht die Saison kostet', 'Setzung nach Qualifying, Tabelle oder eigener Reihenfolge', 'Die Tabelle nach jedem Rennen, mit PDF und Diagrammen', 'Der Kalender, auch auf Handys']],
     endurance: ['Endurance', 'Ein langes Rennen, jedes Auto der Reihe nach auf jeder Spur.', 'Heimteams und Einzelfahrer, die Stints, Boxenstopps und Spurwechsel wollen.', ['Nach Zeit oder nach Runden', 'Teams fest, am Tag ausgelost oder nach Tempo gepaart', 'Spurwechsel mit gleich verteilter Zeit', 'Boxeneinfahrt und -ausfahrt mit Mindeststandzeit', 'Chaos-Rufe, die die Rennzeit anhalten', 'Ein Rennen, das einen Stromausfall übersteht', 'Bis zu 4 Teams und 12 Fahrer in Home']],
     'stream-overlay': ['Stream Overlay', 'Renngrafiken über deiner Bahnkamera.', 'Heimfahrer, die streamen.', ['Ein durchsichtiger TV-Turm mit Runden, Schnitt, bester Runde und Abstand', 'Eine Ergebnistafel nach jedem Lauf und am Ende', 'Wähle Ecke, Größe und Aussehen; der Stream folgt sofort', 'Videokapitel für deine Aufnahme', 'Eine einzige Browserquelle für OBS, Streamlabs, vMix, XSplit oder Wirecast']],

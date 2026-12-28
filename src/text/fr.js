@@ -2,8 +2,8 @@
 module.exports = {
   lang: 'fr', name: 'Français',
   ui: {
-    features: 'Fonctions', timing: 'Chronométrage', screens: 'Écrans', phone: 'Téléphone', hardware: 'Matériel', pricing: 'Tarifs', addons: 'Modules', faq: 'Questions', contact: 'Contact', home: 'Page d’accueil',
-    menu: 'Menu', language: 'Langue', look: 'Apparence', auto: 'Automatique', light: 'Clair', dark: 'Sombre', currency: 'Devise', close: 'Fermer', enlarge: 'Agrandir', skip: 'Aller au contenu',
+    features: 'Fonctions', timing: 'Chronométrage', screens: 'Écrans', phone: 'Téléphone', hardware: 'Matériel', packages: 'Packs', addons: 'Modules', faq: 'Questions', contact: 'Contact', home: 'Page d’accueil',
+    menu: 'Menu', language: 'Langue', look: 'Apparence', auto: 'Automatique', light: 'Clair', dark: 'Sombre', close: 'Fermer', enlarge: 'Agrandir', skip: 'Aller au contenu',
     keep: 'Me tenir informé', all: 'Voir toutes les fonctions', free: 'Gratuit', forHome: 'Pour Home', forClub: 'Pour Club',
     legal: 'Tous les autres noms de produits et marques appartiennent à leurs propriétaires respectifs. APEX Race Control n’est ni affilié à ceux-ci ni approuvé par eux.',
     editions: 'Éditions Home et Club', suggest: 'Cette page existe aussi en français.', suggestGo: 'La lire en français',
@@ -112,15 +112,16 @@ module.exports = {
   hardware: {
     title: 'Matériel et compte-tours · APEX Race Control', desc: 'Compte-tours, ordinateurs et matériel de circuit compatibles avec APEX Race Control : compte-tours APEX, Trackmate, Arduino de Race Coordinator, Raspberry Pi, Windows et Mac.',
     h1: 'Fonctionne avec ce que vous avez', lead: 'APEX est un logiciel. Vous fournissez l’ordinateur, l’écran et un compte-tours compatible.',
-    lcH: 'Compte-tours', lcCols: ['Compte-tours', 'À savoir'], lcRows: [['Compte-tours APEX', 'Un Arduino Uno. 6 pistes avec cinq feux de départ, ou 8 pistes avec un seul. APEX charge le programme par USB.'], ['Trackmate', 'Les interfaces rouge, noire et bleue.'], ['Arduino de Race Coordinator', 'Uno, Nano ou Mega, avec votre propre câblage des broches. Le câblage peut suivre quand vous importez de Race Coordinator.']],
+    lcH: 'Appareils de chronométrage', lcCols: ['Appareil', 'Lesquels', 'À savoir'], lcRows: [['Compte-tours APEX', 'Arduino Uno', '6 pistes avec cinq feux de départ, ou 8 pistes avec un seul. APEX charge le programme par USB.'], ['Trackmate', 'Les interfaces rouge, noire (SCL3USB, SCL81) et bleue', 'Jusqu’à 8 pistes, avec des capteurs infrarouges, à section morte ou reed. Les feux de départ s’affichent sur les écrans de course.'], ['Arduino de Race Coordinator', 'Uno, Nano ou Mega, avec le programme de Race Coordinator 1.0 ou de Race Coordinator AI', 'Jusqu’à 8 pistes, des relais, un bouton de neutralisation et cinq feux de départ, avec votre propre câblage des broches. Le câblage peut suivre quand vous importez de Race Coordinator.']],
+    camH: 'Bientôt : le chronométrage par téléphone', camP: 'Un téléphone sur une pince filme la ligne et voit passer chaque voiture. Nous le testons en ce moment, pour iPhone et Android.', camTag: 'Bientôt', camHomeH: 'Home : un téléphone chronomètre les tours', camHome: ['Un iPhone ou un téléphone Android sur la ligne de départ et d’arrivée', 'Pas d’Arduino et pas de capteurs dans le circuit', 'Le téléphone envoie chaque passage à APEX par Wi-Fi ; la vidéo reste sur le téléphone', 'Il ne peut pas couper le courant du circuit'], camClubH: 'Club : les temps de secteur par téléphone', camClub: ['Un ou deux iPhone ou téléphones Android autour du circuit, pour deux ou trois secteurs', 'Votre compte-tours chronomètre toujours chaque tour officiel', 'Montre où chaque pilote gagne et perd du temps', 'Prévu comme module, sans recâblage'],
     coH: 'Ordinateurs', coCols: ['Édition', 'Fonctionne sur'], coRows: [['Home', 'Raspberry Pi 3B+, 4 ou 5, un PC Windows ou un Mac avec Apple Silicon'], ['Club', 'Raspberry Pi 4 ou 5, un PC Windows ou un Mac avec Apple Silicon']], coNote: 'L’image pour Raspberry Pi démarre directement dans APEX.',
     wiH: 'Pas de réseau ? Le Pi en crée un.', wiP: 'Donnez un nom et un mot de passe au Wi-Fi du Pi, et téléphones, tablettes et second écran s’y connectent. Il n’a pas internet, et la course n’en a pas besoin. Il fonctionne dans Home et dans Club, pour une dizaine d’appareils à la fois.',
     trH: 'Sur le circuit', trL: ['De 2 à 8 pistes, nombres impairs compris, chacune avec son nom et sa couleur', 'Cinq feux de départ, ou un feu et un buzzer', 'Un relais de courant par piste, ou un pour tout le circuit', 'Boutons de neutralisation', 'Capteurs infrarouges, à section morte ou reed', 'Testez chaque relais, feu et capteur depuis l’écran', 'Un simulateur, pour tout essayer sans circuit'],
   },
-  pricing: {
-    title: 'Home, Club et tarifs · APEX Race Control', desc: 'Comparez APEX Home et Club, et voyez les modules annuels et les packs. Home est gratuit. Club est une licence annuelle avec 30 jours d’essai gratuit.',
-    h1: 'Home et Club', lead: 'Home est gratuit. Les prix ci-dessous financent le développement, les corrections et les mises à jour.', soon: 'APEX sort en février 2027. Les prix peuvent encore changer d’ici là.',
-    home: 'Sans frais, sans clé et sans limite de durée. Un circuit de 2 à 4 pistes.', club: 'Une licence annuelle pour 1, 2 ou 3 ans. Championship, Endurance et Stream Overlay sont inclus.', clubPrice: 'Prix à venir', trial: 'Gratuit les 30 premiers jours', homeAdd: 'Ajoutez Championship, Endurance ou Stream Overlay pour {home_championship} par an chacun, ou les trois pour {home_complete}.',
+  packages: {
+    title: 'Home, Club et packs · APEX Race Control', desc: 'Comparez APEX Home et Club, et voyez les modules annuels et les packs. Home est gratuit. Club est une licence annuelle avec 30 jours d’essai gratuit.',
+    h1: 'Packs', lead: 'Commencez avec Home ou Club, puis ajoutez seulement ce qu’il vous faut. Home est gratuit.', soon: 'APEX sort en février 2027. Les prix seront annoncés au lancement.',
+    home: 'Sans frais, sans clé et sans limite de durée. Un circuit de 2 à 4 pistes.', club: 'Une licence annuelle pour 1, 2 ou 3 ans. Championship, Endurance et Stream Overlay sont inclus.', atLaunch: 'Prix au lancement, février 2027', trial: 'Gratuit les 30 premiers jours', homeAdd: 'Championship, Endurance et Stream Overlay sont des modules annuels. Home Complete réunit les trois.',
     incH: 'Ce qui est inclus', rows: [
       ['Fait pour', 'Courir à la maison entre amis', 'Soirées de club, championnats et événements ouverts'],
       ['Courses', 'Course rapide et vos propres courses ; championnats et endurance en modules', 'Courses de club, championnats, endurance et qualifications ; événements en modules'],
@@ -133,8 +134,8 @@ module.exports = {
       ['Résultats', 'Sur téléphone et en rapports PDF', 'Sur téléphone et en rapports PDF ; Excel, CSV et JSON avec la plupart des modules'],
       ['Fonctionne sur', 'Raspberry Pi 3B+, 4 ou 5, Windows ou Mac', 'Raspberry Pi 4 ou 5, Windows ou Mac'],
     ],
-    addH: 'Modules annuels', c1: '1 an', c2: '2 ans (−15 %)', c3: '3 ans (−25 %)', year: 'par an', perYear: '/an', save: 'Vous économisez', sep: 'à l’unité',
-    buH: 'Packs pour Club', buP: 'Environ 15 % de moins qu’à l’unité, et jusqu’à 25 % de moins encore pour 2 ou 3 ans.', zar: 'Les prix en rands sont convertis à R{rate} pour un dollar américain et arrondis aux R5 supérieurs.',
+    addH: 'Modules annuels', addP: 'Prenez un module pour 1, 2 ou 3 ans. Les prix seront annoncés au lancement.',
+    buH: 'Packs pour Club', buP: 'Des modules qui vont bien ensemble, en un seul pack. Les prix seront annoncés au lancement.',
     gkH: 'Bon à savoir', gk: ['L’essai|30 jours de la base Club. Les modules Club n’en font pas partie.', 'Quand la licence Club se termine|Vous êtes averti 30 jours avant et disposez de 14 jours de délai après. Ensuite, tout reste consultable et imprimable, et une nouvelle clé vous fait reprendre où vous en étiez.', 'La clé|Elle est liée à un ordinateur et se vérifie hors ligne. Les modules et la licence Club peuvent finir le même jour.', 'Matériel|Rien n’est inclus. Vous fournissez l’ordinateur, l’écran et un compte-tours.'],
   },
   faq: {
@@ -142,6 +143,7 @@ module.exports = {
     qa: [
       ['Home est-il vraiment gratuit ?', 'Oui, sans clé et sans limite de durée. Vous courez sur un circuit de 2 à 4 pistes. Championship, Endurance et Stream Overlay sont des modules annuels.'],
       ['Club se paie une fois ou chaque année ?', 'Club est une licence annuelle, pour 1, 2 ou 3 ans à la fois. Les 30 premiers jours sont gratuits.'],
+      ['Combien cela coûtera-t-il ?', 'Home est gratuit. Les prix de Club, des modules et des packs seront annoncés au lancement, en février 2027.'],
       ['Que se passe-t-il quand ma licence Club se termine ?', 'APEX vous avertit 30 jours avant et continue de fonctionner 14 jours après. Ensuite, vous pouvez toujours tout voir et imprimer, mais aucune nouvelle course ne démarre avant la saisie d’une nouvelle clé.'],
       ['Puis-je apporter mes données Race Coordinator ?', 'Oui, avec Club. Pilotes, équipes, voitures, circuit, formats de course, points, tables de rotation, saisons et courses passées avec chaque tour. Pour les listes, Trackmate, Race Coordinator AI, Excel et CSV fonctionnent aussi.'],
       ['Puis-je partager mes courses avec un autre club ?', 'Oui. Enregistrez vos modèles, catégories, pénalités et réglages de championnat dans un fichier. L’autre club l’ouvre et choisit ce qu’il ajoute. Il ne contient jamais ni pilotes ni résultats.'],
@@ -154,7 +156,7 @@ module.exports = {
     ],
   },
   contact: { title: 'Contact · APEX Race Control', desc: 'Écrivez à APEX Slotcar Systems, ou demandez à être prévenu de la sortie d’APEX Race Control.', h1: 'Parlez-nous', p: 'Des questions, ou un club qui veut en savoir plus ? Écrivez-nous.', k: 'Être prévenu de la sortie', kp: 'APEX Race Control sort en février 2027. Envoyez-nous un court e-mail et nous vous dirons quand il est prêt.' },
-  addon: { home: 'Module pour Home', club: 'Module pour Club', inClub: 'Inclus dans Club', who: 'Pour qui', does: 'Ce que vous obtenez', back: 'Tous les tarifs', a: {
+  addon: { home: 'Module pour Home', club: 'Module pour Club', inClub: 'Inclus dans Club', who: 'Pour qui', does: 'Ce que vous obtenez', back: 'Tous les packs', a: {
     championship: ['Championship', 'Faites de vos soirées à la maison une saison.', 'Les circuits de maison qui courent une saison entre amis.', ['Une saison d’épreuves avec la course de votre choix', 'Points, total de tours ou temps moyen au tour', 'Résultats écartés, pour qu’une soirée manquée ne ruine pas la saison', 'Ordre de départ selon les qualifications, le classement ou votre propre ordre', 'Classement après chaque épreuve, avec PDF et graphiques', 'Le calendrier, aussi sur les téléphones']],
     endurance: ['Endurance', 'Une longue course, chaque voiture passant tour à tour sur chaque piste.', 'Équipes de maison et pilotes seuls qui veulent relais, stands et changements de piste.', ['Au temps ou aux tours', 'Équipes fixes, tirées au sort le jour même ou formées par rythme', 'Changements de piste avec un temps réparti à parts égales', 'Entrée et sortie des stands, avec un arrêt minimal', 'Neutralisations qui arrêtent le temps de course', 'Une course qui survit à une panne de courant', 'Jusqu’à 4 équipes et 12 pilotes dans Home']],
     'stream-overlay': ['Stream Overlay', 'L’habillage de course sur la caméra de votre circuit.', 'Ceux qui courent à la maison et diffusent en direct.', ['Une tour télé transparente avec tours, moyenne, meilleur tour et écart', 'Un tableau des résultats après chaque manche et à la fin', 'Choisissez le coin, la taille et le style ; le direct suit aussitôt', 'Chapitres vidéo pour votre enregistrement', 'Une seule source navigateur pour OBS, Streamlabs, vMix, XSplit ou Wirecast']],
