@@ -2,12 +2,12 @@
 // What is on the pages apart from the words: the page list, which edition each feature belongs to and which picture goes where.
 const PAGES = ['index', 'features', 'club', 'timing', 'screens', 'phone', 'hardware', 'packages', 'faq', 'contact'];
 const HOME_ADDONS = ['championship', 'endurance', 'stream-overlay'];
-const CLUB_ADDONS = ['championship-plus', 'endurance-plus', 'event-manager', 'event-manager-plus', 'screen-studio', 'broadcast-studio', 'api', 'extra-track'];
+const CLUB_ADDONS = ['championship-plus', 'endurance-plus', 'sector-timing', 'event-manager', 'event-manager-plus', 'screen-studio', 'broadcast-studio', 'api', 'extra-track'];
 const LANGS = ['en', 'es', 'it', 'fr', 'de', 'nl'];
 
 // b = free in Home and in Club, c = Club, h:<add-on> = that Home add-on or the Club base, else the add-on itself, or several with commas
 const SECTIONS = [
-  { id: 'timing', shot: 'part-laps', tags: 'b b b b c b b b b b b b' },
+  { id: 'timing', shot: 'part-laps', tags: 'b b b b c b b b b b b b b b sector-timing' },
   { id: 'blocks', shot: 'stages', tags: 'b c c b c b c c c b b c c' },
   { id: 'share', shot: 'import', tags: 'c c c c b c championship-plus,endurance-plus,event-manager,event-manager-plus,api api b' },
   { id: 'control', shot: 'race-control', tags: 'b b b b b b b c c b b c c c championship-plus,endurance-plus,event-manager,event-manager-plus' },
@@ -20,12 +20,30 @@ const SECTIONS = [
   { id: 'anywhere', shot: 'hardware', tags: 'b b b b b b b b b b extra-track' },
 ];
 const ADDON_SHOTS = {
-  championship: ['championship', 'calendar', 'scoring'], endurance: ['enduro-results', 'enduro-control'], 'stream-overlay': ['overlay'],
-  'championship-plus': ['championship', 'races', 'phone-scrut'], 'endurance-plus': ['enduro-control', 'enduro-results', 'phone-team'],
+  championship: ['championship', 'calendar'], endurance: ['enduro-results'], 'stream-overlay': ['overlay'],
+  'championship-plus': ['championship', 'calendar'], 'endurance-plus': ['enduro-plus-screen', 'enduro-results'], 'sector-timing': ['sectors-screen'],
   'event-manager': ['event', 'phone-scrut'], 'event-manager-plus': ['event', 'stages'], 'screen-studio': ['screen-builder', 'screen-2', 'screens-list'],
   'broadcast-studio': ['overlay-studio', 'overlay-builder', 'phone-remote'], api: ['results'], 'extra-track': ['hardware', 'hw-pins'],
 };
-const PHONE_SHOTS = { hub: 'phone-hub', live: 'phone-live', control: 'phone-race-control', screen: 'phone-race-screen', results: 'phone-results', checkin: 'phone-signin', myraces: 'phone-myraces', calendar: 'phone-calendar', team: 'phone-team', remote: 'phone-remote', scrut: 'phone-scrut' };
+// The pictures of an add-on's own sections (addon.more in the texts), section by section; only phones: side by side
+const ADDON_MORE = {
+  championship: [['champ-rounds'], ['champ-scoring'], ['champ-seeding'], ['champ-report']],
+  'championship-plus': [['races'], ['scrut-page', 'phone-scrut'], ['scrut-list'], ['exports']],
+  endurance: [['enduro-length'], ['enduro-teams'], ['enduro-lanes'], ['enduro-control']],
+  'endurance-plus': [['enduro-style'], ['enduro-stints'], ['enduro-pits'], ['enduro-plus-control'], ['phone-team-race', 'phone-team-ask', 'phone-team-rules'], ['enduro-requests'], ['enduro-penalties'], ['scrut-page', 'phone-scrut']],
+  'sector-timing': [['sectors-control'], ['sectors-board'], ['sectors-results'], ['track-rows'], ['phone-cam-split']],
+};
+const PHONE_SHOTS = {
+  hub: 'phone-hub', live: 'phone-live', control: 'phone-race-control', trackside: 'phone-trackside', screen: 'phone-race-screen', results: 'phone-results', myraces: 'phone-myraces',
+  checkin: 'phone-signin', calendar: 'phone-calendar-save', marshal: 'phone-marshal', team: 'phone-team-race', teamask: 'phone-team-ask', teamrules: 'phone-team-rules',
+  scrut: 'phone-scrut', event: 'phone-event', eventplan: 'phone-event-plan', pit: 'phone-pit', remote: 'phone-remote',
+};
+// The phone page's groups: a heading of its own (phone.groups in the texts) or the add-on it comes with
+const PHONE_GROUPS = [
+  ['both', ['hub', 'live', 'results', 'myraces', 'control', 'trackside', 'screen']], ['club', ['checkin', 'calendar', 'marshal']],
+  ['endurance-plus', ['team', 'teamask', 'teamrules']], ['scrut', ['scrut']], ['event-manager', ['event', 'eventplan', 'pit']], ['broadcast-studio', ['remote']],
+];
+const TABLET_SHOTS = { control: 'tablet-control', trackside: 'tablet-trackside', screen: 'tablet-screen', lane: 'tablet-lane', scrut: 'tablet-scrut' };
 // Pictures of the screens APEX ships, by APEX's own (English) name: the caption is that name in the page's language.
 const LAYOUT_SHOTS = {
   'p-next': "Club race: Who's next", 'p-pace': 'Club race: Pace and charts', 'p-records': 'Club race: Records', 'p-story': 'Club race: The story so far',
@@ -46,4 +64,4 @@ const ADDON_GALLERY = {
 };
 // Clubs that don't exist, to show the branding with (tools/brands/).
 const BRANDS = [{ id: 'copper-fox', name: 'Copper Fox Slot Racers', colour: '#e8772e' }, { id: 'night-heron', name: 'Night Heron Raceway', colour: '#9d8cff' }, { id: 'blue-anvil', name: 'Blue Anvil Slot Club', colour: '#2f8fe0' }];
-module.exports = { BRANDS, ADDON_GALLERY, LAYOUT_SHOTS, OVERLAY_SHOTS, LOOK_SHOTS, LANE_SHOTS, PAGES, HOME_ADDONS, CLUB_ADDONS, LANGS, SECTIONS, ADDON_SHOTS, PHONE_SHOTS };
+module.exports = { BRANDS, ADDON_GALLERY, LAYOUT_SHOTS, OVERLAY_SHOTS, LOOK_SHOTS, LANE_SHOTS, PAGES, HOME_ADDONS, CLUB_ADDONS, LANGS, SECTIONS, ADDON_SHOTS, ADDON_MORE, PHONE_SHOTS, PHONE_GROUPS, TABLET_SHOTS };

@@ -17,7 +17,7 @@ const express = require(path.join(ROOT, 'node_modules/express'));
 const editions = lib('editions'), i18n = lib('i18n');
 const CODES = { en: 'en', es: 'es-ES', it: 'it-IT', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL' };
 const HOME = ['championship', 'endurance', 'stream_overlay'];
-const CLUB = ['championship_plus', 'endurance_plus', 'event_manager', 'event_manager_plus', 'screen_studio', 'broadcast_studio'];
+const CLUB = ['championship_plus', 'endurance_plus', 'sector_timing', 'event_manager', 'event_manager_plus', 'screen_studio', 'broadcast_studio'];
 
 const rights = (edition, addons) => ({
   ...editions.rights({ edition, key: edition === 'home' && !addons.length ? null : { edition, addons: addons.map((name) => ({ name, expires: '2099-12-31' })) } }),
