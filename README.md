@@ -1,6 +1,6 @@
 # APEX website
 
-The public website, apexslotcarsystems.co.za: 21 pages in English, Spanish, Italian, French, German and Dutch. GitHub Pages serves `main` as it is, so what is merged into `main` is live.
+The public website, apexslotcarsystems.co.za: 22 pages in English, Spanish, Italian, French, German and Dutch. GitHub Pages serves `main` as it is, so what is merged into `main` is live.
 
 ## Change something
 
@@ -32,7 +32,9 @@ python3 tools/shots-webp.py <out folder>
 node build.js
 ```
 
-A picture missing in a language falls back to the English one. `phone-remote` and `phone-scrut` are from November 2026 and in English only.
+A picture missing in a language falls back to the English one. `phone-remote` is from November 2026 and in English only. `phone-cam-setup` and `phone-cam-timing` are real pictures from the iPhone app; `phone-cam-split` (Club sector timing by phone) is a drawing and its caption says so: replace it once that is built.
+
+The sections of an add-on's own page are `addon.more` in the texts, with their pictures in `ADDON_MORE` (`src/structure.js`). The Phone/Tablet page's groups are `PHONE_GROUPS` there.
 
 ## What each package comes with
 
@@ -46,6 +48,7 @@ The numbers 46 (races), 18 (parts, overlay looks) and 130 (builder parts) are al
 
 ## Rules
 
-- Timing figures come from the app's timing document. Say where a figure is simulated. Timing by phone camera is marked as coming, without accuracy figures, until it has been measured.
+- Timing figures come from the app's timing document. Say where a figure is simulated. Timing by phone camera and with the Mega stays without accuracy figures until it has been measured.
+- No single feature is marked as coming. The launch line stands once, on the home page, and the pricing banner on Packages.
 - Don't describe how the app's code is built.
 - "Keep me posted" is a plain e-mail link, with the privacy line beside it.

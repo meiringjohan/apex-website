@@ -39,12 +39,22 @@ function database(dir) {
   db.setSetting(d, 'one_screen', '0');
   db.setSetting(d, 'one_screen_start', '1');
   // Drivers check in on their phones for the enduro, so the team phone can be photographed.
-  d.prepare("UPDATE race_setups SET entry_mode = (SELECT entry_mode FROM race_setups WHERE name = 'GT3 Standard') WHERE name = 'Fun Enduro'").run();
+  d.prepare("UPDATE race_setups SET entry_mode = (SELECT entry_mode FROM race_setups WHERE name = 'GT3 Standard') WHERE name IN ('Fun Enduro', 'Multi-class 6 Hours')").run();
   // The reports with a made-up club's branding (tools/brands/) shouldn't name another club beside each driver.
   d.prepare("UPDATE race_drivers SET club_name = NULL WHERE race_id IN (SELECT id FROM races WHERE event_id IN (SELECT id FROM events WHERE name LIKE '%Club night%') OR name LIKE '%Club night%')").run();
   d.close();
   return file;
 }
+
+/** What somebody at the club would have typed, in the picture's language. */
+const NAMES = {
+  en: { classEnduro: 'Class enduro', sixHours: 'Six hours', rows: ['Start and finish', 'Back straight', 'Esses'] },
+  es: { classEnduro: 'Resistencia por clases', sixHours: 'Seis horas', rows: ['Meta', 'Recta trasera', 'Eses'] },
+  it: { classEnduro: 'Endurance per classi', sixHours: 'Sei ore', rows: ['Traguardo', 'Rettilineo opposto', 'Esse'] },
+  fr: { classEnduro: 'Endurance par classes', sixHours: 'Six heures', rows: ['Arrivée', 'Ligne opposée', 'Esses'] },
+  de: { classEnduro: 'Klassen-Langstrecke', sixHours: 'Sechs Stunden', rows: ['Start und Ziel', 'Gegengerade', 'S-Kurven'] },
+  nl: { classEnduro: 'Klassen-endurance', sixHours: 'Zes uur', rows: ['Start en finish', 'Achterste rechte stuk', 'S-bochten'] },
+};
 
 /** A plain drawing of a track, behind the see-through stream overlay (where a stream shows its camera). */
 const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="none"><rect width="1280" height="720" fill="#3b4a35"/><path d="M-60 640C300 560 420 180 760 170S1200 300 1360 250" fill="none" stroke="#c9ced3" stroke-width="300"/><path d="M-60 640C300 560 420 180 760 170S1200 300 1360 250" fill="none" stroke="#24292f" stroke-width="284"/>${[-96, -32, 32, 96].map((o, i) => `<path transform="translate(${o * 0.35} ${o})" d="M-60 640C300 560 420 180 760 170S1200 300 1360 250" fill="none" stroke="${['#e53935', '#1e88e5', '#43a047', '#fdd835'][i]}" stroke-width="5" opacity=".9"/>`).join('')}</svg>`)}`;
@@ -66,6 +76,7 @@ const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w
     const phone = kind === 'phone' || kind === 'guest';
     const c = await browser.newContext(phone
       ? { viewport: { width: 390, height: 780 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true, colorScheme: theme }
+      : kind === 'tablet' || kind === 'marshal' ? { viewport: kind === 'tablet' ? { width: 1024, height: 768 } : { width: 390, height: 780 }, deviceScaleFactor: 1.25, isMobile: true, hasTouch: true, colorScheme: theme }
       : { viewport: { width: 1280, height: kind === 'tv' ? 720 : 800 }, deviceScaleFactor: 1, colorScheme: theme });
     await c.addInitScript((t) => {
       try { localStorage.setItem('apex.themeChoice', t); localStorage.setItem('apex.theme', t); } catch (e) { /* no storage */ }
@@ -76,7 +87,7 @@ const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w
       });
     }, theme);
     await c.route('**/api/public/licence', (r) => r.fulfill({ json: {} }));
-    if (kind !== 'guest') await c.request.post(`${BASE}/api/auth/login`, { data: { username: 'alex', password: 'test1' } });
+    if (kind !== 'guest') await c.request.post(`${BASE}/api/auth/login`, { data: { username: kind === 'marshal' ? 'marshal' : 'alex', password: 'test1' } });
     return (made[k] = c);
   };
   const admin = await context('dark', 'desk');
@@ -87,8 +98,11 @@ const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w
     return j;
   };
   // APEX's own layouts by their English names, so before the language changes
-  const enduroSetup = (await api('/template-catalogue?type=endurance')).items.find((x) => x.name === 'Fun Enduro');
+  const enduros = (await api('/template-catalogue?type=endurance')).items, enduroSetup = enduros.find((x) => x.name === 'Fun Enduro'), classEnduro = enduros.find((x) => x.name === 'Multi-class 6 Hours');
+  const roundRobin = (await api('/rotations')).find((x) => x.name === 'Round Robin'), teams = (await api('/teams')).slice(0, 4);
+  const names = NAMES[LANG], classic = { name: 'Demo Classic' };
   const layouts = await api('/screen-layouts').then((l) => (Array.isArray(l) ? l : l.layouts || []));
+  const sectorsBoard = layouts.find((x) => /^Sectors board/.test(x.name)) || {};
   const overlays = await api('/screen-layouts?kind=overlay').then((l) => (Array.isArray(l) ? l : l.layouts || []));
   const studio = (await api('/screen-layouts?kind=overlay').then((l) => (Array.isArray(l) ? l : l.layouts || []))).concat(layouts).find((x) => x.kind === 'overlay' && /Broadcast heats/i.test(x.name)) || {};
   await api('/preferences', 'PUT', { language: CODES[LANG] });
@@ -187,7 +201,7 @@ const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w
     await page.locator('.btn.primary').first().click();
     await page.waitForTimeout(1500);
   });
-  await both('phone-calendar', 'guest', url('/phone?calendar=1'));
+  await both('phone-calendar-save', 'guest', async (page) => { await url('/phone?calendar=1', 1800)(page); await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(300); });
   await both('overlay-studio', 'tv', async (p) => { await url(`/overlay?preview=1&rehearse=1&layout=${studio.uid}&phase=racing`, 9000)(p); await camera(p); }, ['dark']);
   await both('championship', 'desk', at('results/championship/3', 1800));
   const events = await api('/events?from=2000-01-01&to=2030-01-01');
@@ -246,7 +260,7 @@ const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w
   if (want('branding')) { await dress(S.BRANDS[0]); await both('branding', 'desk', at('setup/branding', 5000)); await dress(null); }
 
   // --------------------------------------------------------------- a race
-  if (want('brand', 'left-column', 'race-control', 'race-screen', 'screen-2', 'lane-screen', 'overlay', 'phone-hub', 'phone-live', 'phone-race-control', 'phone-race-screen', 'track-call', 'heat-review', 'phone-results')) {
+  if (want('brand', 'left-column', 'race-control', 'race-screen', 'screen-2', 'lane-screen', 'overlay', 'phone-hub', 'phone-live', 'phone-race-control', 'phone-race-screen', 'track-call', 'heat-review', 'phone-results', 'phone-trackside', 'tablet-trackside', 'tablet-control', 'tablet-lane', 'tablet-screen')) {
     // Six names that read well in every language.
     const pick = ['Emma', 'Liam', 'Nadia', 'Dylan', 'Chantal', 'Wayne', 'Neil', 'Leigh', 'Deon', 'Gareth'].map((n) => D.find((d) => d.first_name === n)).filter(Boolean);
     const field = [...new Set([...pick, ...D])].slice(0, 10);
@@ -262,6 +276,12 @@ const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w
     await both('overlay', 'tv', async (p) => { await url('/overlay', 2500)(p); await camera(p); }, ['dark']);
     await both('phone-hub', 'guest', url('/phone'));
     await both('phone-live', 'guest', url('/standings'));
+    const trackside = async (page) => { await page.addInitScript(() => localStorage.setItem('apex.rc.trackside', '1')); await url('/#/live', 2500)(page); };
+    await both('phone-trackside', 'phone', trackside);
+    await both('tablet-trackside', 'tablet', trackside);
+    await both('tablet-control', 'tablet', async (page) => { await page.addInitScript(() => localStorage.setItem('apex.rc.trackside', '0')); await url('/#/live', 2500)(page); });
+    await both('tablet-lane', 'tablet', url('/lane/1', 2000), ['dark']);
+    await both('tablet-screen', 'tablet', async (p, t) => { await url('/display?kiosk=1', 2200)(p); await look(p, t); });
     await both('phone-race-control', 'phone', url('/#/live', 2500));
     await both('phone-race-screen', 'phone', async (p, t) => { await url('/display?phone=1', 2200)(p); await look(p, t); }, ['dark']);
     // with the club's logo in the top bar
@@ -284,27 +304,231 @@ const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w
     }
     await both('phone-results', 'guest', url(`/results?race=${night.id}`));
   }
-  if (want('phone-team', 'enduro-control')) {
+  if (want('enduro-control')) {
     // an enduro in pairs, every driver checked in on a phone
     for (const end of ['abort', 'exit']) await api(`/live/race/${end}`, 'POST', {}).catch(() => {});
     await api('/system', 'PUT', { simulator_speed: 1 });
     const own = await api(`/race-setups/${enduroSetup.id}/make-mine`, 'POST', { name: enduroSetup.name + ' 2' });
     await api(`/race-setups/${own.id}/steps/teams`, 'PUT', { value: { 'teams.forming': 'drawn', 'teams.size.min': 2, 'teams.size.max': 3, 'teamPhones.mode': true } });
     const day = (await api(`/race-setups/${own.id}/start`, 'POST', {})).day, key = day.classes.at(-1).key;
-    const crew = ['Emma', 'Liam', 'Nadia', 'Dylan', 'Chantal', 'Wayne', 'Neil', 'Leigh'].map((n) => D.find((d) => d.first_name === n)).filter(Boolean), phones = [];
-    for (const d of crew) phones.push(await api('/public/signin', 'POST', { driver_id: d.id, class_keys: [key] }));
+    const crew = ['Emma', 'Liam', 'Nadia', 'Dylan', 'Chantal', 'Wayne', 'Neil', 'Leigh'].map((n) => D.find((d) => d.first_name === n)).filter(Boolean);
+    for (const d of crew) await api('/public/signin', 'POST', { driver_id: d.id, class_keys: [key] });
     await api(`/nights/${day.id}`, 'PUT', { direction: 'cw' });
     await api(`/nights/${day.id}/next`, 'POST', {});
     await api('/live/race/start', 'POST', { shortMarshals: true, carsNotReady: true });
     await sleep(30000);
-    const me = phones[0];
-    await both('phone-team', 'guest', async (page) => {
-      await page.goto(`${BASE}/signin`);
-      await page.evaluate((m) => { localStorage.setItem('apex-signin', JSON.stringify(m)); localStorage.setItem('apex-driver', JSON.stringify({ id: m.driverId, name: m.name })); }, me);
-      await page.reload();
-      await page.waitForTimeout(4000);
-    });
     await both('enduro-control', 'desk', at('live', 1800));
+  }
+  // ------------------------------------------------ championships and enduros: their setup, step by step
+  /** One step of a race setup, picked by its name in the list of steps. */
+  const setupStep = (type, id, title, more) => async (page) => {
+    await at(`race-day/${type}/${id}`, 1600)(page);
+    await page.locator('.wz-steps li', { hasText: title }).first().click();
+    await page.waitForTimeout(1200);
+    if (more) await more(page);
+  };
+  const answer = (id) => (k, value) => api(`/race-setups/${id}/steps/${k}`, 'PUT', { value });
+  const titleOf = (v, k) => v.steps.find((x) => x.id === k).title;
+  /** The page of a PDF that has `text`-like position `n` (1 = first), as a picture of its top. */
+  const pdf = async (name, addr, n = 1) => {
+    if (!want(name)) return;
+    const f = path.join(dir, `${name}.pdf`);
+    fs.writeFileSync(f, await (await admin.request.fetch(`${BASE}/api${addr}`)).body());
+    execFileSync('pdftoppm', ['-png', '-r', '96', '-f', String(n), '-l', String(n), '-singlefile', '-x', '0', '-y', '0', '-W', '794', '-H', '560', f, path.join(OUT, `${name}-dark`)]);
+  };
+  if (want('champ-rounds', 'champ-seeding', 'champ-scoring')) {
+    const { id } = await api('/race-setups', 'POST', { race_type: 'championship' }), set = answer(id), day = (n) => new Date(Date.UTC(2027, 0, 14 + 28 * n)).toISOString().slice(0, 10);
+    let v = await set('car_class', 3);
+    await set('entry', 'both');
+    await set('season', { start: '2027-01-01', end: '2027-12-31' });
+    await set('rounds', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => ({ date: day(n) })));
+    v = await set('enrolment', { ids: D.slice(0, 16).map((d) => d.id) });
+    await both('champ-rounds', 'desk', setupStep('championship', id, titleOf(v, 'rounds')));
+    await both('champ-seeding', 'desk', setupStep('championship', id, titleOf(v, 'seeding')));
+    await both('champ-scoring', 'desk', setupStep('championship', id, titleOf(v, 'scoring')));
+  }
+  await both('exports', 'desk', at('results/reports', 1800, async (page) => { await page.evaluate(() => window.scrollTo(0, 420)); await page.waitForTimeout(300); }));
+  await both('scrut-list', 'desk', at('setup/scrutineering', 1800, async (page) => { await page.locator('.sc-tiles a').first().click(); await page.waitForTimeout(1200); await page.evaluate(() => window.scrollTo(0, 470)); await page.waitForTimeout(300); }));
+  await pdf('champ-report', '/championships/3/pdf');
+
+  if (!only || only.some((x) => /^(enduro-(length|teams|lanes|style|classes|stints|pits|penalties|plus-.+|requests)|phone-team-.+|.*scrut.*|tablet-scrut)$/.test(x))) {
+    // four teams, two classes, fuel, tyres and driver limits, checked after the race
+    const prepare = async (name, minutes, stint, drive, changes) => {
+      const { id } = await api(`/race-setups/${classEnduro.id}/make-mine`, 'POST', { name }), set = answer(id);
+      await set('template', 'blank');
+      await set('classes', { classes: 'Prototype, GT' });
+      await set('duration', { 'duration.minutes': minutes });
+      await set('teams', { teamIds: teams.map((x) => x.id), 'teamPhones.mode': true });
+      await set('rotation', { 'rotation.laneChange.windowSeconds': 20, 'rotation.rotationUid': roundRobin.uid });
+      await set('stints', { 'stints.driverChange': 'at_pit_stop', 'stints.minStintMinutes': stint[0], 'stints.maxStintMinutes': stint[1], 'stints.perDriver.minMinutes': drive[0], 'stints.perDriver.maxMinutes': drive[1] });
+      await set('pits', { 'pits.minStopSeconds': 10, 'pits.tyres.enabled': true });
+      await set('pits', { 'pits.tyres.requiredChanges': changes, 'pits.tyres.minStopSeconds': 10, 'pits.fuel.enabled': true });
+      await set('pits', { 'pits.fuel.tankLaps': 80, 'pits.fuel.refuelSeconds': 5, 'pits.fuel.windowLaps': 50, 'pits.fuel.empty': 'lane_cut' });
+      await set('penalties', { 'penalties.protest.enabled': true });
+      await set('start', { 'start.style': 'standing', 'start.grid': 'entry' });
+      await set('scrutineering', { on: true });
+      return [id, await set('scrutineering', { when: 'after', topN: 3 })];
+    };
+    const race = async (id, phones) => {
+      const day = (await api(`/race-setups/${id}/start`, 'POST', {})).day, cls = day.classes.at(-1), signed = {};
+      for (const x of cls.teamCheckin) {
+        if (phones) for (const m of x.members.slice(0, 2)) signed[m.id] = await api('/public/signin', 'POST', { driver_id: m.id, class_keys: [cls.key], birth_year: 1988 }).catch((e) => console.log(LANG, 'phone', e.message));
+        await api(`/nights/${day.id}/classes/${cls.key}/teams/${x.id}`, 'PUT', { in: true, members: x.members.map((m) => m.id) });
+      }
+      await api(`/nights/${day.id}`, 'PUT', { direction: 'cw' });
+      const ids = await api(`/nights/${day.id}/next`, 'POST', {});
+      await api('/live/race/start', 'POST', { shortMarshals: true, carsNotReady: true });
+      return { ...ids, teams: cls.teamCheckin, signed };
+    };
+    const act = (what, body) => api(`/live/race/enduro/${what}`, 'POST', body).catch((e) => console.log(LANG, what, e.message));
+    const state = async () => (await api('/live')).race;
+    const until = async (ok, tries = 160) => { for (let i = 0; i < tries && !(await ok(await state())); i++) await sleep(500); };
+    const steps = [['enduro-style', 'style'], ['enduro-length', 'duration'], ['enduro-teams', 'teams'], ['enduro-lanes', 'rotation'], ['enduro-stints', 'stints'], ['enduro-pits', 'pits'], ['enduro-penalties', 'penalties']];
+    const live = ['enduro-plus-control', 'enduro-plus-screen', 'enduro-requests', 'phone-team-race', 'phone-team-ask', 'phone-team-rules'];
+    if (want(...steps.map((x) => x[0]), ...live)) {
+      const [id, v] = await prepare(names.classEnduro, 360, [20, 60], [60, 240], 3);
+      for (const [n, k] of steps) await both(n, 'desk', setupStep('endurance', id, titleOf(v, k), async (page) => {
+        if (k === 'pits' || k === 'penalties') await page.evaluate(() => window.scrollTo(0, 0));
+      }));
+      if (want(...live)) {
+        const r = await race(id, true), team = (n) => r.teams[n];
+        const stop = async (n) => { await act('pit-in', { teamId: team(n).id }); await sleep(1500); await act('pit-out', { teamId: team(n).id, tyres: true, fuel: true, memberId: team(n).members[1].id }); };
+        await api('/system', 'PUT', { simulator_speed: 10 });
+        await until((x) => x.endurance.raceMs > 75000);
+        await stop(1);
+        await until((x) => x.endurance.raceMs > 150000);
+        await stop(3);
+        await until((x) => x.endurance.raceMs > 200000);
+        await api('/system', 'PUT', { simulator_speed: 1 });
+        await act('penalty', { teamId: team(2).id, penaltyId: (await state()).endurance.offered[2].id });
+        await act('pit-in', { teamId: team(0).id });
+        await both('enduro-plus-screen', 'tv', async (p, t) => { await url('/display?kiosk=1', 2500)(p); await look(p, t); });
+        await both('enduro-plus-control', 'desk', at('live', 1800, async (page) => { await page.locator('main table').first().waitFor(); await page.waitForTimeout(500); }));
+        // the captain's phone of the team with the penalty
+        const me = r.signed[team(2).members[0].id];
+        if (me) {
+          const phone = (more) => async (page) => {
+            await page.goto(`${BASE}/signin`);
+            await page.evaluate((m) => { localStorage.setItem('apex-signin', JSON.stringify(m)); localStorage.setItem('apex-driver', JSON.stringify({ id: m.driverId, name: m.name })); }, me);
+            await page.reload();
+            await page.waitForTimeout(4000);
+            for (const t of await page.locator('.tp-toast').all()) await page.locator('.tp-toast').first().click().catch(() => {}); // its notices, over the top of the page
+            if (more) { await page.locator(more).first().evaluate((el) => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -12); }); await page.waitForTimeout(300); }
+          };
+          await both('phone-team-race', 'guest', phone());
+          await both('phone-team-rules', 'guest', phone('.tp-obl'));
+          // the captain asks for a marshal, race control has to answer
+          const s = await api('/public/team/join', 'POST', { me: me.driverId, t: me.token }).catch((e) => console.log(LANG, 'join', e.message));
+          if (s) await api('/public/team/action', 'POST', { s: s.token || s.s, kind: 'marshal', key: `web-${Date.now()}`, data: { lane: 1 } }).catch((e) => console.log(LANG, 'ask', e.message));
+          await both('phone-team-ask', 'guest', phone('.tp-actions'));
+          await both('enduro-requests', 'desk', at('live', 1800));
+        }
+      }
+      for (const end of ['abort', 'exit']) await api(`/live/race/${end}`, 'POST', {}).catch(() => {});
+    }
+    if (want('scrut-page', 'phone-scrut', 'tablet-scrut')) {
+      for (const end of ['abort', 'exit']) await api(`/live/race/${end}`, 'POST', {}).catch(() => {});
+      const [id] = await prepare(names.classEnduro, 6, [1, 4], [1, 5], 1);
+      const { raceId, eventId } = await race(id);
+      await api('/system', 'PUT', { simulator_speed: 10 });
+      const quiet = (p, body = {}) => api(`/live/race/${p}`, 'POST', body).catch(() => {});
+      await until(async (r) => {
+        if (r.endurance?.window) await quiet('enduro/confirm-all');
+        if (r.phase === 'review') { await quiet('next'); await quiet('finalize'); }
+        if (r.phase === 'staging') await quiet('start', { shortMarshals: true, carsNotReady: true });
+        return r.phase === 'final';
+      });
+      await sleep(1000);
+      const list = await api(`/scrutineering/events/${eventId}`);
+      console.log(LANG, 'after the race', (await state()).phase, list.afterOpen, list.cars.length);
+      if (list.cars.length) {
+        const { url: link } = await api(`/scrutineering/events/${eventId}/scrutineers`, 'POST', { name: 'Gareth' });
+        const check = async (page) => { await page.goto(String(new URL(link.replace(/^https?:\/\/[^/]+/, ''), BASE))); await page.waitForTimeout(1500); await page.locator('button, a, .card').filter({ hasText: list.cars[0].name || list.cars[0].driver }).last().click(); await page.waitForTimeout(1200); };
+        await both('phone-scrut', 'guest', check);
+        await both('tablet-scrut', 'tablet', check);
+        await both('scrut-page', 'desk', at(`scrutineering/${eventId}`, 1800));
+      }
+    }
+  }
+
+  // ------------------------------------------------ an event: the drivers', the pit crew's and a marshal's phone
+  if (want('phone-event', 'phone-event-plan', 'phone-pit', 'phone-marshal')) {
+    for (const end of ['abort', 'exit']) await api(`/live/race/${end}`, 'POST', {}).catch(() => {});
+    const { id, steps } = await api('/race-setups', 'POST', { race_type: 'event' }), set = answer(id), today = new Date().toISOString().slice(0, 10);
+    await set('template', steps[0].options.find((o) => (o.title || o.name) === classic.name).id);
+    await set('phone_checkin', 'on');
+    await set('date', { date: today, time: '09:00' });
+    await set('car_class', 3);
+    await set('marshalling', 2);
+    await set('people', { scrutineers: '', pitCrew: true, pitNames: 'Sam' });
+    await api(`/race-setups/${id}/confirm`, 'POST', {});
+    const e = (await api(`/events?from=${today}&to=${today}`)).pop();
+    const field = ['Emma', 'Liam', 'Nadia', 'Dylan', 'Chantal', 'Wayne', 'Neil', 'Leigh'].map((n) => D.find((d) => d.first_name === n)).filter(Boolean);
+    for (const d of field) await api(`/events/${e.id}/event-drivers`, 'POST', { nickname: d.nickname, first_name: d.first_name, surname: d.surname });
+    await api(`/events/${e.id}/phone-login`, 'PUT', { on: true });
+    await api(`/events/${e.id}/vet`, 'POST', { allPresent: true, direction: 'cw' });
+    await api('/system', 'PUT', { simulator_speed: 10 });
+    await api(`/events/${e.id}/races/${(await api(`/events/${e.id}`)).races[0].id}/start`, 'POST', {});
+    const go = { shortMarshals: true, carsNotReady: true };
+    await api('/live/race/start', 'POST', go);
+    const first = (await api('/live')).race.lanes.map((l) => l.driverId ?? l.driver?.id).filter(Boolean);
+    for (let i = 0; i < 90 && (await api('/live')).race?.phase !== 'review'; i++) await sleep(500);
+    await api('/live/race/next', 'POST', {});
+    await api('/system', 'PUT', { simulator_speed: 1 });
+    const crew = await api(`/events/${e.id}/pit-crew`), next = (await api('/live')).race.lanes.map((l) => l.driverId ?? l.driver?.id).filter(Boolean);
+    for (const c of crew.cars) if (next.includes(c.driverId) || c.spot < 4) for (const k of ['place', ...(next[0] === c.driverId ? ['out'] : [])]) await api(`/events/${e.id}/pit-crew/cars/${c.driverId}/${k}`, 'POST', {}).catch(() => {});
+    const { url: link } = await api(`/events/${e.id}/phone-codes/link`, 'POST', { kind: 'pit', name: 'Sam' });
+    await both('phone-pit', 'guest', url(`/pit${new URL(link).search}`));
+    await api('/live/race/start', 'POST', go);
+    await sleep(3000);
+    const drove = crew.cars.find((c) => first.includes(c.driverId)) || crew.cars[0];
+    const event = (y) => async (page) => {
+      await page.goto(`${BASE}/event`);
+      await page.evaluate((m) => localStorage.setItem('apex-driver', JSON.stringify(m)), { id: drove.driverId, name: drove.name });
+      await page.reload();
+      await page.waitForTimeout(2500);
+      if (y) { await page.locator('.ev-stint button').first().click(); await page.waitForTimeout(1200); await page.locator('.ev-stint').first().evaluate((el) => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -50); }); await page.waitForTimeout(300); }
+    };
+    await both('phone-event', 'guest', event());
+    await both('phone-event-plan', 'guest', event(true));
+    await api(`/users/${D.find((d) => d.club_id === D[0].club_id && d.id !== 1 && d.first_name !== 'Alex').id}`, 'PUT', { username: 'marshal', password: 'test1', roles: ['apex-marshal'] });
+    await both('phone-marshal', 'marshal', url('/', 3000));
+  }
+
+  // ------------------------------------------------ an Arduino Mega with three rows of sensors
+  if (want('track-rows', 'row-test', 'sectors-control', 'sectors-screen', 'sectors-board', 'sectors-results', 'start-place')) {
+    for (const end of ['abort', 'exit']) await api(`/live/race/${end}`, 'POST', {}).catch(() => {});
+    const track = (await api('/tracks')).find((x) => x.active);
+    await api(`/tracks/${track.id}`, 'PUT', { ...track, sensor_rows: { start: 1, rows: names.rows.map((name, i) => ({ row: i + 1, name, marker: [0, 34, 68][i] })) } });
+    await both('track-rows', 'desk', at('setup/tracks', 1500, async (page) => {
+      await page.locator('main tr, main .card').filter({ hasText: track.name }).last().locator('button').filter({ hasText: word('common.edit') }).first().click();
+      await page.waitForTimeout(1200);
+      await page.locator('.srows').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(400);
+    }));
+    await api('/system', 'PUT', { simulator_speed: 1 });
+    const pick = ['Emma', 'Liam', 'Nadia', 'Dylan'].map((n) => D.find((d) => d.first_name === n)).filter(Boolean);
+    const { raceId: id } = await api('/events/adhoc', 'POST', { template_id: tpl('club-night').id, direction: 'cw', entries: pick.map((d) => ({ driver_id: d.id })) });
+    await api('/live/race/start', 'POST', { shortMarshals: true, carsNotReady: true });
+    await sleep(38000);
+    await both('sectors-screen', 'tv', async (p, t) => { await url('/display?kiosk=1', 2200)(p); await look(p, t); });
+    await both('sectors-control', 'desk', at('live', 1800, async (page) => { await page.locator('main').getByText(word('sectors.sectors'), { exact: true }).first().click(); await page.waitForTimeout(800); }));
+    await both('row-test', 'desk', at('setup/hardware', 26000, async (page) => { await card(word('sensorRows.testTitle'))(page); await page.evaluate(() => window.scrollBy(0, -80)); await page.waitForTimeout(300); }));
+    const board = sectorsBoard;
+    await both('sectors-board', 'tv', url(`/display?layout=${board.id}&tile=1`, 3000), ['dark']);
+    if (want('sectors-results')) {
+      await api('/system', 'PUT', { simulator_speed: 10 });
+      const phase = async () => (await api('/live')).race?.phase;
+      for (let h = 0; h < 5; h++) {
+        for (let i = 0; i < 70 && !['review', 'final'].includes(await phase()); i++) await sleep(500);
+        if ((await phase()) === 'final') break;
+        await api('/live/race/next', 'POST', {}).catch(() => {});
+        await api('/live/race/start', 'POST', { shortMarshals: true, carsNotReady: true }).catch(() => {});
+      }
+      console.log(LANG, 'sectors race', await phase());
+      await api('/live/race/finalize', 'POST', {}).catch((e) => console.log(LANG, e.message));
+      await both('sectors-results', 'desk', at(`results/race/${id}`, 1800, async (page) => { await page.locator('main .tabs').getByText(word('sectors.sectors'), { exact: true }).click(); await page.waitForTimeout(900); }));
+    }
   }
   await browser.close();
   srv.kill();

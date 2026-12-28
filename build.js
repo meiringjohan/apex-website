@@ -67,8 +67,8 @@ function page(T, name, addon) {
 
   /** A picture of the app: the light and the dark one, whichever the page is showing. */
   const shot = (n, cls = '', cap = true, eager = false) => {
-    const kind = n.startsWith('phone-') ? 'phone' : /-report$/.test(n) ? 'page' : /^(race-screen|screen-2|lane-screen|overlay|overlay-studio|screen-signin|track-call|left-column|[plo]-.+|lane-.+|.+-(wait|race|stream))$/.test(n) ? 'tv' : 'desk';
-    const [w, h] = kind === 'phone' ? [390, 780] : kind === 'tv' ? [1280, 720] : kind === 'page' ? [794, 560] : [1280, 800], alt = caption(T, n);
+    const kind = n.startsWith('phone-') ? 'phone' : n.startsWith('tablet-') ? 'tablet' : /-report$/.test(n) ? 'page' : /^(race-screen|screen-2|lane-screen|overlay|overlay-studio|screen-signin|track-call|left-column|enduro-plus-screen|sectors-screen|sectors-board|[plo]-.+|lane-.+|.+-(wait|race|stream))$/.test(n) ? 'tv' : 'desk';
+    const [w, h] = kind === 'phone' ? [390, 780] : kind === 'tablet' ? [1024, 768] : kind === 'tv' ? [1280, 720] : kind === 'page' ? [794, 560] : [1280, 800], alt = caption(T, n);
     const src = (t) => [l, 'en'].map((x) => `shots/${x}/${n}-${t}.webp`).find((f) => fs.existsSync(path.join(__dirname, f)));
     const d = src('dark'), g = src('light') || d;
     if (!d) { missing.add(`${l}: ${n}`); return ''; }
@@ -134,7 +134,8 @@ const split = (text, pic, flip = '') => `<section class="wrap split ${flip}"><di
 const head = (h1, lead, more = '') => `<section class="wrap head"><h1>${h1}</h1><p class="lead">${lead}</p>${more}</section>`;
 /** One tile for each add-on: which edition it is for and all it does. */
 const addTiles = (T, link, xs, all) => xs.map((a) => { const [n, one, , what] = T.addon.a[a]; return `<article><p class="tag">${S.HOME_ADDONS.includes(a) ? `${T.addon.home} · ${T.addon.inClub}` : T.addon.club}</p><h3><a href="${link(`add-ons/${a}.html`)}">${n}</a></h3><p>${one}</p>${list(what)}${all && counts(T, a) ? `<p class="small">${T.ships.comes}</p>${counts(T, a)}<p><a class="go" href="${link(`add-ons/${a}.html`)}#comes">${T.ships.more}</a></p>` : ''}</article>`; }).join('');
-const byPhone = (h, mega) => `<section class="wrap tsec"><h2>${mega ? h.comingH : h.camH}</h2><p>${h.camP}</p><div class="eds fit">${[...(mega ? [[h.megaH, h.mega]] : []), [h.camHomeH, h.camHome], [h.camClubH, h.camClub]].map(([t, l]) => `<article><p class="tag">${h.camTag}</p><h3>${t}</h3>${list(l)}</article>`).join('')}</div></section>`;
+/** The phone as a lap counter (real pictures of the app) and at a sector point (a drawing, and its caption says so). */
+const byPhone = (T, shot, link) => { const h = T.hardware; return `<section class="wrap band"><div class="words"><h2>${h.camH}</h2><p>${h.camP}</p></div><div class="eds"><article><h3>${h.camHomeH}</h3>${list(h.camHome)}<div class="phones two">${shot('phone-cam-setup')}${shot('phone-cam-timing')}</div></article><article><h3>${h.camClubH}</h3>${list(h.camClub)}<div class="phones two">${shot('phone-cam-split')}</div><p><a class="go" href="${link('add-ons/sector-timing.html')}">${T.addon.a['sector-timing'][0]}</a></p></article></div></section>`; };
 const VIEWS = {
   index({ T, ui, link, shot, keep }) { const h = T.home, dec = (s) => (T.lang === 'en' ? s : s.replace('.', ','));
     const lines = h.iN; const go = (p, t) => `<p><a class="go" href="${link(p)}">${t}</a></p>`;
@@ -179,11 +180,15 @@ ${S.SECTIONS.map((s, i) => { const tags = s.tags.split(' '); return `<section cl
 + `<section class="wrap band">${gallery(shot, Object.keys(S.OVERLAY_SHOTS))}${['overlays', 'graphics', 'zones', 'scenes', 'director'].map((k) => ship(T, 'broadcast-studio', k)).join('')}</section>`
 + split(`<h2>${s.sH}</h2><p>${s.sP}</p><p><a class="go" href="${link('add-ons/stream-overlay.html')}">Stream Overlay</a></p>`, shot('overlay')) + `<section class="wrap band"><div class="words"><h2>${s.kH}</h2><p>${s.kP}</p></div>${gallery(shot, Object.keys(S.LOOK_SHOTS))}</section>`; },
 
-  phone({ T, shot }) { const p = T.phone;
-    return head(p.h1, p.lead) + `<div class="wrap pgrid">${p.blocks.map(([k, h, d, l]) => `<article>${shot(S.PHONE_SHOTS[k], '', false)}<div><h2>${h}</h2><p>${d}</p>${list(l)}</div></article>`).join('')}</div>` + split(`<h2>${p.qH}</h2><p>${p.qP}</p>`, shot('qr-codes')) + byPhone(T.hardware); },
+  phone({ T, shot, link, addName }) { const p = T.phone, B = Object.fromEntries(p.blocks.map((x) => [x[0], x]));
+    const name = (g) => p.groups[g] || `<a href="${link(`add-ons/${g}.html`)}">${addName(g)}</a>`;
+    return head(p.h1, p.lead) + byPhone(T, shot, link)
++ S.PHONE_GROUPS.map(([g, ks]) => `<section class="wrap pgroup" id="${g}"><h2>${name(g)}</h2><div class="pgrid">${ks.map((k) => { const [, h, d, l] = B[k]; return `<article>${shot(S.PHONE_SHOTS[k], '', false)}<div><h3>${h}</h3><p>${d}</p>${list(l)}</div></article>`; }).join('')}</div></section>`).join('')
++ `<section class="wrap band" id="tablet"><div class="words"><h2>${p.tH}</h2><p>${p.tP}</p></div><div class="tabs">${Object.entries(S.TABLET_SHOTS).map(([k, n]) => `<article>${shot(n, '', false)}<h3>${p.tabs[k][0]}</h3><p>${p.tabs[k][1]}</p></article>`).join('')}</div>${list(p.tL)}</section>`
++ split(`<h2>${p.qH}</h2><p>${p.qP}</p>`, shot('qr-codes')); },
 
-  hardware({ T, shot }) { const h = T.hardware;
-    return head(h.h1, h.lead) + `<section class="wrap tsec"><h2>${h.lcH}</h2>${table(h.lcCols, h.lcRows, 'wide')}</section>` + byPhone(h, true) + split(`<h2>${h.trH}</h2>${list(h.trL)}`, shot('hardware'))
+  hardware({ T, shot, link }) { const h = T.hardware;
+    return head(h.h1, h.lead) + `<section class="wrap tsec"><h2>${h.lcH}</h2>${table(h.lcCols, h.lcRows, 'wide')}</section>` + split(`<h2>${h.megaH}</h2><p>${h.megaP}</p>${list(h.mega)}<p>${h.megaS.replace('{0}', link('add-ons/sector-timing.html'))}</p>`, shot('track-rows') + shot('row-test')) + byPhone(T, shot, link) + split(`<h2>${h.trH}</h2>${list(h.trL)}`, shot('hardware'))
 + `<section class="wrap band"><div class="words"><h2>${h.seH}</h2><p>${h.seP}</p></div><div class="cards2">${['hw-pins', 'hw-trackmate', 'hw-rc', 'network'].map((n, i) => { const [t, x] = h.seCards[i].split('|'); return `<article>${shot(n, '', false)}<h3>${t}</h3><p>${x}</p></article>`; }).join('')}</div></section>`
 + `<section class="wrap tsec"><h2>${h.coH}</h2>${table(h.coCols, h.coRows)}<p class="small">${h.coNote}</p></section><section class="wrap split hs"><div class="words"><h2>${h.wiH}</h2><p>${h.wiP}</p></div>${D.hotspot(T)}</section>`; },
 
@@ -209,7 +214,9 @@ ${S.SECTIONS.map((s, i) => { const tags = s.tags.split(' '); return `<section cl
 };
 function addonPage({ T, link, shot, keep }, a) { const t = T.addon, [n, one, who, what] = t.a[a], home = S.HOME_ADDONS.includes(a);
   return `<section class="wrap head"><p class="tag">${home ? `${t.home} · ${t.inClub}` : t.club}</p><h1>${n}</h1><p class="lead">${one}</p></section>
-<section class="wrap split top0"><div class="words"><h2>${t.does}</h2>${list(what)}<h2>${t.who}</h2><p>${who}</p><p class="cta">${keep()}<a class="btn quiet" href="${link('packages.html')}">${t.back}</a></p></div><div class="pics">${S.ADDON_SHOTS[a].map((x) => shot(x)).join('')}</div></section>${S.ADDON_GALLERY[a] ? `<section class="wrap band">${gallery(shot, S.ADDON_GALLERY[a])}</section>` : ''}${listsOf(a).length ? `<section class="wrap tsec" id="comes"><h2>${T.ships.comes}</h2>${listsOf(a).map((k) => ship(T, a, k, SHIPS.en[a][k].length <= 40)).join('')}</section>` : ''}`; }
+<section class="wrap split top0"><div class="words"><h2>${t.does}</h2>${list(what)}<h2>${t.who}</h2><p>${who}</p><p class="cta">${keep()}<a class="btn quiet" href="${link('packages.html')}">${t.back}</a></p></div><div class="pics">${S.ADDON_SHOTS[a].map((x) => shot(x)).join('')}</div></section>${(t.more[a] || []).map(([h, p, l], i) => { const xs = S.ADDON_MORE[a][i], words = `<h2>${h}</h2><p>${p}</p>${l.length ? list(l) : ''}`, phones = xs.every((n) => n.startsWith('phone-'));
+    if (phones && xs.length > 1) return `<section class="wrap band"><div class="words">${words}</div><div class="phones">${xs.map((n) => shot(n)).join('')}</div></section>`;
+    return split(words, xs.map((n, k) => shot(n, k && n.startsWith('phone-') ? 'over' : '')).join(''), i % 2 ? '' : 'flip'); }).join('')}${S.ADDON_GALLERY[a] ? `<section class="wrap band">${gallery(shot, S.ADDON_GALLERY[a])}</section>` : ''}${listsOf(a).length ? `<section class="wrap tsec" id="comes"><h2>${T.ships.comes}</h2>${listsOf(a).map((k) => ship(T, a, k, SHIPS.en[a][k].length <= 40)).join('')}</section>` : ''}`; }
 
 // ---- write
 /** A number stays with its unit, and French punctuation with its word. */
