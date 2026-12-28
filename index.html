@@ -3,132 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>APEX Race Control · Slot car timing for home and club</title>
-<meta name="description" content="Accurate slot car lap timing and race management for home racers and clubs. Coming February 2027.">
+<title>APEX Race Control · Slot car timing and race control</title>
+<meta name="description" content="Slot car lap timing and race management for home tracks and clubs. Corrected lap times, races built from blocks, live screens, streaming and results on every phone. Coming February 2027.">
+<link rel="canonical" href="https://apexslotcarsystems.co.za/">
+<link rel="alternate" hreflang="en" href="https://apexslotcarsystems.co.za/">
+<link rel="alternate" hreflang="es" href="https://apexslotcarsystems.co.za/es/">
+<link rel="alternate" hreflang="it" href="https://apexslotcarsystems.co.za/it/">
+<link rel="alternate" hreflang="fr" href="https://apexslotcarsystems.co.za/fr/">
+<link rel="alternate" hreflang="de" href="https://apexslotcarsystems.co.za/de/">
+<link rel="alternate" hreflang="nl" href="https://apexslotcarsystems.co.za/nl/">
+<link rel="alternate" hreflang="x-default" href="https://apexslotcarsystems.co.za/">
+<meta property="og:type" content="website"><meta property="og:title" content="APEX Race Control · Slot car timing and race control"><meta property="og:description" content="Slot car lap timing and race management for home tracks and clubs. Corrected lap times, races built from blocks, live screens, streaming and results on every phone. Coming February 2027."><meta property="og:url" content="https://apexslotcarsystems.co.za/"><meta property="og:image" content="https://apexslotcarsystems.co.za/img/splash.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0a0c0f">
 <link rel="icon" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Saira.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){var t;try{t=localStorage.getItem('apex-look')}catch(e){}d.dataset.look=t||'auto';d.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'})(document.documentElement)</script>
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="nav">
-  <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="36" height="36"><span>APEX <b>Race Control</b></span></a>
-  <nav class="nav-panel" id="nav-panel" data-nav-panel>
-    <a href="index.html" class="is-active">Home</a>
-    <a href="timing.html">Timing</a>
-    <a href="screens.html">Screens</a>
-    <a href="phone.html">Phone</a>
-    <a href="hardware.html">Hardware</a>
-    <a href="pricing.html">Pricing</a>
-    <details class="nav-dd">
-      <summary>Add-ons</summary>
-      <div class="nav-dd-menu">
-        <span class="dd-label">Home</span>
-        <a href="add-ons/championship.html">Championship</a><a href="add-ons/endurance.html">Endurance</a><a href="add-ons/stream-overlay.html">Stream Overlay</a>
-        <span class="dd-label">Club</span>
-        <a href="add-ons/championship-plus.html">Championship Plus</a><a href="add-ons/endurance-plus.html">Endurance Plus</a><a href="add-ons/event-manager.html">Event Manager</a><a href="add-ons/event-manager-plus.html">Event Manager Plus</a><a href="add-ons/screen-studio.html">Screen Studio</a><a href="add-ons/broadcast-studio.html">Broadcast Studio</a><a href="add-ons/api.html">API</a><a href="add-ons/extra-track.html">Extra Track</a>
-      </div>
-    </details>
-    <a href="faq.html">FAQ</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-  <div class="nav-end">
-    <span class="currency-switch" role="group" aria-label="Currency">
-      <button type="button" data-currency-btn="ZAR" aria-pressed="false">ZAR</button>
-      <button type="button" data-currency-btn="USD" aria-pressed="false">USD</button>
-    </span>
-    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-panel">Menu</button>
-  </div>
-</header>
-
-<section class="hero hero-splash hero-splash--a" aria-label="Coming February 2027">
-  <div class="hero-splash-inner">
-    <div class="hero-mark">
-      <img class="hero-mark-logo" src="img/logo-light.png" width="48" height="48" alt="">
-      <span class="hero-mark-text">APEX <b>Race Control</b></span>
-    </div>
-    <p class="kicker">Coming</p>
-    <h1 class="date"><span class="m">February</span> <span class="y">2027</span></h1>
-    <p class="tagline">Precision Timing. Intelligent Control.</p>
-    <p class="lead">Slot car timing and race control for the garage track and the club hall.</p>
-    <a class="btn" href="mailto:info@apexslotcarsystems.co.za?subject=Keep%20me%20posted%20on%20APEX">Keep me posted</a>
-    <p class="muted hero-note">By clicking “Keep me posted” your email will only be used to notify you of APEX Race Control product launches and related updates. We will not sell or share it.</p>
-  </div>
-</section>
-<section id="timing" class="wrap">
-  <h2>Timing you can trust</h2>
-  <div class="grid3">
-    <div class="card"><h3>Clock correction</h3><p>Every lap is corrected against the computer’s accurate clock. A typical Arduino lap counter can drift 30 ms on a 6-second lap. APEX brings that down to 0.01 ms per lap with any supported counter, and 0.005 ms with the APEX lap counter (hardware interrupt timestamps). Trackmate hardware and an Arduino running the Race Coordinator Arduino sketch get the same correction.</p></div>
-    <div class="card"><h3>Part-lap learning</h3><p>APEX learns the track. Partial laps are calculated from the timing data so positions stay fair even when a car is mid-lap when the heat ends or a track call happens. Packs are timed exactly — cars crossing together are timed as precisely as a single car, even with bouncing contacts.</p></div>
-    <div class="card"><h3>Nothing lost</h3><p>Every lap is saved the moment it happens. A power cut or restart loses nothing. The lap counter times every lap itself and each lap is written immediately.</p></div>
-  </div>
-  <p class="cta-row"><a class="btn" href="timing.html">How timing works</a></p>
-</section>
-
-<section id="screens" class="wrap">
-  <h2>See it in action</h2>
-  <div class="grid3">
-    <div class="card"><img src="img/race control.png" alt="Race Control"><h3>Race Control</h3><p>Heat clock, running order with lap corrections, big Track call, race progress, live preview — everything to run the night from one screen.</p></div>
-    <div class="card"><img src="img/DS-01-step-03-club.png" alt="Live race screen"><h3>Live race screen</h3><p>The tower drivers and spectators see. Live order, laps, last and best, gaps, on-deck and lap records.</p></div>
-    <div class="card"><img src="img/PR-01-step-04-club.png" alt="Open practice"><h3>Open practice</h3><p>Each lane’s last lap, best lap and lap list on the big screen — club TV or any browser.</p></div>
-    <div class="card"><img src="img/QL-01-step-05-club.png" alt="Qualifying"><h3>Qualifying</h3><p>Single-car or multi-car qualifying with best lap counting and an on-deck list.</p></div>
-    <div class="card"><img src="img/RC-place-cars-after-resume.png" alt="Controlled restart"><h3>Controlled restart</h3><p>After a track call, place every car, tick each lane, then resume when the field is ready.</p></div>
-    <div class="card"><img src="img/home-review.jpg" alt="Heat review"><h3>Heat review</h3><p>Add or delete laps, strike false fastest laps, hand out penalties, then confirm.</p></div>
-    <div class="card"><img src="img/home-wizard.jpg" alt="Wizard"><h3>Wizard-driven setup</h3><p>Short steps with selection tiles. Next stays off until the step is complete.</p></div>
-    <div class="card"><img src="img/FS-01-step-04.png" alt="Get ready to race"><h3>Get ready to race</h3><p>Track, drivers, cars, first template — then start racing. Each step ticks itself when done.</p></div>
-    <div class="card"><img src="img/PH-01-step-07-home.png" alt="Phone race control"><h3>Race control on your phone</h3><p>Track call, resume, restart, end race, keep screen on — remote or full control surface. <a href="phone.html">See all phone screens</a>.</p></div>
-    <div class="card"><img src="img/PH-02-step-01-club.png" alt="Phone check-in"><h3>Phone check-in and more</h3><p>Drivers scan the race screen QR. Officials open race screen, stream director or race control.</p></div>
-    <div class="card"><img src="img/championship-standings.jpg" alt="Championships"><h3>Championships</h3><p>Seasons with dropped rounds and seeding. Clear standings and per-driver reports.</p></div>
-    <div class="card"><img src="img/home-results.jpg" alt="Results on phone"><h3>Results on every phone</h3><p>Scan the QR. Personal report with graphs and class rules — no app, no login.</p></div>
-  </div>
-  <p class="cta-row"><a href="screens.html">Screens &amp; streaming →</a> <a href="phone.html" style="margin-left:14px">Phone →</a></p>
-</section>
-
-<section id="autopilot" class="wrap">
-  <h2>Auto Pilot — Race Director and Broadcast Director</h2>
-  <div class="grid3">
-    <div class="card"><h3>Race Director</h3><p>Breaks between heats run themselves so the organiser can race too. Your click always wins. Handles late joins and early leavers.</p></div>
-    <div class="card"><h3>Broadcast Director</h3><p>Overlays and screens advance with the race; take control any time. Full Stream director detail lives in Broadcast Studio.</p></div>
-    <div class="card"><h3>Car test in a race</h3><p>During a Track call, power one lane to try a car without disrupting the order or results.</p></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>Wizard-driven everything</h2>
-  <div class="card band"><p>Every setup is a few short steps with selection tiles. Next stays off until the step is complete, and nothing starts blank. Quick race, championship, endurance, event — racing in minutes, not fighting menus.</p></div>
-</section>
-
-<section class="wrap">
-  <h2>Works on every phone and tablet</h2>
-  <div class="grid3">
-    <div class="card"><h3>Results on your phone</h3><p>Scan a QR code. Your personal report with graphs and class rules. No app, no login.</p></div>
-    <div class="card"><h3>Phone check-in</h3><p>Drivers scan the race screen QR, pick name, class and car. Smooth club nights with late arrivals.</p></div>
-    <div class="card"><h3>Race screens anywhere</h3><p>The same live race screen on a TV, laptop, tablet or phone.</p></div>
-    <div class="card"><h3>Voice call-outs</h3><p>Clear announcements of who’s next and key race events — never a driver’s name. Offline, male or female voice.</p></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>More that just works</h2>
-  <div class="grid3">
-    <div class="card"><h3>Fair heats</h3><p>Rotations put every driver on every lane. Late drivers and early leavers are handled; heats already run never change.</p></div>
-    <div class="card"><h3>Your hardware</h3><p>Works with the APEX lap counter, Trackmate hardware, or an Arduino running the Race Coordinator Arduino sketch. Same clock correction on all of them.</p></div>
-    <div class="card"><h3>Import history</h3><p>Moving from Race Coordinator or Trackmate? Import your database or exports — drivers, races, results, rotations and the rest.</p></div>
-  </div>
-  <p class="cta-row" style="justify-content:center"><a class="btn" href="pricing.html">See pricing</a></p>
-</section>
-
-<section id="contact" class="wrap">
-  <h2>Contact</h2>
-  <p>Questions or club enquiries? Email <a href="mailto:info@apexslotcarsystems.co.za">info@apexslotcarsystems.co.za</a>.</p>
-</section>
-
-<footer>
-  <img src="img/logo.png" alt="" width="28" height="28"> APEX Race Control · Home and Club editions · © 2026 APEX Slotcar Systems<br>
-  <small>Trackmate, Race Coordinator, Scalextric, Carrera, Carrera GO!!!, Slot.it, Ninco, Scaleauto, NSR, Sideways, Revoslot, MR Slotcar, Betta, JK Products, Red Fox, Arduino, Raspberry Pi, Windows and Mac, and all other product names and trademarks, belong to their respective owners. APEX Race Control is not affiliated with or endorsed by them.</small>
-</footer>
-<script src="pricing.js" defer></script>
 <script src="site.js" defer></script>
+</head>
+<body data-close="Close">
+<a class="skip" href="#main">Skip to the content</a>
+<div class="suggest" hidden data-suggest='{"es":["Esta página también está en español.","Leerla en español","Cerrar"],"it":["Questa pagina è anche in italiano.","Leggila in italiano","Chiudi"],"fr":["Cette page existe aussi en français.","La lire en français","Fermer"],"de":["Diese Seite gibt es auch auf Deutsch.","Auf Deutsch lesen","Schließen"],"nl":["Deze pagina is er ook in het Nederlands.","Lees in het Nederlands","Sluiten"]}'></div>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><img src="img/logo-white.png" alt="" class="on-dark" height="34"><img src="img/logo-light.png" alt="" class="on-light" height="34"><span>APEX <b>Race Control</b></span></a>
+<nav id="nav" class="nav" aria-label="Menu"><a href="features.html">Features</a><a href="timing.html">Timing</a><a href="screens.html">Screens</a><a href="phone.html">Phone</a><a href="hardware.html">Hardware</a><a href="pricing.html">Pricing</a>
+<details class="dd"><summary>Add-ons</summary><div class="dd-menu"><span>For Home</span><a href="add-ons/championship.html">Championship</a><a href="add-ons/endurance.html">Endurance</a><a href="add-ons/stream-overlay.html">Stream Overlay</a><span>For Club</span><a href="add-ons/championship-plus.html">Championship Plus</a><a href="add-ons/endurance-plus.html">Endurance Plus</a><a href="add-ons/event-manager.html">Event Manager</a><a href="add-ons/event-manager-plus.html">Event Manager Plus</a><a href="add-ons/screen-studio.html">Screen Studio</a><a href="add-ons/broadcast-studio.html">Broadcast Studio</a><a href="add-ons/api.html">API</a><a href="add-ons/extra-track.html">Extra Track</a></div></details>
+<a href="faq.html">FAQ</a></nav>
+<div class="tools">
+<details class="dd right"><summary aria-label="Language: English">EN</summary><div class="dd-menu"><a href="index.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a><a href="es/index.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="it/index.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="fr/index.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="de/index.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="nl/index.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></div></details>
+<details class="dd right"><summary aria-label="Look"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="fill"/></svg></summary><div class="dd-menu"><button type="button" data-look="auto">Automatic</button><button type="button" data-look="light">Light</button><button type="button" data-look="dark">Dark</button></div></details>
+<button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+</div></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h1>Run the whole race night. Trust every lap.</h1><p class="lead">APEX Race Control times your slot car track, runs the heats, fills the screens and puts the results on every phone. For the garage track and the club hall.</p>
+<p class="cta"><a class="btn" href="mailto:info@apexslotcarsystems.co.za?subject=Keep%20me%20posted%20on%20APEX">Keep me posted</a><a class="btn quiet" href="features.html">See every feature</a></p><p class="small"><b>Coming February 2027.</b> We only use your email to tell you about APEX launches and updates. We never sell or share it.</p>
+<div class="stagepics"><figure class="shot tv hero-tv"><button type="button" data-lightbox aria-label="Enlarge: The race screen during a heat"><img class="on-dark" src="shots/en/race-screen-dark.webp" alt="The race screen during a heat" width="1280" height="720" decoding="async"><img class="on-light" src="shots/en/race-screen-light.webp" alt="The race screen during a heat" width="1280" height="720" decoding="async"></button></figure><figure class="shot phone hero-phone"><button type="button" data-lightbox aria-label="Enlarge: Live results"><img class="on-dark" src="shots/en/phone-live-dark.webp" alt="Live results" width="390" height="780" decoding="async"><img class="on-light" src="shots/en/phone-live-light.webp" alt="Live results" width="390" height="780" decoding="async"></button></figure></div>
+<ul class="facts"><li><b>2 to 8</b> lanes</li><li><b>40+</b> ready-made races</li><li><b>6</b> languages</li><li><b>No internet</b> needed</li><li><b>Home</b> is free</li></ul></div></section>
+<section class="wrap split time-t"><div class="words"><h2>Your lap counter is out by up to 30 ms a lap. APEX fixes that.</h2><p>Most lap counters run on a clock that is up to 0.5 % fast or slow. APEX measures that error against the computer’s crystal clock, all the time, and corrects every lap. It works with the lap counter you already own.</p><p><a class="go" href="timing.html">See how it works, with examples</a></p></div>
+<div class="board" role="img" aria-label="On its own clock 6.018 s. With APEX 6.000 s."><div class="raw"><span>On its own clock</span><b>6.018</b></div><div class="ok"><span>With APEX</span><b>6.000</b></div></div></section>
+<section class="wrap split flip"><div class="words"><h2>Build your race from blocks</h2><p>Qualifying, heats, knockout rounds, finals: put the stages in a row, and say who goes through. Pick a rotation, a marshal routine, a points table and the screens for each. APEX checks that it all fits before race day, then runs it.</p><ul class="ticks"><li>Start from more than 40 ready-made races and press <b>Make mine</b></li><li>Swap any block for one of your own</li><li>Save your setup as a file and share it with another club</li></ul></div><div class="pics"><figure class="shot desk "><button type="button" data-lightbox aria-label="Enlarge: The stages of a race, first to last"><img class="on-dark" src="shots/en/stages-dark.webp" alt="The stages of a race, first to last" width="1280" height="800" loading="lazy" decoding="async"><img class="on-light" src="shots/en/stages-light.webp" alt="The stages of a race, first to last" width="1280" height="800" loading="lazy" decoding="async"></button><figcaption>The stages of a race, first to last</figcaption></figure><figure class="shot desk over"><button type="button" data-lightbox aria-label="Enlarge: Make mine, with the blocks it uses"><img class="on-dark" src="shots/en/make-mine-dark.webp" alt="Make mine, with the blocks it uses" width="1280" height="800" loading="lazy" decoding="async"><img class="on-light" src="shots/en/make-mine-light.webp" alt="Make mine, with the blocks it uses" width="1280" height="800" loading="lazy" decoding="async"></button><figcaption>Make mine, with the blocks it uses</figcaption></figure></div></section>
+<section class="wrap split "><div class="words"><h2>Coming from Race Coordinator? Bring everything.</h2><p>Zip your Race Coordinator folder and drop it in. APEX shows you what it found before it saves anything.</p><ul class="ticks"><li>Drivers, teams, cars and the track</li><li>Race formats, as templates you can race</li><li>Points tables and your own rotation tables</li><li>Past races with every lap, and the records</li><li>The Arduino’s pin wiring, tested lane by lane</li></ul><p class="small">Trackmate racer lists, Race Coordinator AI exports, Excel and CSV work too. Import is part of Club.</p></div><div class="pics"><figure class="shot desk "><button type="button" data-lightbox aria-label="Enlarge: Import from other software"><img class="on-dark" src="shots/en/import-dark.webp" alt="Import from other software" width="1280" height="800" loading="lazy" decoding="async"><img class="on-light" src="shots/en/import-light.webp" alt="Import from other software" width="1280" height="800" loading="lazy" decoding="async"></button><figcaption>Import from other software</figcaption></figure></div></section>
+<section class="wrap split flip"><div class="words"><h2>One big button runs the night</h2><p>Start, resume, confirm: the main button always shows the next step. Track call is on the space bar, on the track button and on your phone. Autopilot runs the breaks so the organiser can race too.</p></div><div class="pics"><figure class="shot desk "><button type="button" data-lightbox aria-label="Enlarge: Race Control during a heat"><img class="on-dark" src="shots/en/race-control-dark.webp" alt="Race Control during a heat" width="1280" height="800" loading="lazy" decoding="async"><img class="on-light" src="shots/en/race-control-light.webp" alt="Race Control during a heat" width="1280" height="800" loading="lazy" decoding="async"></button><figcaption>Race Control during a heat</figcaption></figure><figure class="shot phone over"><button type="button" data-lightbox aria-label="Enlarge: Race Control"><img class="on-dark" src="shots/en/phone-race-control-dark.webp" alt="Race Control" width="390" height="780" loading="lazy" decoding="async"><img class="on-light" src="shots/en/phone-race-control-light.webp" alt="Race Control" width="390" height="780" loading="lazy" decoding="async"></button><figcaption>Race Control</figcaption></figure></div></section>
+<section class="wrap band"><div class="words"><h2>Everyone has the results in their pocket</h2><p>Drivers scan the code on the race screen to check in, follow the race live and download their own report. No app and no login.</p><p><a class="go" href="phone.html">See the phone pages</a></p></div><div class="phones"><figure class="shot phone "><button type="button" data-lightbox aria-label="Enlarge: Phone page"><img class="on-dark" src="shots/en/phone-hub-dark.webp" alt="Phone page" width="390" height="780" loading="lazy" decoding="async"><img class="on-light" src="shots/en/phone-hub-light.webp" alt="Phone page" width="390" height="780" loading="lazy" decoding="async"></button><figcaption>Phone page</figcaption></figure><figure class="shot phone "><button type="button" data-lightbox aria-label="Enlarge: Live results"><img class="on-dark" src="shots/en/phone-live-dark.webp" alt="Live results" width="390" height="780" loading="lazy" decoding="async"><img class="on-light" src="shots/en/phone-live-light.webp" alt="Live results" width="390" height="780" loading="lazy" decoding="async"></button><figcaption>Live results</figcaption></figure><figure class="shot phone "><button type="button" data-lightbox aria-label="Enlarge: Results"><img class="on-dark" src="shots/en/phone-results-dark.webp" alt="Results" width="390" height="780" loading="lazy" decoding="async"><img class="on-light" src="shots/en/phone-results-light.webp" alt="Results" width="390" height="780" loading="lazy" decoding="async"></button><figcaption>Results</figcaption></figure><figure class="shot phone "><button type="button" data-lightbox aria-label="Enlarge: Check-in"><img class="on-dark" src="shots/en/phone-signin-dark.webp" alt="Check-in" width="390" height="780" loading="lazy" decoding="async"><img class="on-light" src="shots/en/phone-signin-light.webp" alt="Check-in" width="390" height="780" loading="lazy" decoding="async"></button><figcaption>Check-in</figcaption></figure></div></section>
+<section class="wrap band"><div class="words"><h2>Screens for the hall. A show for the stream.</h2><p>A race screen on the TV, more on the network, a screen at every driver stand, and broadcast graphics over your track camera.</p></div><div class="cards3"><article><figure class="shot desk "><button type="button" data-lightbox aria-label="Enlarge: The screen builder"><img class="on-dark" src="shots/en/screen-builder-dark.webp" alt="The screen builder" width="1280" height="800" loading="lazy" decoding="async"><img class="on-light" src="shots/en/screen-builder-light.webp" alt="The screen builder" width="1280" height="800" loading="lazy" decoding="async"></button></figure><h3>Your own race screens</h3><p>Drag the parts you want onto the screen: tower, battle, charts, records. Screen Studio takes you to seven race screens.</p></article><article><figure class="shot tv "><button type="button" data-lightbox aria-label="Enlarge: A lane screen"><img src="shots/en/lane-screen-dark.webp" alt="A lane screen" width="1280" height="720" loading="lazy" decoding="async"></button></figure><h3>A screen for every lane</h3><p>Last lap, best lap, position and time left, big enough to read while you drive.</p></article><article><figure class="shot tv "><button type="button" data-lightbox aria-label="Enlarge: A Broadcast Studio overlay"><img src="shots/en/overlay-studio-dark.webp" alt="A Broadcast Studio overlay" width="1280" height="720" loading="lazy" decoding="async"></button></figure><h3>Broadcast Studio</h3><p>A directed live stream: overlays that follow the race, sponsors, OBS scene changes and a remote on your phone.</p></article></div><p><a class="go" href="screens.html">Screens and streaming</a></p></section>
+<section class="wrap split hs"><div class="words"><h2>A Raspberry Pi is all the network you need</h2><p>No Wi-Fi in the hall or the garage? The Pi makes its own. Phones, tablets and a second screen join it, and the race runs without internet. In Home and in Club.</p><p class="small">Suits about ten devices at a time. For more, use the club’s own router. Windows and Mac work too, on your own network.</p></div><div class="hotspot"><div class="hs-core"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4v4H7zM15 6V4M18 6V4M12 6V4M15 10h3M15 13h3"/></svg><b>Raspberry Pi with APEX</b><span>The Pi’s own Wi-Fi</span></div><ul><li class="hs-tv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Race screen on the TV</span></li><li class="hs-lap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span>Race Control on a laptop or tablet</span></li><li class="hs-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Results and check-in on phones</span></li><li class="hs-two"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="13" height="9" rx="1.5"/><rect x="9" y="11" width="13" height="9" rx="1.5"/></svg><span>Second screen or lane screens</span></li></ul></div></section>
+<section class="wrap band"><h2>Two editions</h2><div class="eds"><article><h3>Home</h3><p>Free. Races, practice and results on one track with 2 to 4 lanes. Championship, Endurance and Stream Overlay are yearly add-ons.</p></article><article><h3>Club</h3><p>A yearly licence, free for the first 30 days. 2 to 8 lanes, phone check-in, marshals, finals, championships, endurance and a stream overlay included.</p></article></div><p><a class="go" href="pricing.html">Compare Home and Club</a></p></section>
+<section class="wrap band langs"><h2>It speaks your language</h2><p>Screens, phone pages, race screens and PDF reports in English, Spanish, Italian, French, German and Dutch. Everyone can pick their own.</p><p class="lang-row"><span lang="en">English</span><span lang="es">Español</span><span lang="it">Italiano</span><span lang="fr">Français</span><span lang="de">Deutsch</span><span lang="nl">Nederlands</span></p></section>
+</main>
+<footer><div class="wrap foot">
+<div><b class="f-brand">APEX Race Control</b><p>Precision timing. Intelligent control.</p><p><a class="" href="mailto:info@apexslotcarsystems.co.za?subject=Keep%20me%20posted%20on%20APEX">Keep me posted</a></p></div>
+<nav aria-label="Menu"><a href="index.html" aria-current="page">Home page</a><a href="features.html">Features</a><a href="timing.html">Timing</a><a href="screens.html">Screens</a><a href="phone.html">Phone</a><a href="hardware.html">Hardware</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<nav class="f-lang" aria-label="Language"><a href="index.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a><a href="es/index.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="it/index.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="fr/index.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="de/index.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="nl/index.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></nav>
+<p class="small">© APEX Slotcar Systems. All other product names and trademarks belong to their respective owners. APEX Race Control is not affiliated with or endorsed by them.</p>
+</div></footer>
 </body>
 </html>
