@@ -1,9 +1,8 @@
 {
   "usd_to_zar": 16.5,
-  "note_zar": "Rand prices converted at R{rate} to the US dollar, rounded up to the nearest R5.",
   "items": {
     "home_base": { "label": "Home base", "usd": 0, "billing": "free" },
-    "club_base": { "label": "Club base", "usd": 50, "billing": "once" },
+    "club_base": { "label": "Club base", "usd": null, "billing": "year" },
     "home_championship": { "label": "Championship", "usd": 5, "usd_2y": 8.5, "usd_3y": 11.25, "billing": "year" },
     "home_endurance": { "label": "Endurance", "usd": 5, "usd_2y": 8.5, "usd_3y": 11.25, "billing": "year" },
     "home_stream_overlay": { "label": "Stream Overlay", "usd": 5, "usd_2y": 8.5, "usd_3y": 11.25, "billing": "year" },

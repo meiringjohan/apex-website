@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apexslotcarsystems.co.za/sitemap.xml

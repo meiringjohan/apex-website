@@ -1,5 +1,7 @@
 (function () {
   const STORAGE_KEY = 'apex-currency';
+  const words = document.body.dataset; // the page's language
+  const comma = document.documentElement.lang !== 'en';
   let data = null;
   let currency = 'USD';
 
@@ -10,15 +12,14 @@
     return Math.ceil((u * rate()) / 5) * 5;
   }
   function fmtUsd(n) {
-    if (n === 0) return 'Free';
+    if (n === 0) return words.free;
     const x = Number(n);
     if (Number.isInteger(x)) return '$' + x.toLocaleString('en-US');
-    // show .5 cleanly, else up to 2 dp without trailing zeros
-    const s = (Math.round(x * 100) / 100).toFixed(2).replace(/\.?0+$/, '');
-    return '$' + s;
+    const s = x.toFixed(2);
+    return '$' + (comma ? s.replace('.', ',') : s);
   }
   function fmtZar(n) {
-    if (n === 0) return 'Free';
+    if (n === 0) return words.free;
     return 'R' + Number(n).toLocaleString('en-ZA').replace(/\u00a0/g, ' ');
   }
   function amount(item, term) {
@@ -35,13 +36,6 @@
   }
   function displayMoney(usd) {
     return currency === 'ZAR' ? fmtZar(zarFromUsd(usd)) : fmtUsd(usd);
-  }
-  function sumIncludes(item, term) {
-    if (!item || !item.includes) return 0;
-    return item.includes.reduce((s, key) => {
-      const it = data.items[key];
-      return s + (it ? amount(it, term === '1y' ? '1y' : '1y') : 0);
-    }, 0);
   }
   /** Yearly separate total for a bundle's includes (always 1y component prices). */
   function separateYearlyUsd(item) {
@@ -60,13 +54,14 @@
       const mode = el.getAttribute('data-mode') || 'money';
       const item = data.items[key];
       if (!item) return;
+      if (item.usd == null) { el.textContent = words.tba; return; } // no price yet
       const usd = amount(item, term);
       if (item.billing === 'free' || (usd === 0 && mode !== 'save')) {
-        el.textContent = 'Free';
+        el.textContent = words.free;
         return;
       }
       if (mode === 'per_year') {
-        el.textContent = displayMoney(perYear(item, term)) + '/yr';
+        el.textContent = displayMoney(perYear(item, term)) + words.perYear;
         return;
       }
       el.textContent = displayMoney(usd);
@@ -100,40 +95,18 @@
       const s = currency === 'ZAR'
         ? (zarFromUsd(full) - zarFromUsd(paid))
         : (full - paid);
-      el.textContent = 'SAVE ' + (currency === 'ZAR' ? fmtZar(s) : fmtUsd(s));
+      el.textContent = words.save + ' ' + (currency === 'ZAR' ? fmtZar(s) : fmtUsd(s));
     });
 
-    // Best value: 3 × separate yearly vs bundle 3y total
-    document.querySelectorAll('.best-save').forEach(el => {
-      const bKey = el.getAttribute('data-bundle');
-      const bundle = data.items[bKey];
-      if (!bundle) return;
-      const sep1 = separateYearlyUsd(bundle);
-      const sep3 = sep1 * 3;
-      const bundle3 = amount(bundle, '3y');
-      let s;
-      if (currency === 'ZAR') {
-        // Convert each yearly purchase, then ×3 — matches "bought every year for three years"
-        s = (zarFromUsd(sep1) * 3) - zarFromUsd(bundle3);
-      } else {
-        s = sep3 - bundle3;
-      }
-      el.textContent = currency === 'ZAR' ? fmtZar(s) : fmtUsd(s);
-    });
-
-    document.querySelectorAll('[data-currency-label]').forEach(el => {
-      el.textContent = currency === 'ZAR' ? 'South African rand' : 'US dollars';
-    });
     const note = document.getElementById('fx-note');
     if (note) {
       note.hidden = currency !== 'ZAR';
       const nice = Number.isInteger(rate()) ? String(rate()) : rate().toFixed(2);
-      note.textContent = `Rand prices converted at R${nice} to the US dollar, rounded up to the nearest R5.`;
+      note.textContent = words.zar.replace('{rate}', nice);
     }
     document.querySelectorAll('[data-currency-btn]').forEach(btn => {
       const on = btn.getAttribute('data-currency-btn') === currency;
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.classList.toggle('is-active', on);
     });
     document.documentElement.setAttribute('data-currency', currency);
   }
@@ -172,13 +145,11 @@
     });
   }
 
-  // Resolve pricing-data.json relative to this script (works from /add-ons/ even with defer)
+  // pricing-data.json sits beside this script, whatever the page's folder
   function pricingDataUrl() {
     const el = document.querySelector('script[src*="pricing.js"]');
     if (el && el.src) return el.src.replace(/pricing\.js(\?.*)?$/, 'pricing-data.json');
-    // fallback: root-relative from known depth
-    const depth = (location.pathname.match(/\/add-ons\//)) ? '../' : '';
-    return depth + 'pricing-data.json';
+    return '/pricing-data.json';
   }
 
   fetch(pricingDataUrl(), { cache: 'no-store' })

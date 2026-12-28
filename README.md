@@ -1,53 +1,39 @@
-# APEX website (Soft Modern preview)
+# APEX website
 
-**Status:** local preview only. Not pushed to `meiringjohan/apex-website`. Live site unchanged until Johan gives the go.
+The public website, apexslotcarsystems.co.za: 20 pages in English, Spanish, Italian, French, German and Dutch. GitHub Pages serves `main` as it is, so what is merged into `main` is live.
 
-Design: Option 3 Soft Modern (soft bento). Home hero shows the APEX logo badge. Neutral white cards, dark slate type, APEX green (#8dc63f) accents only — pill nav, light split hero (no splash banner).
+## Change something
 
-## Pages (18)
+| What | Where |
+|---|---|
+| Words | `src/text/<language>.js`, the same keys in all six languages |
+| What is on a page, which edition a feature belongs to | `build.js`, `src/structure.js` |
+| Timing and Wi-Fi diagrams | `src/diagrams.js` (`src/drift.json` holds the points of one chart) |
+| Colours and layout | `style.css`; the colours are the app's own, dark and light |
+| Prices | `pricing-data.json`, no build needed (`PRICING-DATA.md`) |
+| Pictures | `tools/shots.js`, below |
 
-| File | Role |
-|------|------|
-| `index.html` | Home |
-| `timing.html` | How timing works |
-| `pricing.html` | Editions & pricing (URL kept) |
-| `hardware.html` | Hardware & lap counters |
-| `screens.html` | Screens & streaming |
-| `faq.html` | FAQ |
-| `contact.html` | Contact + Keep me posted |
-| `add-ons/*.html` | 11 add-on detail pages |
+Then run `node build.js` (no packages needed) and commit the pages it writes. Never edit the `.html` files: the next build overwrites them. The build stops when a language misses a text.
 
-## Edit prices (no build step)
+English is at the root, the others in `es/`, `it/`, `fr/`, `de/` and `nl/`. A visitor whose browser is in another of the six languages is offered that one; nobody is sent there by force.
 
-1. Open `pricing-data.json`.
-2. Change a product’s `usd` (and `usd_2y` / `usd_3y` for multi-year totals).
-3. Change `usd_to_zar` when the exchange rate moves (e.g. `16.5`).
-4. Save. Refresh the pricing page.
+Look at it with `python3 -m http.server 8765`, then open http://127.0.0.1:8765/.
 
-**Rand formula (in the browser):** `ZAR = ceil(usd × usd_to_zar / 5) × 5` — always rounds **up** to the nearest R5.
+## Pictures
 
-Bundle “separately” figures and best-value savings are **computed** from each bundle’s `includes` list — do not hard-code Rand or Dollar amounts in the HTML.
-
-Currency default: `localStorage['apex-currency']` wins; else ZAR if timezone is `Africa/Johannesburg` or any `navigator.languages` entry contains `-ZA`; else USD. Toggle always visible in the nav (and on the pricing page). No IP API.
-
-See also `PRICING-DATA.md`.
-
-## Screenshots
-
-App captures under `screens/`. See `SCREENSHOTS.md` for capture dates and the list to re-shoot after the UI freeze.
-
-## Keep me posted / contact
-
-Same behaviour as today’s live site: `mailto:info@apexslotcarsystems.co.za` with the Keep me posted subject and privacy line. No third-party form.
-
-## Local preview
+`shots/<language>/<name>-dark.webp` and `-light.webp` come from the real app, a made-up club on the simulator. To take them again after the app changed:
 
 ```bash
-cd /workspace/site-build-soft
-python3 -m http.server 8765
-# open http://127.0.0.1:8765/
+# in a copy of the APEX repository: npm ci
+node tools/shots.js <APEX folder> en <out folder>   # and es, it, fr, de, nl; a few names after a port take only those
+python3 tools/shots-webp.py <out folder>
+node build.js
 ```
 
-## Hosting
+A picture missing in a language falls back to the English one. `phone-team`, `phone-remote` and `phone-scrut` are from November 2026 and in English only.
 
-Static files for GitHub Pages. English only. `.nojekyll` and `CNAME` preserved from the live repo.
+## Rules
+
+- Timing figures come from the app's timing document. Say where a figure is simulated. Timing by phone camera is not on the site until it has been measured.
+- Don't describe how the app's code is built.
+- "Keep me posted" is a plain e-mail link, with the privacy line beside it.
