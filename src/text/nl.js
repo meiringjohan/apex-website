@@ -2,8 +2,8 @@
 module.exports = {
   lang: 'nl', name: 'Nederlands',
   ui: {
-    features: 'Functies', timing: 'Tijdmeting', screens: 'Schermen', phone: 'Telefoon', hardware: 'Hardware', pricing: 'Prijzen', addons: 'Modules', faq: 'Vragen', contact: 'Contact', home: 'Startpagina',
-    menu: 'Menu', language: 'Taal', look: 'Weergave', auto: 'Automatisch', light: 'Licht', dark: 'Donker', currency: 'Valuta', close: 'Sluiten', enlarge: 'Vergroten', skip: 'Naar de inhoud',
+    features: 'Functies', timing: 'Tijdmeting', screens: 'Schermen', phone: 'Telefoon', hardware: 'Hardware', packages: 'Pakketten', addons: 'Modules', faq: 'Vragen', contact: 'Contact', home: 'Startpagina',
+    menu: 'Menu', language: 'Taal', look: 'Weergave', auto: 'Automatisch', light: 'Licht', dark: 'Donker', close: 'Sluiten', enlarge: 'Vergroten', skip: 'Naar de inhoud',
     keep: 'Houd me op de hoogte', all: 'Bekijk alle functies', free: 'Gratis', forHome: 'Voor Home', forClub: 'Voor Club',
     legal: 'Alle andere productnamen en merken zijn van hun eigenaars. APEX Race Control is niet met hen verbonden en wordt niet door hen aanbevolen.',
     editions: 'Home en Club', suggest: 'Deze pagina is er ook in het Nederlands.', suggestGo: 'Lees in het Nederlands',
@@ -112,15 +112,17 @@ module.exports = {
   hardware: {
     title: 'Hardware en rondetellers · APEX Race Control', desc: 'Rondetellers, computers en baanhardware die werken met APEX Race Control: APEX-rondeteller, Trackmate, Arduino voor Race Coordinator, Raspberry Pi, Windows en Mac.',
     h1: 'Werkt met wat je hebt', lead: 'APEX is software. Jij zorgt voor de computer, het scherm en een ondersteunde rondeteller.',
-    lcH: 'Rondetellers', lcCols: ['Rondeteller', 'Goed om te weten'], lcRows: [['APEX-rondeteller', 'Een Arduino Uno. 6 sporen met vijf startlichten, of 8 sporen met één. APEX laadt het programma via USB.'], ['Trackmate', 'De rode, zwarte en blauwe interfaces.'], ['Arduino voor Race Coordinator', 'Uno, Nano of Mega, met je eigen pinbedrading. Die kan meekomen als je importeert uit Race Coordinator.']],
+    lcH: 'Apparaten voor de tijdmeting', lcCols: ['Apparaat', 'Welke', 'Goed om te weten'], lcRows: [['APEX-rondeteller', 'Arduino Uno', '6 sporen met vijf startlichten, of 8 sporen met één. APEX laadt het programma via USB.'], ['Trackmate', 'De rode, zwarte (SCL3USB, SCL81) en blauwe interfaces', 'Tot 8 sporen, met infrarood-, stroomloos- of reedsensoren. De startlichten staan op de raceschermen.'], ['Arduino voor Race Coordinator', 'Uno, Nano of Mega, met het programma van Race Coordinator 1.0 of Race Coordinator AI', 'Tot 8 sporen, relais, een knop voor de baanstop en vijf startlichten, met je eigen pinbedrading. Die kan meekomen als je importeert uit Race Coordinator.']],
+    comingH: 'Binnenkort: sectortijden en tijdmeting met de telefoon', megaH: 'Sectortijden met een Arduino Mega', mega: ['Het programma van APEX op een Arduino Mega', 'Drie sensorpunten op elk spoor, voor drie sectoren', 'Elk van de drie punten kan de startplaats zijn', 'Met infrarood-, stroomloos- of reedsensoren'],
+    camH: 'Binnenkort: tijdmeting met de telefoon', camP: 'Een telefoon op een klem filmt de lijn en ziet elke auto eroverheen gaan. We testen het nu, voor iPhone en Android.', camTag: 'Binnenkort', camHomeH: 'Home: een telefoon klokt de rondes', camHome: ['Eén iPhone of Android-telefoon bij de start-finishlijn', 'Geen Arduino en geen sensoren in de baan', 'De telefoon stuurt elke passage via wifi naar APEX; de video blijft op de telefoon', 'Hij kan de baanstroom niet schakelen'], camClubH: 'Club: sectortijden met de telefoon', camClub: ['Eén of twee iPhones of Android-telefoons langs de baan, voor twee of drie sectoren', 'Je rondeteller klokt nog steeds elke officiële ronde', 'Laat zien waar elke coureur tijd wint en verliest', 'Gepland als module, zonder nieuwe bedrading'],
     coH: 'Computers', coCols: ['Editie', 'Draait op'], coRows: [['Home', 'Raspberry Pi 3B+, 4 of 5, een Windows-pc of een Mac met Apple Silicon'], ['Club', 'Raspberry Pi 4 of 5, een Windows-pc of een Mac met Apple Silicon']], coNote: 'Het image voor de Raspberry Pi start meteen in APEX.',
     wiH: 'Geen netwerk? De Pi maakt er een.', wiP: 'Geef de eigen wifi van de Pi een naam en wachtwoord, en telefoons, tablets en een tweede scherm maken er verbinding mee. Er zit geen internet op, en de race heeft dat niet nodig. Het werkt in Home en in Club en is bedoeld voor zo’n tien apparaten tegelijk.',
     trH: 'Bij de baan', trL: ['2 tot 8 sporen, ook oneven aantallen, elk met naam en kleur', 'Vijf startlichten, of één licht en een zoemer', 'Een stroomrelais per spoor, of één voor de hele baan', 'Knoppen voor de baanstop', 'Infrarood-, stroomloos- of reedsensoren', 'Test elk relais, licht en elke sensor vanaf het scherm', 'Een simulator, om alles zonder baan te proberen'],
   },
-  pricing: {
-    title: 'Home, Club en prijzen · APEX Race Control', desc: 'Vergelijk APEX Home en Club, en bekijk de jaarmodules en pakketten. Home is gratis. Club is een jaarlicentie met 30 dagen gratis proberen.',
-    h1: 'Home en Club', lead: 'Home is gratis. De prijzen hieronder betalen ontwikkeling, verbeteringen en updates.', soon: 'APEX verschijnt in februari 2027. Tot die tijd kunnen prijzen nog veranderen.',
-    home: 'Geen kosten, geen sleutel en geen tijdslimiet. Eén baan met 2 tot 4 sporen.', club: 'Een jaarlicentie voor 1, 2 of 3 jaar. Championship, Endurance en Stream Overlay zijn inbegrepen.', clubPrice: 'Prijs volgt', trial: 'De eerste 30 dagen gratis', homeAdd: 'Voeg Championship, Endurance of Stream Overlay toe voor {home_championship} per jaar per stuk, of alle drie voor {home_complete}.',
+  packages: {
+    title: 'Home, Club en pakketten · APEX Race Control', desc: 'Vergelijk APEX Home en Club, en bekijk de jaarmodules en pakketten. Home is gratis. Club is een jaarlicentie met 30 dagen gratis proberen.',
+    h1: 'Pakketten', lead: 'Begin met Home of Club en voeg alleen toe wat je nodig hebt. Home is gratis.', soon: 'APEX verschijnt in februari 2027. De prijzen volgen bij de lancering.',
+    home: 'Geen kosten, geen sleutel en geen tijdslimiet. Eén baan met 2 tot 4 sporen.', club: 'Een jaarlicentie voor 1, 2 of 3 jaar. Championship, Endurance en Stream Overlay zijn inbegrepen.', atLaunch: 'Prijs bij de lancering, februari 2027', trial: 'De eerste 30 dagen gratis', homeAdd: 'Championship, Endurance en Stream Overlay zijn jaarmodules. Home Complete heeft ze alle drie.',
     incH: 'Wat is inbegrepen', rows: [
       ['Gemaakt voor', 'Thuis racen met vrienden', 'Clubavonden, kampioenschappen en open evenementen'],
       ['Races', 'Snelle race en eigen races; kampioenschappen en endurance als modules', 'Clubraces, kampioenschappen, endurance en kwalificatie; evenementen als modules'],
@@ -133,8 +135,8 @@ module.exports = {
       ['Uitslagen', 'Op telefoons en als pdf-rapport', 'Op telefoons en als pdf-rapport; Excel, CSV en JSON met de meeste modules'],
       ['Draait op', 'Raspberry Pi 3B+, 4 of 5, Windows of Mac', 'Raspberry Pi 4 of 5, Windows of Mac'],
     ],
-    addH: 'Jaarmodules', c1: '1 jaar', c2: '2 jaar (15 % korting)', c3: '3 jaar (25 % korting)', year: 'per jaar', perYear: '/jaar', save: 'Je bespaart', sep: 'los gekocht',
-    buH: 'Pakketten voor Club', buP: 'Ongeveer 15 % goedkoper dan los, en voor 2 of 3 jaar nog eens tot 25 % korting.', zar: 'Prijzen in rand zijn omgerekend tegen R{rate} per Amerikaanse dollar en naar boven afgerond op R5.',
+    addH: 'Jaarmodules', addP: 'Je neemt een module voor 1, 2 of 3 jaar. De prijzen volgen bij de lancering.',
+    buH: 'Pakketten voor Club', buP: 'Modules die goed bij elkaar passen, in één pakket. De prijzen volgen bij de lancering.',
     gkH: 'Goed om te weten', gk: ['De proefperiode|30 dagen de basis van Club. De Club-modules horen er niet bij.', 'Als de Club-licentie afloopt|Je krijgt 30 dagen ervoor een waarschuwing en daarna 14 dagen respijt. Dan blijft alles te bekijken en te printen, en met een nieuwe sleutel ga je verder waar je was.', 'De sleutel|Hij hoort bij één computer en wordt offline gecontroleerd. De modules en de Club-licentie kunnen op dezelfde dag aflopen.', 'Hardware|Is niet inbegrepen. Jij zorgt voor de computer, het scherm en een rondeteller.'],
   },
   faq: {
@@ -142,6 +144,7 @@ module.exports = {
     qa: [
       ['Is Home echt gratis?', 'Ja, zonder sleutel en zonder tijdslimiet. Je racet op één baan met 2 tot 4 sporen. Championship, Endurance en Stream Overlay zijn jaarmodules.'],
       ['Betaal ik één keer of elk jaar voor Club?', 'Club is een jaarlicentie, voor telkens 1, 2 of 3 jaar. De eerste 30 dagen zijn gratis.'],
+      ['Wat gaat het kosten?', 'Home is gratis. De prijzen van Club, de modules en de pakketten volgen bij de lancering, in februari 2027.'],
       ['Wat gebeurt er als mijn Club-licentie afloopt?', 'APEX waarschuwt je 30 dagen ervoor en blijft daarna nog 14 dagen werken. Dan kun je alles nog bekijken en printen, maar er start geen nieuwe race tot je een nieuwe sleutel invoert.'],
       ['Kan ik mijn gegevens uit Race Coordinator meenemen?', 'Ja, met Club. Rijders, teams, auto’s, de baan, raceformats, punten, rotatietabellen, seizoenen en eerdere races met elke ronde. Voor de lijsten werken Trackmate, Race Coordinator AI, Excel en CSV ook.'],
       ['Kan ik mijn races delen met een andere club?', 'Ja. Bewaar je sjablonen, klassen, straffen en kampioenschapsinstellingen als één bestand. De andere club opent het en kiest wat ze overneemt. Rijders en uitslagen zitten er nooit in.'],
@@ -154,7 +157,7 @@ module.exports = {
     ],
   },
   contact: { title: 'Contact · APEX Race Control', desc: 'Schrijf naar APEX Slotcar Systems, of vraag om bericht als APEX Race Control verschijnt.', h1: 'Praat met ons', p: 'Vragen, of een club die meer wil weten? Schrijf ons.', k: 'Hoor over de lancering', kp: 'APEX Race Control verschijnt in februari 2027. Stuur ons een korte e-mail en we laten het weten als het klaar is.' },
-  addon: { home: 'Module voor Home', club: 'Module voor Club', inClub: 'Inbegrepen in Club', who: 'Voor wie het is', does: 'Wat je krijgt', back: 'Alle prijzen', a: {
+  addon: { home: 'Module voor Home', club: 'Module voor Club', inClub: 'Inbegrepen in Club', who: 'Voor wie het is', does: 'Wat je krijgt', back: 'Alle pakketten', a: {
     championship: ['Championship', 'Maak van je avonden thuis een seizoen.', 'Thuisbanen die met vrienden een seizoen racen.', ['Een seizoen van wedstrijden met de race die jij kiest', 'Punten, totaal aantal ronden of gemiddelde rondetijd', 'Schrapresultaten, zodat één gemiste avond je seizoen niet bederft', 'Plaatsing uit de kwalificatie, de stand of je eigen volgorde', 'De stand na elke wedstrijd, met pdf en grafieken', 'De kalender, ook op telefoons']],
     endurance: ['Endurance', 'Eén lange race, met elke auto om de beurt op elk spoor.', 'Thuisteams en solorijders die stints, pitstops en spoorwissels willen.', ['Op tijd of op ronden', 'Teams vast, op de dag geloot of op tempo gekoppeld', 'Spoorwissels met de tijd eerlijk verdeeld', 'De pit in en uit, met een minimale stop', 'Baanstops die de racetijd stilzetten', 'Een race die een stroomstoring overleeft', 'Tot 4 teams en 12 rijders in Home']],
     'stream-overlay': ['Stream Overlay', 'Racegraphics over je baancamera.', 'Thuisracers die streamen.', ['Een doorzichtige tv-toren met ronden, gemiddelde, beste ronde en achterstand', 'Een uitslagenbord na elke heat en aan het einde', 'Kies de hoek, de grootte en de stijl; de stream volgt meteen', 'Videohoofdstukken voor je opname', 'Eén browserbron voor OBS, Streamlabs, vMix, XSplit of Wirecast']],

@@ -1,6 +1,6 @@
 'use strict';
 // What is on the pages apart from the words: the page list, which edition each feature belongs to and which picture goes where.
-const PAGES = ['index', 'features', 'timing', 'screens', 'phone', 'hardware', 'pricing', 'faq', 'contact'];
+const PAGES = ['index', 'features', 'timing', 'screens', 'phone', 'hardware', 'packages', 'faq', 'contact'];
 const HOME_ADDONS = ['championship', 'endurance', 'stream-overlay'];
 const CLUB_ADDONS = ['championship-plus', 'endurance-plus', 'event-manager', 'event-manager-plus', 'screen-studio', 'broadcast-studio', 'api', 'extra-track'];
 const LANGS = ['en', 'es', 'it', 'fr', 'de', 'nl'];
@@ -26,7 +26,6 @@ const ADDON_SHOTS = {
   'broadcast-studio': ['overlay-studio', 'overlay-builder', 'phone-remote'], api: ['results'], 'extra-track': ['hardware'],
 };
 const PHONE_SHOTS = { hub: 'phone-hub', live: 'phone-live', control: 'phone-race-control', screen: 'phone-race-screen', results: 'phone-results', checkin: 'phone-signin', team: 'phone-team', remote: 'phone-remote', scrut: 'phone-scrut' };
-// price key per add-on; the bundles and what they hold (as in pricing-data.json)
-const BUNDLES = [['Race Club', 'bundle_race_club', ['championship-plus', 'endurance-plus', 'event-manager']], ['Broadcast', 'bundle_broadcast', ['broadcast-studio', 'screen-studio']], ['Complete', 'bundle_complete', ['championship-plus', 'endurance-plus', 'event-manager-plus', 'broadcast-studio', 'screen-studio', 'api']]];
-const priceKey = (a) => (HOME_ADDONS.includes(a) ? 'home_' : '') + a.replace(/-/g, '_');
-module.exports = { PAGES, HOME_ADDONS, CLUB_ADDONS, LANGS, SECTIONS, ADDON_SHOTS, PHONE_SHOTS, BUNDLES, priceKey };
+// the bundles and what they hold
+const BUNDLES = [['Race Club', ['championship-plus', 'endurance-plus', 'event-manager']], ['Broadcast', ['broadcast-studio', 'screen-studio']], ['Complete', ['championship-plus', 'endurance-plus', 'event-manager-plus', 'broadcast-studio', 'screen-studio', 'api']]];
+module.exports = { PAGES, HOME_ADDONS, CLUB_ADDONS, LANGS, SECTIONS, ADDON_SHOTS, PHONE_SHOTS, BUNDLES };

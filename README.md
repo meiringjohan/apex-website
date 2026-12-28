@@ -10,7 +10,7 @@ The public website, apexslotcarsystems.co.za: 20 pages in English, Spanish, Ital
 | What is on a page, which edition a feature belongs to | `build.js`, `src/structure.js` |
 | Timing and Wi-Fi diagrams | `src/diagrams.js` (`src/drift.json` holds the points of one chart) |
 | Colours and layout | `style.css`; the colours are the app's own, dark and light |
-| Prices | `pricing-data.json`, no build needed (`PRICING-DATA.md`) |
+| Prices | None on the site until the launch in February 2027. `packages.html` lists the packages; `pricing.html` only sends old links there. The price table used before is in commit 5afc510 (`pricing.js`, `pricing-data.json`) |
 | Pictures | `tools/shots.js`, below |
 
 Then run `node build.js` (no packages needed) and commit the pages it writes. Never edit the `.html` files: the next build overwrites them. The build stops when a language misses a text.
@@ -34,6 +34,6 @@ A picture missing in a language falls back to the English one. `phone-team`, `ph
 
 ## Rules
 
-- Timing figures come from the app's timing document. Say where a figure is simulated. Timing by phone camera is not on the site until it has been measured.
+- Timing figures come from the app's timing document. Say where a figure is simulated. Timing by phone camera is marked as coming, without accuracy figures, until it has been measured.
 - Don't describe how the app's code is built.
 - "Keep me posted" is a plain e-mail link, with the privacy line beside it.
