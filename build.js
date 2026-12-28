@@ -102,7 +102,7 @@ ${body}
 // ---- the pages
 const split = (text, pic, flip = '') => `<section class="wrap split ${flip}"><div class="words">${text}</div><div class="pics">${pic}</div></section>`;
 const head = (h1, lead, more = '') => `<section class="wrap head"><h1>${h1}</h1><p class="lead">${lead}</p>${more}</section>`;
-const byPhone = (h) => `<section class="wrap tsec"><h2>${h.camH}</h2><p>${h.camP}</p><div class="eds">${[[h.camHomeH, h.camHome], [h.camClubH, h.camClub]].map(([t, l]) => `<article><p class="tag">${h.camTag}</p><h3>${t}</h3>${list(l)}</article>`).join('')}</div></section>`;
+const byPhone = (h, mega) => `<section class="wrap tsec"><h2>${mega ? h.comingH : h.camH}</h2><p>${h.camP}</p><div class="eds fit">${[...(mega ? [[h.megaH, h.mega]] : []), [h.camHomeH, h.camHome], [h.camClubH, h.camClub]].map(([t, l]) => `<article><p class="tag">${h.camTag}</p><h3>${t}</h3>${list(l)}</article>`).join('')}</div></section>`;
 const VIEWS = {
   index({ T, ui, link, shot, keep }) { const h = T.home, dec = (s) => (T.lang === 'en' ? s : s.replace('.', ','));
     const lines = h.iN; const go = (p, t) => `<p><a class="go" href="${link(p)}">${t}</a></p>`;
@@ -146,7 +146,7 @@ ${S.SECTIONS.map((s, i) => { const tags = s.tags.split(' '); return `<section cl
     return head(p.h1, p.lead) + `<div class="wrap pgrid">${p.blocks.map(([k, h, d, l]) => `<article>${shot(S.PHONE_SHOTS[k], '', false)}<div><h2>${h}</h2><p>${d}</p>${list(l)}</div></article>`).join('')}</div>${byPhone(T.hardware)}`; },
 
   hardware({ T, shot }) { const h = T.hardware;
-    return head(h.h1, h.lead) + `<section class="wrap tsec"><h2>${h.lcH}</h2>${table(h.lcCols, h.lcRows, 'wide')}</section>` + byPhone(h) + split(`<h2>${h.trH}</h2>${list(h.trL)}`, shot('hardware'))
+    return head(h.h1, h.lead) + `<section class="wrap tsec"><h2>${h.lcH}</h2>${table(h.lcCols, h.lcRows, 'wide')}</section>` + byPhone(h, true) + split(`<h2>${h.trH}</h2>${list(h.trL)}`, shot('hardware'))
 + `<section class="wrap tsec"><h2>${h.coH}</h2>${table(h.coCols, h.coRows)}<p class="small">${h.coNote}</p></section><section class="wrap split hs"><div class="words"><h2>${h.wiH}</h2><p>${h.wiP}</p></div>${D.hotspot(T)}</section>`; },
 
   packages({ T, ui, link, keep, addName }) { const p = T.packages, A = T.addon.a;
