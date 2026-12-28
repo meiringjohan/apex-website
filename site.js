@@ -48,7 +48,9 @@
   buttons.forEach((b) => b.addEventListener('click', () => {
     buttons.forEach((x) => x.setAttribute('aria-pressed', x === b));
     const k = b.dataset.filter;
-    $('.fsec').forEach((s) => { let n = 0; $('article', s).forEach((a) => { const on = k === 'all' || a.dataset.in.split(' ').includes(k); a.hidden = !on; n += on; }); s.hidden = !n; });
+    $('.fsec').forEach((s) => { let n = 0; $('article', s).forEach((a) => { const on = k === 'all' || a.dataset.in.split(' ').includes(k); a.hidden = !on; n += on; }); s.hidden = !n || k === 'add'; });
+    document.getElementById('addons').hidden = k !== 'all' && k !== 'add';
+    $('.jump').forEach((n) => { n.hidden = k === 'add'; });
     $('.jump a').forEach((a) => { a.hidden = document.getElementById(a.hash.slice(1)).hidden; });
   }));
 

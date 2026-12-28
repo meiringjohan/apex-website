@@ -102,6 +102,8 @@ ${body}
 // ---- the pages
 const split = (text, pic, flip = '') => `<section class="wrap split ${flip}"><div class="words">${text}</div><div class="pics">${pic}</div></section>`;
 const head = (h1, lead, more = '') => `<section class="wrap head"><h1>${h1}</h1><p class="lead">${lead}</p>${more}</section>`;
+/** One tile for each add-on: which edition it is for and all it does. */
+const addTiles = (T, link, xs) => xs.map((a) => { const [n, one, , what] = T.addon.a[a]; return `<article><p class="tag">${S.HOME_ADDONS.includes(a) ? `${T.addon.home} · ${T.addon.inClub}` : T.addon.club}</p><h3><a href="${link(`add-ons/${a}.html`)}">${n}</a></h3><p>${one}</p>${list(what)}</article>`; }).join('');
 const byPhone = (h, mega) => `<section class="wrap tsec"><h2>${mega ? h.comingH : h.camH}</h2><p>${h.camP}</p><div class="eds fit">${[...(mega ? [[h.megaH, h.mega]] : []), [h.camHomeH, h.camHome], [h.camClubH, h.camClub]].map(([t, l]) => `<article><p class="tag">${h.camTag}</p><h3>${t}</h3>${list(l)}</article>`).join('')}</div></section>`;
 const VIEWS = {
   index({ T, ui, link, shot, keep }) { const h = T.home, dec = (s) => (T.lang === 'en' ? s : s.replace('.', ','));
@@ -123,11 +125,11 @@ ${split(`<h2>${h.rH}</h2><p>${h.rP}</p>`, shot('race-control') + shot('phone-rac
 
   features({ T, ui, link, shot, addName }) { const f = T.features;
     const tag = (t) => { const add = (a) => `<a href="${link(`add-ons/${a}.html`)}">${addName(a)}</a>`;
-      if (t === 'b') return ['home club', f.both]; if (t === 'c') return ['club', f.club]; if (t === 'most') return ['add', f.most]; if (t === 'plus') return ['add', f.plus];
-      if (t.startsWith('h:')) return ['club add', f.withHome.replace('{0}', add(t.slice(2)))]; return ['add', add(t)]; };
+      if (t === 'b') return ['home club', f.both]; if (t === 'c') return ['club', f.club];  if (t.startsWith('h:')) return ['club add', f.withHome.replace('{0}', add(t.slice(2)))]; return ['add', t.split(',').map(add).join(', ')]; };
     return head(f.h1, f.lead) + `<div class="wrap filter" role="group" aria-label="${ui.features}">${[['all', f.filterAll], ['home', f.filterHome], ['club', f.filterClub], ['add', f.filterAdd]].map(([k, t], i) => `<button type="button" data-filter="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
-<nav class="wrap jump" aria-label="${ui.features}">${S.SECTIONS.map((s, i) => `<a href="#${s.id}">${f.secs[i].h}</a>`).join('')}</nav>
-${S.SECTIONS.map((s, i) => { const tags = s.tags.split(' '); return `<section class="wrap fsec" id="${s.id}"><div class="fh"><h2>${f.secs[i].h}</h2>${s.shot ? shot(s.shot) : ''}</div><div class="flist">${f.secs[i].items.map((x, k) => { const [n, d] = x.split('|'), [c, w] = tag(tags[k]); return `<article data-in="${c}"><h3>${n}</h3><p>${d}</p><p class="tag">${w}</p></article>`; }).join('')}</div></section>`; }).join('\n')}`; },
+<nav class="wrap jump" aria-label="${ui.features}">${S.SECTIONS.map((s, i) => `<a href="#${s.id}">${f.secs[i].h}</a>`).join('')}<a href="#addons">${ui.addons}</a></nav>
+${S.SECTIONS.map((s, i) => { const tags = s.tags.split(' '); return `<section class="wrap fsec" id="${s.id}"><div class="fh"><h2>${f.secs[i].h}</h2>${s.shot ? shot(s.shot) : ''}</div><div class="flist">${f.secs[i].items.map((x, k) => { const [n, d] = x.split('|'), [c, w] = tag(tags[k]); return `<article data-in="${c}"><h3>${n}</h3><p>${d}</p><p class="tag">${w}</p></article>`; }).join('')}</div></section>`; }).join('\n')}
+<section class="wrap tsec" id="addons"><h2>${ui.addons}</h2><h3>${ui.forHome}</h3><div class="packs">${addTiles(T, link, S.HOME_ADDONS)}</div><h3>${ui.forClub}</h3><div class="packs">${addTiles(T, link, S.CLUB_ADDONS)}</div></section>`; },
 
   timing({ T, link }) { const t = T.timing, sec = (h, p, b, n = '') => `<section class="wrap tsec"><h2>${h}</h2>${p ? `<p>${p}</p>` : ''}${b}${n ? `<p class="small">${n}</p>` : ''}</section>`; void link;
     return head(t.h1, t.lead) + sec(t.clockH, t.clockP, D.clocks(T), t.clockNote)
@@ -149,12 +151,10 @@ ${S.SECTIONS.map((s, i) => { const tags = s.tags.split(' '); return `<section cl
     return head(h.h1, h.lead) + `<section class="wrap tsec"><h2>${h.lcH}</h2>${table(h.lcCols, h.lcRows, 'wide')}</section>` + byPhone(h, true) + split(`<h2>${h.trH}</h2>${list(h.trL)}`, shot('hardware'))
 + `<section class="wrap tsec"><h2>${h.coH}</h2>${table(h.coCols, h.coRows)}<p class="small">${h.coNote}</p></section><section class="wrap split hs"><div class="words"><h2>${h.wiH}</h2><p>${h.wiP}</p></div>${D.hotspot(T)}</section>`; },
 
-  packages({ T, ui, link, keep, addName }) { const p = T.packages, A = T.addon.a;
-    const tile = (n, tag, p1, l, url) => `<article>${tag ? `<p class="tag">${tag}</p>` : ''}<h3>${url ? `<a href="${link(url)}">${n}</a>` : n}</h3><p>${p1}</p>${list(l)}</article>`;
-    const adds = (xs, tag) => xs.map((a) => tile(addName(a), tag, A[a][1], A[a][3], `add-ons/${a}.html`)).join('');
+  packages({ T, ui, link, keep }) { const p = T.packages;
     return head(p.h1, p.lead, `<p class="banner">${p.banner}</p>`)
 + `<section class="wrap eds"><article><h2>Home</h2><p class="price">${ui.free}</p><p>${p.home}</p>${list(p.homeL)}${keep()}</article><article><h2>Club</h2><p class="price">${p.trial}</p><p>${p.club}</p>${list(p.clubL)}${keep()}</article></section>
-<section class="wrap tsec"><h2>${p.addH}</h2><p>${p.addP}</p><div class="packs">${adds(S.CLUB_ADDONS, T.addon.club)}${adds(S.HOME_ADDONS, `${T.addon.home} · ${T.addon.inClub}`)}</div></section>`; },
+<section class="wrap tsec"><h2>${p.addH}</h2><p>${p.addP}</p><div class="packs">${addTiles(T, link, S.CLUB_ADDONS)}${addTiles(T, link, S.HOME_ADDONS)}</div></section>`; },
 
   faq({ T }) { return head(T.faq.h1, '').replace('<p class="lead"></p>', '') + `<section class="wrap faq">${T.faq.qa.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`; },
   contact({ T, keep }) { const c = T.contact; return head(c.h1, c.p, '<p><a class="btn quiet" href="mailto:info@apexslotcarsystems.co.za">info@apexslotcarsystems.co.za</a></p>') + `<section class="wrap tsec"><h2>${c.k}</h2><p>${c.kp}</p><p>${keep()}</p><p class="small">${T.home.note}</p></section>`; },

@@ -5,19 +5,19 @@ const HOME_ADDONS = ['championship', 'endurance', 'stream-overlay'];
 const CLUB_ADDONS = ['championship-plus', 'endurance-plus', 'event-manager', 'event-manager-plus', 'screen-studio', 'broadcast-studio', 'api', 'extra-track'];
 const LANGS = ['en', 'es', 'it', 'fr', 'de', 'nl'];
 
-// b = free in Home and in Club, c = Club, h:<add-on> = that Home add-on or the Club base, most / plus = several Club add-ons, else the add-on itself
+// b = free in Home and in Club, c = Club, h:<add-on> = that Home add-on or the Club base, else the add-on itself, or several with commas
 const SECTIONS = [
   { id: 'timing', shot: 'part-laps', tags: 'b b b b c b b b b b b b' },
   { id: 'blocks', shot: 'stages', tags: 'b c c b c b c c c b b c c' },
-  { id: 'share', shot: 'import', tags: 'c c c c b c most api b' },
-  { id: 'control', shot: 'race-control', tags: 'b b b b b b b c c b b c c c plus' },
+  { id: 'share', shot: 'import', tags: 'c c c c b c championship-plus,endurance-plus,event-manager,event-manager-plus,api api b' },
+  { id: 'control', shot: 'race-control', tags: 'b b b b b b b c c b b c c c championship-plus,endurance-plus,event-manager,event-manager-plus' },
   { id: 'drivers', shot: 'screen-signin', tags: 'c b b b b b b c' },
   { id: 'screens', shot: 'race-screen', tags: 'b b b b c c screen-studio screen-studio screen-studio c' },
   { id: 'stream', shot: 'overlay-studio', tags: 'h:stream-overlay h:stream-overlay h:stream-overlay broadcast-studio broadcast-studio broadcast-studio broadcast-studio broadcast-studio broadcast-studio h:stream-overlay' },
   { id: 'results', shot: 'race-story', tags: 'b b b b b c c c' },
   { id: 'seasons', shot: 'event', tags: 'h:championship championship-plus c h:endurance endurance-plus event-manager event-manager-plus' },
   { id: 'cars', shot: null, tags: 'b c c b' },
-  { id: 'anywhere', shot: 'hardware', tags: 'b b b b b b b b b b' },
+  { id: 'anywhere', shot: 'hardware', tags: 'b b b b b b b b b b extra-track' },
 ];
 const ADDON_SHOTS = {
   championship: ['championship'], endurance: ['enduro-results'], 'stream-overlay': ['overlay'],
