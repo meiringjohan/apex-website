@@ -3,7 +3,7 @@
 // Builds the website: node build.js. Words are in src/text/<language>.js, the rest in src/ (README.md).
 // The pages it writes are committed, because GitHub Pages serves the repository as it is.
 const fs = require('fs'), path = require('path');
-const S = require('./src/structure'), D = require('./src/diagrams');
+const S = require('./src/structure'), D = require('./src/diagrams'), SHIPS = require('./src/ships.json');
 const SITE = 'https://' + fs.readFileSync(path.join(__dirname, 'CNAME'), 'utf8').trim();
 const TEXT = Object.fromEntries(S.LANGS.map((l) => [l, fs.existsSync(path.join(__dirname, 'src/text', l + '.js')) ? require('./src/text/' + l) : null]).filter(([, t]) => t));
 const LANGS = Object.keys(TEXT);
@@ -28,6 +28,36 @@ const table = (head, rows, c = '') => `<div class="scroll"><table class="${c}"><
 const MAIL = (T) => `mailto:info@apexslotcarsystems.co.za?subject=${encodeURIComponent('Keep me posted on APEX')}`;
 const missing = new Set();
 
+// ---- what APEX ships (src/ships.json, made by tools/names.js)
+/** What a picture shows: a screen APEX ships has APEX's own name, a made-up club its name, the rest is in the texts. */
+function caption(T, n) {
+  const ships = SHIPS[T.lang], club = S.BRANDS.find((b) => n.startsWith(b.id + '-'));
+  if (club) return `${club.name}: ${T.club.brandShots[n.slice(club.id.length + 1)]}`;
+  if (S.LAYOUT_SHOTS[n]) return ships.names[S.LAYOUT_SHOTS[n]];
+  if (S.OVERLAY_SHOTS[n]) return ships['broadcast-studio'].overlays[SHIPS.en['broadcast-studio'].overlays.findIndex(([x]) => x === S.OVERLAY_SHOTS[n][0])][0];
+  if (S.LOOK_SHOTS[n]) return ships['stream-overlay'].looks[S.LOOK_SHOTS[n][3]][0];
+  if (S.LANE_SHOTS[n]) return ships['screen-studio'].lane[Object.keys(S.LANE_SHOTS).indexOf(n)][0];
+  return T.shots[n];
+}
+/** The packages a ready-made page comes with. */
+const comesWith = (n) => { const name = S.LAYOUT_SHOTS[n], has = (p, k) => (SHIPS.en[p][k] || []).some(([x]) => x === name);
+  if (has('club', 'screens')) return ['club']; return has('screen-studio', 'screens') ? ['screen-studio'] : ['screen-studio', 'event-manager']; };
+const LISTS = ['templates', 'rotations', 'marshalling', 'penalties', 'scoring', 'screens', 'between', 'bar', 'studio', 'overlays', 'looks', 'graphics', 'zones', 'scenes', 'director', 'lane', 'widgets'];
+const chips = (xs) => `<ul class="chips">${xs.map(([n]) => `<li>${n}</li>`).join('')}</ul>`;
+/** One of a package's lists: names, with what each is for where APEX says so. */
+function names(T, pkg, k) {
+  const words = SHIPS[T.lang].words, all = SHIPS[T.lang][pkg][k];
+  const told = (xs) => (xs.some((x) => x[2]) ? `<dl class="told">${xs.map(([n, , d]) => `<div><dt>${n}</dt>${d ? `<dd>${d}</dd>` : ''}</div>`).join('')}</dl>` : chips(xs));
+  if (k === 'scoring') return `<p>${T.ships.scoringP}</p>`; // APEX has these names in English only
+  const kinds = [...new Set(all.map((x) => x[1]))];
+  return kinds.length < 2 || k === 'graphics' ? told(all) : kinds.map((t) => { const xs = all.filter((x) => x[1] === t); return `<h4>${words[t]} <b>${xs.length}</b></h4>${told(xs)}`; }).join('');
+}
+const listsOf = (pkg) => LISTS.filter((k) => SHIPS.en[pkg] && SHIPS.en[pkg][k]);
+const ship = (T, pkg, k, open) => `<details class="ship"${open ? ' open' : ''}><summary>${T.ships.lists[k]} <b>${SHIPS.en[pkg][k].length}</b></summary>${names(T, pkg, k)}</details>`;
+/** "Race templates 9, Race screen pages 5 …" on a package's tile. */
+const counts = (T, pkg) => (listsOf(pkg).length ? `<ul class="counts">${listsOf(pkg).map((k) => `<li>${T.ships.lists[k]} <b>${SHIPS.en[pkg][k].length}</b></li>`).join('')}</ul>` : '');
+const gallery = (shot, xs, cap) => `<div class="gal">${xs.map((n) => shot(n, '', cap ? cap(n) : true)).join('')}</div>`;
+
 function page(T, name, addon) {
   const l = T.lang, ui = T.ui, deep = !!addon, up = (deep ? '../' : '') + (l === 'en' ? '' : '../'), here = deep ? '../' : '';
   const file = addon ? `add-ons/${addon}.html` : `${name}.html`;
@@ -37,20 +67,20 @@ function page(T, name, addon) {
 
   /** A picture of the app: the light and the dark one, whichever the page is showing. */
   const shot = (n, cls = '', cap = true, eager = false) => {
-    const kind = n.startsWith('phone-') ? 'phone' : /^(race-screen|screen-2|lane-screen|overlay|overlay-studio|screen-signin|track-call)$/.test(n) ? 'tv' : 'desk';
-    const [w, h] = kind === 'phone' ? [390, 780] : kind === 'tv' ? [1280, 720] : [1280, 800];
+    const kind = n.startsWith('phone-') ? 'phone' : /-report$/.test(n) ? 'page' : /^(race-screen|screen-2|lane-screen|overlay|overlay-studio|screen-signin|track-call|left-column|[plo]-.+|lane-.+|.+-(wait|race|stream))$/.test(n) ? 'tv' : 'desk';
+    const [w, h] = kind === 'phone' ? [390, 780] : kind === 'tv' ? [1280, 720] : kind === 'page' ? [794, 560] : [1280, 800], alt = caption(T, n);
     const src = (t) => [l, 'en'].map((x) => `shots/${x}/${n}-${t}.webp`).find((f) => fs.existsSync(path.join(__dirname, f)));
     const d = src('dark'), g = src('light') || d;
     if (!d) { missing.add(`${l}: ${n}`); return ''; }
-    const img = (f, c) => `<img${c ? ` class="${c}"` : ''} src="${up}${f}" alt="${plain(T.shots[n])}" width="${w}" height="${h}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
-    return `<figure class="shot ${kind} ${cls}"><button type="button" data-lightbox aria-label="${plain(ui.enlarge)}: ${plain(T.shots[n])}">${d === g ? img(d, '') : img(d, 'on-dark') + img(g, 'on-light')}</button>${cap ? `<figcaption>${cap === true ? T.shots[n] : cap}</figcaption>` : ''}</figure>`;
+    const img = (f, c) => `<img${c ? ` class="${c}"` : ''} src="${up}${f}" alt="${plain(alt)}" width="${w}" height="${h}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+    return `<figure class="shot ${kind} ${cls}"><button type="button" data-lightbox aria-label="${plain(ui.enlarge)}: ${plain(alt)}">${d === g ? img(d, '') : img(d, 'on-dark') + img(g, 'on-light')}</button>${cap ? `<figcaption>${cap === true ? alt : cap}</figcaption>` : ''}</figure>`;
   };
   const A = T.addon.a, addName = (a) => A[a][0];
   const cx = { T, ui, l, link, up, shot, addName, keep: (c = 'btn') => `<a class="${c}" href="${MAIL(T)}">${ui.keep}</a>` };
   const body = addon ? addonPage(cx, addon) : VIEWS[name](cx);
   const title = addon ? `${addName(addon)} · APEX Race Control` : T[name === 'index' ? 'home' : name].title;
   const desc = addon ? A[addon][1] : T[name === 'index' ? 'home' : name].desc;
-  const nav = [['features', ui.features], ['timing', ui.timing], ['screens', ui.screens], ['phone', ui.phone], ['hardware', ui.hardware], ['packages', ui.packages]];
+  const nav = [['features', ui.features], ['club', 'Club'], ['timing', ui.timing], ['screens', ui.screens], ['phone', ui.phone], ['hardware', ui.hardware], ['packages', ui.packages]];
   const a = (p, t) => `<a href="${link(p + '.html')}"${p === name && !addon ? ' aria-current="page"' : ''}>${t}</a>`;
   const adds = (xs) => xs.map((x) => `<a href="${link(`add-ons/${x}.html`)}"${x === addon ? ' aria-current="page"' : ''}>${addName(x)}</a>`).join('');
   const langs = LANGS.map((x) => `<a href="${toLang(x)}" hreflang="${x}" lang="${x}" data-lang="${x}"${x === l ? ' aria-current="true"' : ''}>${TEXT[x].name}</a>`).join('');
@@ -103,7 +133,7 @@ ${body}
 const split = (text, pic, flip = '') => `<section class="wrap split ${flip}"><div class="words">${text}</div><div class="pics">${pic}</div></section>`;
 const head = (h1, lead, more = '') => `<section class="wrap head"><h1>${h1}</h1><p class="lead">${lead}</p>${more}</section>`;
 /** One tile for each add-on: which edition it is for and all it does. */
-const addTiles = (T, link, xs) => xs.map((a) => { const [n, one, , what] = T.addon.a[a]; return `<article><p class="tag">${S.HOME_ADDONS.includes(a) ? `${T.addon.home} · ${T.addon.inClub}` : T.addon.club}</p><h3><a href="${link(`add-ons/${a}.html`)}">${n}</a></h3><p>${one}</p>${list(what)}</article>`; }).join('');
+const addTiles = (T, link, xs, all) => xs.map((a) => { const [n, one, , what] = T.addon.a[a]; return `<article><p class="tag">${S.HOME_ADDONS.includes(a) ? `${T.addon.home} · ${T.addon.inClub}` : T.addon.club}</p><h3><a href="${link(`add-ons/${a}.html`)}">${n}</a></h3><p>${one}</p>${list(what)}${all && counts(T, a) ? `<p class="small">${T.ships.comes}</p>${counts(T, a)}<p><a class="go" href="${link(`add-ons/${a}.html`)}#comes">${T.ships.more}</a></p>` : ''}</article>`; }).join('');
 const byPhone = (h, mega) => `<section class="wrap tsec"><h2>${mega ? h.comingH : h.camH}</h2><p>${h.camP}</p><div class="eds fit">${[...(mega ? [[h.megaH, h.mega]] : []), [h.camHomeH, h.camHome], [h.camClubH, h.camClub]].map(([t, l]) => `<article><p class="tag">${h.camTag}</p><h3>${t}</h3>${list(l)}</article>`).join('')}</div></section>`;
 const VIEWS = {
   index({ T, ui, link, shot, keep }) { const h = T.home, dec = (s) => (T.lang === 'en' ? s : s.replace('.', ','));
@@ -139,29 +169,47 @@ ${S.SECTIONS.map((s, i) => { const tags = s.tags.split(' '); return `<section cl
 + sec(t.rkH, t.rkP, table(t.rkCols, t.rkRows, 'wide'), t.rkNote) + `<section class="wrap grid2 tsec"><div><h2>${t.plH}</h2><p>${t.plP}</p>${list(t.plL)}</div><div><h2>${t.enH}</h2>${list(t.enL)}</div></section>`; },
 
   screens({ T, link, shot }) { const s = T.screens;
-    return head(s.h1, s.lead) + split(`<h2>${s.rH}</h2><p>${s.rP}</p>${list(s.rL)}`, shot('race-screen'))
-+ `<section class="wrap band"><div class="words"><h2>${s.mH}</h2><p>${s.mP}</p></div><div class="cards3">${['screen-builder', 'screen-2', 'lane-screen'].map((n, i) => shot(n, '', s.mCaps[i])).join('')}</div><p><a class="go" href="${link('add-ons/screen-studio.html')}">Screen Studio</a></p></section>`
+    return head(s.h1, s.lead) + split(`<h2>${s.rH}</h2><p>${s.rP}</p>${list(s.rL)}`, shot('race-screen') + shot('left-column'))
++ `<section class="wrap band"><div class="words"><h2>${s.oH}</h2><p>${s.oP}</p></div><div class="cards3">${['live-screen', 'screens-list', 'between-cards'].map((n) => shot(n)).join('')}</div><p><a class="go" href="${link('club.html')}">${T.club.h1}</a></p></section>
+<section class="wrap band"><div class="words"><h2>${s.gH}</h2><p>${s.gP}</p></div>${gallery(shot, Object.keys(S.LAYOUT_SHOTS), (n) => `${caption(T, n)}<br>${comesWith(n).map((p) => (p === 'club' ? 'Club' : T.addon.a[p][0])).join(' + ')}`)}</section>`
++ `<section class="wrap band"><div class="words"><h2>${s.mH}</h2><p>${s.mP}</p></div><div class="cards3">${['screen-builder', 'screen-2', 'lane-screen'].map((n, i) => shot(n, '', s.mCaps[i])).join('')}</div><p><a class="go" href="${link('add-ons/screen-studio.html')}">Screen Studio</a></p></section>
+<section class="wrap band"><div class="words"><h2>${s.pH}</h2><p>${s.pP}</p></div>${names(T, 'screen-studio', 'widgets')}</section>
+<section class="wrap band"><div class="words"><h2>${s.lH}</h2><p>${s.lP}</p></div>${gallery(shot, Object.keys(S.LANE_SHOTS))}</section>`
 + split(`<h2>${s.bH}</h2><p>${s.bP}</p>${list(s.bL)}<p><a class="go" href="${link('add-ons/broadcast-studio.html')}">Broadcast Studio</a></p>`, shot('overlay-studio', '', s.bCaps[0]) + shot('overlay-builder', '', s.bCaps[1]), 'flip')
-+ split(`<h2>${s.sH}</h2><p>${s.sP}</p><p><a class="go" href="${link('add-ons/stream-overlay.html')}">Stream Overlay</a></p>`, shot('overlay')); },
++ `<section class="wrap band">${gallery(shot, Object.keys(S.OVERLAY_SHOTS))}${['overlays', 'graphics', 'zones', 'scenes', 'director'].map((k) => ship(T, 'broadcast-studio', k)).join('')}</section>`
++ split(`<h2>${s.sH}</h2><p>${s.sP}</p><p><a class="go" href="${link('add-ons/stream-overlay.html')}">Stream Overlay</a></p>`, shot('overlay')) + `<section class="wrap band"><div class="words"><h2>${s.kH}</h2><p>${s.kP}</p></div>${gallery(shot, Object.keys(S.LOOK_SHOTS))}</section>`; },
 
   phone({ T, shot }) { const p = T.phone;
-    return head(p.h1, p.lead) + `<div class="wrap pgrid">${p.blocks.map(([k, h, d, l]) => `<article>${shot(S.PHONE_SHOTS[k], '', false)}<div><h2>${h}</h2><p>${d}</p>${list(l)}</div></article>`).join('')}</div>${byPhone(T.hardware)}`; },
+    return head(p.h1, p.lead) + `<div class="wrap pgrid">${p.blocks.map(([k, h, d, l]) => `<article>${shot(S.PHONE_SHOTS[k], '', false)}<div><h2>${h}</h2><p>${d}</p>${list(l)}</div></article>`).join('')}</div>` + split(`<h2>${p.qH}</h2><p>${p.qP}</p>`, shot('qr-codes')) + byPhone(T.hardware); },
 
   hardware({ T, shot }) { const h = T.hardware;
     return head(h.h1, h.lead) + `<section class="wrap tsec"><h2>${h.lcH}</h2>${table(h.lcCols, h.lcRows, 'wide')}</section>` + byPhone(h, true) + split(`<h2>${h.trH}</h2>${list(h.trL)}`, shot('hardware'))
++ `<section class="wrap band"><div class="words"><h2>${h.seH}</h2><p>${h.seP}</p></div><div class="cards2">${['hw-pins', 'hw-trackmate', 'hw-rc', 'network'].map((n, i) => { const [t, x] = h.seCards[i].split('|'); return `<article>${shot(n, '', false)}<h3>${t}</h3><p>${x}</p></article>`; }).join('')}</div></section>`
 + `<section class="wrap tsec"><h2>${h.coH}</h2>${table(h.coCols, h.coRows)}<p class="small">${h.coNote}</p></section><section class="wrap split hs"><div class="words"><h2>${h.wiH}</h2><p>${h.wiP}</p></div>${D.hotspot(T)}</section>`; },
 
   packages({ T, ui, link, keep }) { const p = T.packages;
     return head(p.h1, p.lead, `<p class="banner">${p.banner}</p>`)
-+ `<section class="wrap eds"><article><h2>Home</h2><p class="price">${ui.free}</p><p>${p.home}</p>${list(p.homeL)}${keep()}</article><article><h2>Club</h2><p class="price">${p.trial}</p><p>${p.club}</p>${list(p.clubL)}${keep()}</article></section>
-<section class="wrap tsec"><h2>${p.addH}</h2><p>${p.addP}</p><div class="packs">${addTiles(T, link, S.CLUB_ADDONS)}${addTiles(T, link, S.HOME_ADDONS)}</div></section>`; },
++ `<section class="wrap eds"><article><h2>Home</h2><p class="price">${ui.free}</p><p>${p.home}</p>${list(p.homeL)}<p class="small">${T.ships.comes}</p>${counts(T, 'home')}<p class="small">${T.ships.quick}</p>${keep()}</article><article><h2>Club</h2><p class="price">${p.trial}</p><p>${p.club}</p>${list(p.clubL)}<p class="small">${T.ships.comes}</p>${counts(T, 'club')}<p><a class="go" href="${link('club.html')}">${T.club.h1}</a></p>${keep()}</article></section>
+<section class="wrap tsec"><h2>${p.addH}</h2><p>${p.addP}</p><div class="packs">${addTiles(T, link, S.CLUB_ADDONS, true)}${addTiles(T, link, S.HOME_ADDONS, true)}</div></section>
+<section class="wrap tsec"><h2>${T.ships.homeH}</h2>${ship(T, 'home', 'templates', true)}<p>${T.ships.quick}</p>${['screens', 'bar', 'between'].map((k) => ship(T, 'home', k, true)).join('')}</section>`; },
+
+  club({ T, link, shot, keep, addName }) { const c = T.club, band = (h, p, b) => `<section class="wrap band"><div class="words"><h2>${h}</h2><p>${p}</p></div>${b}</section>`;
+    return head(c.h1, c.lead, `<p class="cta">${keep()}<a class="btn quiet" href="${link('packages.html')}">${T.addon.back}</a></p>`)
++ split(`<h2>${c.rH}</h2><p>${c.rP}</p>${list(c.rL)}`, shot('race-screen') + shot('left-column'))
++ band(c.sH, c.sP, gallery(shot, [...Object.keys(S.LAYOUT_SHOTS).filter((n) => comesWith(n)[0] === 'club'), 'live-screen', 'between-cards']) + ['bar', 'screens', 'between'].map((k) => ship(T, 'club', k)).join(''))
++ band(c.tH, c.tP, `<div class="cards2">${shot('races')}${shot('make-mine')}</div>${names(T, 'club', 'templates')}`)
++ band(c.bH, c.bP, `<div class="cards3">${['rotations', 'marshal-builder', 'scoring'].map((n) => shot(n)).join('')}</div>${['rotations', 'marshalling', 'penalties', 'scoring'].map((k) => ship(T, 'club', k, true)).join('')}`)
++ split(`<h2>${c.nH}</h2>${list(T.packages.clubL)}`, shot('calendar') + shot('phone-myraces', 'over'), 'flip')
++ split(`<h2>${c.brH}</h2><p>${c.brP}</p>${list(c.brL)}`, shot('branding'))
++ band(c.exH, c.exP, S.BRANDS.map((b) => `<article class="brandex"><h3><img src="${T.lang === 'en' ? '' : '../'}img/clubs/${b.id}.svg" alt="" width="52" height="52"> ${b.name} <span class="tag">${c.exTag}</span></h3><div class="gal">${['wait', 'race', 'stream', 'report'].map((k) => shot(`${b.id}-${k}`, '', c.brandShots[k])).join('')}</div></article>`).join(''))
++ `<section class="wrap band"><div class="words"><h2>${c.aH}</h2><p>${c.aP}</p></div><dl class="told">${S.CLUB_ADDONS.map((a) => `<div><dt><a href="${link(`add-ons/${a}.html`)}">${addName(a)}</a></dt><dd>${T.addon.a[a][1]}</dd></div>`).join('')}</dl></section>`; },
 
   faq({ T }) { return head(T.faq.h1, '').replace('<p class="lead"></p>', '') + `<section class="wrap faq">${T.faq.qa.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`; },
   contact({ T, keep }) { const c = T.contact; return head(c.h1, c.p, '<p><a class="btn quiet" href="mailto:info@apexslotcarsystems.co.za">info@apexslotcarsystems.co.za</a></p>') + `<section class="wrap tsec"><h2>${c.k}</h2><p>${c.kp}</p><p>${keep()}</p><p class="small">${T.home.note}</p></section>`; },
 };
 function addonPage({ T, link, shot, keep }, a) { const t = T.addon, [n, one, who, what] = t.a[a], home = S.HOME_ADDONS.includes(a);
   return `<section class="wrap head"><p class="tag">${home ? `${t.home} · ${t.inClub}` : t.club}</p><h1>${n}</h1><p class="lead">${one}</p></section>
-<section class="wrap split top0"><div class="words"><h2>${t.does}</h2>${list(what)}<h2>${t.who}</h2><p>${who}</p><p class="cta">${keep()}<a class="btn quiet" href="${link('packages.html')}">${t.back}</a></p></div><div class="pics">${S.ADDON_SHOTS[a].map((x) => shot(x)).join('')}</div></section>`; }
+<section class="wrap split top0"><div class="words"><h2>${t.does}</h2>${list(what)}<h2>${t.who}</h2><p>${who}</p><p class="cta">${keep()}<a class="btn quiet" href="${link('packages.html')}">${t.back}</a></p></div><div class="pics">${S.ADDON_SHOTS[a].map((x) => shot(x)).join('')}</div></section>${S.ADDON_GALLERY[a] ? `<section class="wrap band">${gallery(shot, S.ADDON_GALLERY[a])}</section>` : ''}${listsOf(a).length ? `<section class="wrap tsec" id="comes"><h2>${T.ships.comes}</h2>${listsOf(a).map((k) => ship(T, a, k, SHIPS.en[a][k].length <= 40)).join('')}</section>` : ''}`; }
 
 // ---- write
 /** A number stays with its unit, and French punctuation with its word. */
