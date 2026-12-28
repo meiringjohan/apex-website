@@ -121,8 +121,8 @@ module.exports = {
   },
   packages: {
     title: 'Home, Club y paquetes · APEX Race Control', desc: 'Compara APEX Home y Club, y mira los complementos anuales y los paquetes. Home es gratis. Club es una licencia anual con 30 días de prueba gratis.',
-    h1: 'Paquetes', lead: 'Empieza con Home o Club y añade solo lo que necesites. Home es gratis.', soon: 'APEX sale en febrero de 2027. Los precios se anuncian con el lanzamiento.',
-    home: 'Sin coste, sin clave y sin límite de tiempo. Una pista de 2 a 4 carriles.', club: 'Una licencia anual por 1, 2 o 3 años. Championship, Endurance y Stream Overlay están incluidos.', atLaunch: 'Precio en el lanzamiento, febrero de 2027', trial: 'Gratis los primeros 30 días', homeAdd: 'Championship, Endurance y Stream Overlay son complementos anuales. Home Complete incluye los tres.',
+    h1: 'Paquetes', lead: 'Empieza con Home o Club y añade solo lo que necesites. Home es gratis.', banner: 'Los precios se anunciarán en el lanzamiento, en febrero de 2027',
+    home: 'Sin coste, sin clave y sin límite de tiempo. Una pista de 2 a 4 carriles.', club: 'Una licencia anual por 1, 2 o 3 años. Championship, Endurance y Stream Overlay están incluidos.', trial: 'Gratis los primeros 30 días', homeAdd: 'Championship, Endurance y Stream Overlay son complementos anuales. Home Complete incluye los tres.',
     incH: 'Qué incluye', rows: [
       ['Hecho para', 'Correr en casa con amigos', 'Noches de club, campeonatos y eventos abiertos'],
       ['Carreras', 'Carrera rápida y carreras propias; campeonatos y resistencia como complementos', 'Carreras de club, campeonatos, resistencia y clasificación; eventos como complementos'],
@@ -135,8 +135,8 @@ module.exports = {
       ['Resultados', 'En los móviles y en informes PDF', 'En los móviles y en informes PDF; Excel, CSV y JSON con la mayoría de los complementos'],
       ['Funciona en', 'Raspberry Pi 3B+, 4 o 5, Windows o Mac', 'Raspberry Pi 4 o 5, Windows o Mac'],
     ],
-    addH: 'Complementos anuales', addP: 'Elige un complemento por 1, 2 o 3 años. Los precios se anuncian con el lanzamiento.',
-    buH: 'Paquetes para Club', buP: 'Complementos que van bien juntos, en un solo paquete. Los precios se anuncian con el lanzamiento.',
+    addH: 'Complementos anuales', addP: 'Elige un complemento por 1, 2 o 3 años.',
+    buH: 'Paquetes para Club', buP: 'Complementos que van bien juntos, en un solo paquete.',
     gkH: 'Conviene saber', gk: ['La prueba|30 días de la base de Club. Los complementos de Club no entran en ella.', 'Cuando acaba la licencia Club|Te avisamos 30 días antes y tienes 14 días de margen después. Luego todo se puede ver e imprimir, y con una clave nueva sigues donde lo dejaste.', 'La clave|Es para un ordenador y se comprueba sin internet. Los complementos y la licencia Club pueden acabar el mismo día.', 'Hardware|No se incluye. Tú pones el ordenador, la pantalla y un cuentavueltas.'],
   },
   faq: {

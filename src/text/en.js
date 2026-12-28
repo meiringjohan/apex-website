@@ -122,8 +122,8 @@ module.exports = {
   },
   packages: {
     title: 'Home, Club and packages · APEX Race Control', desc: 'Compare APEX Home and Club, and see the yearly add-ons and bundles. Home is free. Club is a yearly licence with a 30-day free trial.',
-    h1: 'Packages', lead: 'Start with Home or Club, then add only what you need. Home is free.', soon: 'APEX launches in February 2027. Prices come at launch.',
-    home: 'No cost, no key and no time limit. One track with 2 to 4 lanes.', club: 'A yearly licence for 1, 2 or 3 years. Championship, Endurance and Stream Overlay are included.', atLaunch: 'Price at launch, February 2027', trial: 'Free for the first 30 days', homeAdd: 'Championship, Endurance and Stream Overlay are yearly add-ons. Home Complete has all three.',
+    h1: 'Packages', lead: 'Start with Home or Club, then add only what you need. Home is free.', banner: 'Pricing to be announced at launch, February 2027',
+    home: 'No cost, no key and no time limit. One track with 2 to 4 lanes.', club: 'A yearly licence for 1, 2 or 3 years. Championship, Endurance and Stream Overlay are included.', trial: 'Free for the first 30 days', homeAdd: 'Championship, Endurance and Stream Overlay are yearly add-ons. Home Complete has all three.',
     incH: 'What’s included', rows: [
       ['Made for', 'Racing at home with friends', 'Club nights, championships and open events'],
       ['Races', 'Quick race and races of your own; championships and endurance as add-ons', 'Club races, championships, endurance and qualifying; events as add-ons'],
@@ -136,8 +136,8 @@ module.exports = {
       ['Results', 'On phones and as PDF reports', 'On phones and as PDF reports; Excel, CSV and JSON with most add-ons'],
       ['Runs on', 'Raspberry Pi 3B+, 4 or 5, Windows or Mac', 'Raspberry Pi 4 or 5, Windows or Mac'],
     ],
-    addH: 'Yearly add-ons', addP: 'Take an add-on for 1, 2 or 3 years. Prices come at launch.',
-    buH: 'Bundles for Club', buP: 'Add-ons that go together, in one package. Prices come at launch.',
+    addH: 'Yearly add-ons', addP: 'Take an add-on for 1, 2 or 3 years.',
+    buH: 'Bundles for Club', buP: 'Add-ons that go together, in one package.',
     gkH: 'Good to know', gk: ['The trial|30 days of the Club base. The Club add-ons are not part of it.', 'When the Club licence ends|You get a warning 30 days before, and 14 days of grace after. Then everything stays to view and print, and a new key carries on where you left off.', 'The key|It belongs to one computer and is checked offline. The add-ons and the Club licence can end on the same day.', 'Hardware|None is included. You bring the computer, the screen and a lap counter.'],
   },
   faq: {

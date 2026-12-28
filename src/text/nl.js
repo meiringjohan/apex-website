@@ -121,8 +121,8 @@ module.exports = {
   },
   packages: {
     title: 'Home, Club en pakketten · APEX Race Control', desc: 'Vergelijk APEX Home en Club, en bekijk de jaarmodules en pakketten. Home is gratis. Club is een jaarlicentie met 30 dagen gratis proberen.',
-    h1: 'Pakketten', lead: 'Begin met Home of Club en voeg alleen toe wat je nodig hebt. Home is gratis.', soon: 'APEX verschijnt in februari 2027. De prijzen volgen bij de lancering.',
-    home: 'Geen kosten, geen sleutel en geen tijdslimiet. Eén baan met 2 tot 4 sporen.', club: 'Een jaarlicentie voor 1, 2 of 3 jaar. Championship, Endurance en Stream Overlay zijn inbegrepen.', atLaunch: 'Prijs bij de lancering, februari 2027', trial: 'De eerste 30 dagen gratis', homeAdd: 'Championship, Endurance en Stream Overlay zijn jaarmodules. Home Complete heeft ze alle drie.',
+    h1: 'Pakketten', lead: 'Begin met Home of Club en voeg alleen toe wat je nodig hebt. Home is gratis.', banner: 'De prijzen worden bekendgemaakt bij de lancering in februari 2027',
+    home: 'Geen kosten, geen sleutel en geen tijdslimiet. Eén baan met 2 tot 4 sporen.', club: 'Een jaarlicentie voor 1, 2 of 3 jaar. Championship, Endurance en Stream Overlay zijn inbegrepen.', trial: 'De eerste 30 dagen gratis', homeAdd: 'Championship, Endurance en Stream Overlay zijn jaarmodules. Home Complete heeft ze alle drie.',
     incH: 'Wat is inbegrepen', rows: [
       ['Gemaakt voor', 'Thuis racen met vrienden', 'Clubavonden, kampioenschappen en open evenementen'],
       ['Races', 'Snelle race en eigen races; kampioenschappen en endurance als modules', 'Clubraces, kampioenschappen, endurance en kwalificatie; evenementen als modules'],
@@ -135,8 +135,8 @@ module.exports = {
       ['Uitslagen', 'Op telefoons en als pdf-rapport', 'Op telefoons en als pdf-rapport; Excel, CSV en JSON met de meeste modules'],
       ['Draait op', 'Raspberry Pi 3B+, 4 of 5, Windows of Mac', 'Raspberry Pi 4 of 5, Windows of Mac'],
     ],
-    addH: 'Jaarmodules', addP: 'Je neemt een module voor 1, 2 of 3 jaar. De prijzen volgen bij de lancering.',
-    buH: 'Pakketten voor Club', buP: 'Modules die goed bij elkaar passen, in één pakket. De prijzen volgen bij de lancering.',
+    addH: 'Jaarmodules', addP: 'Je neemt een module voor 1, 2 of 3 jaar.',
+    buH: 'Pakketten voor Club', buP: 'Modules die goed bij elkaar passen, in één pakket.',
     gkH: 'Goed om te weten', gk: ['De proefperiode|30 dagen de basis van Club. De Club-modules horen er niet bij.', 'Als de Club-licentie afloopt|Je krijgt 30 dagen ervoor een waarschuwing en daarna 14 dagen respijt. Dan blijft alles te bekijken en te printen, en met een nieuwe sleutel ga je verder waar je was.', 'De sleutel|Hij hoort bij één computer en wordt offline gecontroleerd. De modules en de Club-licentie kunnen op dezelfde dag aflopen.', 'Hardware|Is niet inbegrepen. Jij zorgt voor de computer, het scherm en een rondeteller.'],
   },
   faq: {

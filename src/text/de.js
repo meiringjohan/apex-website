@@ -121,8 +121,8 @@ module.exports = {
   },
   packages: {
     title: 'Home, Club und Pakete · APEX Race Control', desc: 'Vergleiche APEX Home und Club und sieh dir die Jahresmodule und Pakete an. Home ist kostenlos. Club ist eine Jahreslizenz mit 30 Tagen kostenloser Testzeit.',
-    h1: 'Pakete', lead: 'Fang mit Home oder Club an und nimm nur dazu, was du brauchst. Home ist kostenlos.', soon: 'APEX erscheint im Februar 2027. Die Preise kommen zum Start.',
-    home: 'Keine Kosten, kein Schlüssel und kein Zeitlimit. Eine Bahn mit 2 bis 4 Spuren.', club: 'Eine Jahreslizenz für 1, 2 oder 3 Jahre. Championship, Endurance und Stream Overlay sind enthalten.', atLaunch: 'Preis zum Start, Februar 2027', trial: 'Die ersten 30 Tage kostenlos', homeAdd: 'Championship, Endurance und Stream Overlay sind Jahresmodule. Home Complete enthält alle drei.',
+    h1: 'Pakete', lead: 'Fang mit Home oder Club an und nimm nur dazu, was du brauchst. Home ist kostenlos.', banner: 'Die Preise werden zum Start im Februar 2027 bekannt gegeben',
+    home: 'Keine Kosten, kein Schlüssel und kein Zeitlimit. Eine Bahn mit 2 bis 4 Spuren.', club: 'Eine Jahreslizenz für 1, 2 oder 3 Jahre. Championship, Endurance und Stream Overlay sind enthalten.', trial: 'Die ersten 30 Tage kostenlos', homeAdd: 'Championship, Endurance und Stream Overlay sind Jahresmodule. Home Complete enthält alle drei.',
     incH: 'Was enthalten ist', rows: [
       ['Gemacht für', 'Rennen zu Hause mit Freunden', 'Clubabende, Meisterschaften und offene Events'],
       ['Rennen', 'Schnelles Rennen und eigene Rennen; Meisterschaften und Langstrecke als Module', 'Clubrennen, Meisterschaften, Langstrecke und Qualifying; Events als Module'],
@@ -135,8 +135,8 @@ module.exports = {
       ['Ergebnisse', 'Auf Handys und als PDF-Berichte', 'Auf Handys und als PDF-Berichte; Excel, CSV und JSON mit den meisten Modulen'],
       ['Läuft auf', 'Raspberry Pi 3B+, 4 oder 5, Windows oder Mac', 'Raspberry Pi 4 oder 5, Windows oder Mac'],
     ],
-    addH: 'Jahresmodule', addP: 'Du nimmst ein Modul für 1, 2 oder 3 Jahre. Die Preise kommen zum Start.',
-    buH: 'Pakete für Club', buP: 'Module, die gut zusammenpassen, in einem Paket. Die Preise kommen zum Start.',
+    addH: 'Jahresmodule', addP: 'Du nimmst ein Modul für 1, 2 oder 3 Jahre.',
+    buH: 'Pakete für Club', buP: 'Module, die gut zusammenpassen, in einem Paket.',
     gkH: 'Gut zu wissen', gk: ['Die Testzeit|30 Tage lang die Club-Basis. Die Club-Module gehören nicht dazu.', 'Wenn die Club-Lizenz endet|Du wirst 30 Tage vorher gewarnt und hast danach 14 Tage Kulanz. Dann bleibt alles zum Ansehen und Drucken da, und mit einem neuen Schlüssel machst du dort weiter, wo du warst.', 'Der Schlüssel|Er gehört zu einem Computer und wird offline geprüft. Module und Club-Lizenz können am selben Tag enden.', 'Hardware|Ist nicht dabei. Du bringst den Computer, den Bildschirm und einen Rundenzähler mit.'],
   },
   faq: {

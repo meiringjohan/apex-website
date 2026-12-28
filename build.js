@@ -151,19 +151,18 @@ ${S.SECTIONS.map((s, i) => { const tags = s.tags.split(' '); return `<section cl
 
   packages({ T, ui, link, keep, addName }) { const p = T.packages, A = T.addon.a;
     const add = (a) => `<article><h4><a href="${link(`add-ons/${a}.html`)}">${addName(a)}</a></h4><p>${A[a][1]}</p></article>`, pack = ([n, inc]) => `<article><h3>${n}</h3>${list(inc.map((a) => `<a href="${link(`add-ons/${a}.html`)}">${addName(a)}</a>`))}</article>`;
-    return head(p.h1, p.lead, `<p><b>${p.soon}</b></p>`)
-+ `<section class="wrap eds"><article><h2>Home</h2><p class="price">${ui.free}</p><p>${p.home}</p><p>${p.homeAdd}</p>${keep()}</article><article><h2>Club</h2><p class="price">${p.atLaunch}</p><p><b>${p.trial}</b></p><p>${p.club}</p>${keep()}</article></section>
+    return head(p.h1, p.lead, `<p class="banner">${p.banner}</p>`)
++ `<section class="wrap eds"><article><h2>Home</h2><p class="price">${ui.free}</p><p>${p.home}</p><p>${p.homeAdd}</p>${keep()}</article><article><h2>Club</h2><p class="price">${p.trial}</p><p>${p.club}</p>${keep()}</article></section>
 <section class="wrap tsec"><h2>${p.buH}</h2><p>${p.buP}</p><div class="packs">${S.BUNDLES.map(pack).join('')}</div></section>
 <section class="wrap tsec"><h2>${p.addH}</h2><p>${p.addP}</p><h3>${ui.forHome}</h3><div class="packs">${S.HOME_ADDONS.map(add).join('')}</div><h3>${ui.forClub}</h3><div class="packs">${S.CLUB_ADDONS.map(add).join('')}</div></section>
-<section class="wrap tsec"><h2>${p.incH}</h2>${table(['', 'Home', 'Club'], p.rows, 'wide')}</section>
-<section class="wrap tsec"><h2>${p.gkH}</h2><dl class="dl">${p.gk.map((x) => { const [a, b] = x.split('|'); return `<div><dt>${a}</dt><dd>${b}</dd></div>`; }).join('')}</dl></section>`; },
+<section class="wrap faq"><details><summary>${p.incH}</summary>${table(['', 'Home', 'Club'], p.rows, 'wide')}</details><details><summary>${p.gkH}</summary><dl class="dl">${p.gk.map((x) => { const [a, b] = x.split('|'); return `<div><dt>${a}</dt><dd>${b}</dd></div>`; }).join('')}</dl></details></section>`; },
 
   faq({ T }) { return head(T.faq.h1, '').replace('<p class="lead"></p>', '') + `<section class="wrap faq">${T.faq.qa.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`; },
   contact({ T, keep }) { const c = T.contact; return head(c.h1, c.p, '<p><a class="btn quiet" href="mailto:info@apexslotcarsystems.co.za">info@apexslotcarsystems.co.za</a></p>') + `<section class="wrap tsec"><h2>${c.k}</h2><p>${c.kp}</p><p>${keep()}</p><p class="small">${T.home.note}</p></section>`; },
 };
 function addonPage({ T, link, shot, keep }, a) { const t = T.addon, [n, one, who, what] = t.a[a], home = S.HOME_ADDONS.includes(a);
   return `<section class="wrap head"><p class="tag">${home ? `${t.home} · ${t.inClub}` : t.club}</p><h1>${n}</h1><p class="lead">${one}</p></section>
-<section class="wrap split top0"><div class="words"><h2>${t.does}</h2>${list(what)}<h2>${t.who}</h2><p>${who}</p><p><b>${T.packages.atLaunch}</b></p><p class="cta">${keep()}<a class="btn quiet" href="${link('packages.html')}">${t.back}</a></p></div><div class="pics">${S.ADDON_SHOTS[a].map((x) => shot(x)).join('')}</div></section>`; }
+<section class="wrap split top0"><div class="words"><h2>${t.does}</h2>${list(what)}<h2>${t.who}</h2><p>${who}</p><p class="cta">${keep()}<a class="btn quiet" href="${link('packages.html')}">${t.back}</a></p></div><div class="pics">${S.ADDON_SHOTS[a].map((x) => shot(x)).join('')}</div></section>`; }
 
 // ---- write
 /** A number stays with its unit, and French punctuation with its word. */

@@ -95,6 +95,7 @@ a{color:var(--link);text-underline-offset:3px}
 .eds{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}.eds article{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:26px}
 .eds.fit{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .eds h3{font-size:1.6rem}.eds .price{margin-bottom:.4em}
+.banner{margin:24px 0 14px;padding:18px 22px;border:1px solid var(--link);border-radius:var(--r);background:var(--s1);font:650 1.3rem/1.35 Saira,Inter,sans-serif;text-align:center}
 .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:18px 0 30px}
 .packs article{background:var(--s1);border:1px solid var(--line2);border-radius:14px;padding:18px 20px}
 .packs h3,.packs h4{font-size:1.2rem;margin:0 0 .4em}.packs p,.packs ul{margin:0}
