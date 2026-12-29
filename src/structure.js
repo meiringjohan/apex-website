@@ -31,6 +31,7 @@ const ADDON_MORE = {
   'championship-plus': [['races'], ['scrut-page', 'phone-scrut'], ['scrut-list'], ['exports']],
   endurance: [['enduro-length'], ['enduro-teams'], ['enduro-lanes'], ['enduro-control']],
   'endurance-plus': [['enduro-style'], ['enduro-stints'], ['enduro-pits'], ['enduro-plus-control'], ['phone-team-race', 'phone-team-ask', 'phone-team-rules'], ['enduro-requests'], ['enduro-penalties'], ['scrut-page', 'phone-scrut']],
+  'event-manager': [['tablet-prize'], ['phone-prize-brief', 'phone-prize-trophy'], ['prize-report', 'my-event-report']],
   'sector-timing': [['sectors-control'], ['sectors-board'], ['sectors-results'], ['track-rows'], ['phone-cam-split']],
 };
 const PHONE_SHOTS = {

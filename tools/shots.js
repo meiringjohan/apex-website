@@ -47,13 +47,14 @@ function database(dir) {
 }
 
 /** What somebody at the club would have typed, in the picture's language. */
+const PRIZE = ['tablet-prize', 'phone-prize-brief', 'phone-prize-trophy', 'prize-report', 'my-event-report'];
 const NAMES = {
-  en: { classEnduro: 'Class enduro', sixHours: 'Six hours', rows: ['Start and finish', 'Back straight', 'Esses'] },
-  es: { classEnduro: 'Resistencia por clases', sixHours: 'Seis horas', rows: ['Meta', 'Recta trasera', 'Eses'] },
-  it: { classEnduro: 'Endurance per classi', sixHours: 'Sei ore', rows: ['Traguardo', 'Rettilineo opposto', 'Esse'] },
-  fr: { classEnduro: 'Endurance par classes', sixHours: 'Six heures', rows: ['Arrivée', 'Ligne opposée', 'Esses'] },
-  de: { classEnduro: 'Klassen-Langstrecke', sixHours: 'Sechs Stunden', rows: ['Start und Ziel', 'Gegengerade', 'S-Kurven'] },
-  nl: { classEnduro: 'Klassen-endurance', sixHours: 'Zes uur', rows: ['Start en finish', 'Achterste rechte stuk', 'S-bochten'] },
+  en: { classEnduro: 'Class enduro', sixHours: 'Six hours', rows: ['Start and finish', 'Back straight', 'Esses'], nights: 'Wednesdays from 19:00' },
+  es: { classEnduro: 'Resistencia por clases', sixHours: 'Seis horas', rows: ['Meta', 'Recta trasera', 'Eses'], nights: 'Los miércoles desde las 19:00' },
+  it: { classEnduro: 'Endurance per classi', sixHours: 'Sei ore', rows: ['Traguardo', 'Rettilineo opposto', 'Esse'], nights: 'Il mercoledì dalle 19:00' },
+  fr: { classEnduro: 'Endurance par classes', sixHours: 'Six heures', rows: ['Arrivée', 'Ligne opposée', 'Esses'], nights: 'Le mercredi à partir de 19 h' },
+  de: { classEnduro: 'Klassen-Langstrecke', sixHours: 'Sechs Stunden', rows: ['Start und Ziel', 'Gegengerade', 'S-Kurven'], nights: 'Mittwochs ab 19 Uhr' },
+  nl: { classEnduro: 'Klassen-endurance', sixHours: 'Zes uur', rows: ['Start en finish', 'Achterste rechte stuk', 'S-bochten'], nights: 'Woensdag vanaf 19.00 uur' },
 };
 
 /** A plain drawing of a track, behind the see-through stream overlay (where a stream shows its camera). */
@@ -229,7 +230,7 @@ const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w
 
   // ------------------------------------------- three made-up clubs, each with its own colour, logo and picture
   const art = {};
-  if (want('brand', 'branding')) {
+  if (want('brand', 'branding', ...PRIZE)) {
     const page = await browser.newPage();
     for (const b of S.BRANDS) {
       art[b.id] = {};
@@ -493,6 +494,68 @@ const TRACK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w
     await both('phone-event-plan', 'guest', event(true));
     await api(`/users/${D.find((d) => d.club_id === D[0].club_id && d.id !== 1 && d.first_name !== 'Alex').id}`, 'PUT', { username: 'marshal', password: 'test1', roles: ['apex-marshal'] });
     await both('phone-marshal', 'marshal', url('/', 3000));
+  }
+
+  // ------------------------------------------------ the prize giving of an event of one of the made-up clubs
+  if (want(...PRIZE)) {
+    const end = async () => { for (const x of ['abort', 'exit']) await api(`/live/race/${x}`, 'POST', {}).catch(() => {}); };
+    await end();
+    await dress(S.BRANDS[1]);
+    const { id, steps } = await api('/race-setups', 'POST', { race_type: 'event' }), set = answer(id), today = new Date().toISOString().slice(0, 10);
+    await set('template', steps[0].options.find((o) => (o.title || o.name) === classic.name).id);
+    await set('date', { date: today, time: '09:00' });
+    await set('car_class', 3);
+    await set('marshalling', 2);
+    await api(`/race-setups/${id}/settings`, 'PUT', { heatSeconds: 90, holdResults: true });
+    await api(`/race-setups/${id}/confirm`, 'POST', {});
+    const e = (await api(`/events?from=${today}&to=${today}`)).pop();
+    // nobody is a Master, so the setup's Masters final stays empty: one race decides it
+    const field = [['Emma', 'LAD'], ['Liam', ''], ['Nadia', 'LAD'], ['Dylan', 'JNR'], ['Chantal', 'LAD'], ['Wayne', ''], ['Neil', 'VET'], ['Leigh', 'VET'], ['Thabo', 'JNR'], ['Andre', 'VET']].map(([n, code]) => ({ ...D.find((d) => d.first_name === n), code })).filter((d) => d.id);
+    for (const d of field) await api(`/events/${e.id}/event-drivers`, 'POST', { nickname: d.nickname, first_name: d.first_name, surname: d.surname, category_codes: d.code }).catch((x) => console.log(LANG, 'driver', x.message));
+    await api(`/events/${e.id}/vet`, 'POST', { allPresent: true, direction: 'cw' });
+    await api('/system', 'PUT', { simulator_speed: 10 });
+    const quiet = (p, body = {}) => api(`/live/race/${p}`, 'POST', body).catch(() => {});
+    await api('/club-details', 'PUT', { website: 'nightheron.example', raceNights: names.nights });
+    let raceId = null;
+    for (let n = 0; n < 4; n++) {
+      const r = (await api(`/events/${e.id}`)).races.find((x) => x.status === 'planned');
+      if (!r) break;
+      await api(`/events/${e.id}/races/${r.id}/start`, 'POST', {}).catch((x) => console.log(LANG, 'event race', x.message));
+      for (let i = 0; i < 1200; i++) {
+        const live = (await api('/live')).race;
+        if (!live || live.phase === 'final' || live.phase === 'results') { if (live) { raceId = live.id ?? live.raceId ?? raceId; await quiet('finalize'); await quiet('exit'); } break; }
+        if (live.phase === 'review') { await quiet('next'); await quiet('finalize'); }
+        if (live.phase === 'staging') await quiet('start', { shortMarshals: true, carsNotReady: true });
+        await sleep(300);
+      }
+    }
+    await api('/system', 'PUT', { simulator_speed: 1 });
+    const done = (await api(`/events/${e.id}`)).races.filter((r) => r.status === 'finished').pop();
+    console.log(LANG, 'prize giving', JSON.stringify(done && { id: done.id, race_id: done.race_id }), raceId);
+    const rid = done?.race_id || done?.raceId || raceId;
+    await api(`/races/${rid}/event-summary`, 'POST', {});
+    let c = null;
+    for (let i = 0; i < 120 && c?.state !== 'ready'; i++) { c = await api(`/races/${rid}/ceremony`); await sleep(500); }
+    const order = c.facts.divisions.flatMap((x) => x.order), key = c.facts.session.key;
+    const trophy = order.slice(0, -3).reverse().find((k) => c.facts.cards[k].prompts.length) || order[order.length - 3];
+    /** The page with everybody called up to `cur`. */
+    const on = (cur, big) => async (page) => {
+      if (big) await page.setViewportSize({ width: 430, height: 860 }); // a large phone: a long name needs it
+      await page.goto(`${BASE}/#/ceremony/${rid}`);
+      await page.evaluate(([k, t]) => localStorage.setItem(`apex.ceremony.${k}`, JSON.stringify(t)), [key, { cur, called: Object.fromEntries(order.slice(0, Math.max(0, order.indexOf(cur))).map((x) => [x, true])), facts: {} }]);
+      await page.reload();
+      await page.locator('.cer').waitFor();
+      await page.waitForTimeout(1200);
+    };
+    const show = (cur, sel, big = true) => async (page) => { await on(cur, big)(page); const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (wide > 0) console.log(LANG, sel, 'too wide by', wide); await page.locator(sel).first().evaluate((el) => { el.scrollIntoView({ block: 'start' }); window.scrollTo(0, window.scrollY - 70); }); await page.waitForTimeout(400); };
+    await both('tablet-prize', 'tablet', show(trophy, '.cer-grid', false));
+    await both('phone-prize-brief', 'phone', show(order[0], '.cer-brief'));
+    await both('phone-prize-trophy', 'phone', show(trophy, '.cer-inline'));
+    await pdf('prize-report', `/races/${rid}/ceremony.pdf`);
+    await api(`/races/${rid}/release-results`, 'POST', {}).catch(() => {});
+    const mine = (await api(`/races/${rid}/my-event`)), one = (mine.items || mine.list || mine).find?.((x) => x.key === trophy) || (mine.items || mine.list || [])[0];
+    if (one) await pdf('my-event-report', `/races/${rid}/my-event/${one.key}.pdf`); else console.log(LANG, 'my event', JSON.stringify(mine).slice(0, 300));
+    await dress(null);
   }
 
   // ------------------------------------------------ an Arduino Mega with three rows of sensors
