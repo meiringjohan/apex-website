@@ -224,7 +224,7 @@ module.exports = {
       ['Faut-il du nouveau matériel ?', 'Non, si vous avez une interface Trackmate ou un Arduino de Race Coordinator. APEX les corrige aussi. Le compte-tours APEX est un Arduino Uno ou Mega avec notre programme.'],
       ['Faut-il internet au circuit ?', 'Non. Un Raspberry Pi peut même créer son propre Wi-Fi pour les téléphones et les écrans.'],
       ['Un ordinateur occupé fausse-t-il les temps ?', 'Non. Le compte-tours chronomètre lui-même chaque tour, l’ordinateur ne fait que le recevoir. <a href="timing.html">Voir comment marche le chronométrage</a>.'],
-      ['Quelles langues parle-t-il ?', 'Anglais, espagnol, italien, français, allemand et néerlandais, sur les écrans, les téléphones et les rapports PDF, et la voix aussi. L’aide intégrée est pour l’instant en anglais, espagnol et italien.'],
+      ['Quelles langues parle-t-il ?', 'Anglais, espagnol, italien, français, allemand et néerlandais, sur les écrans, les téléphones et les rapports PDF, dans la voix et dans l’aide intégrée.'],
       ['Stream Overlay ou Broadcast Studio ?', 'Stream Overlay place une tour télé et un tableau des résultats sur votre caméra. Broadcast Studio ajoute vos propres habillages, le réalisateur, les sponsors, le contrôle d’OBS et la télécommande sur téléphone.'],
       ['Quand sera-t-il disponible ?', 'En février 2027. Laissez-nous votre e-mail et nous vous préviendrons.'],
     ],

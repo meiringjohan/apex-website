@@ -224,7 +224,7 @@ module.exports = {
       ['Brauche ich neue Hardware?', 'Nicht, wenn du ein Trackmate-Interface oder einen Arduino für Race Coordinator hast. APEX korrigiert auch diese. Der APEX-Rundenzähler ist ein Arduino Uno oder Mega mit unserem Programm.'],
       ['Brauche ich Internet an der Bahn?', 'Nein. Ein Raspberry Pi kann sogar sein eigenes WLAN für Handys und Bildschirme machen.'],
       ['Verfälscht ein beschäftigter Computer die Zeiten?', 'Nein. Der Rundenzähler misst jede Runde selbst, der Computer nimmt sie nur entgegen. <a href="timing.html">So funktioniert die Zeitmessung</a>.'],
-      ['Welche Sprachen spricht es?', 'Englisch, Spanisch, Italienisch, Französisch, Deutsch und Niederländisch, auf Bildschirmen, Handys und in PDF-Berichten, und auch die Stimme. Die eingebaute Hilfe gibt es vorerst auf Englisch, Spanisch und Italienisch.'],
+      ['Welche Sprachen spricht es?', 'Englisch, Spanisch, Italienisch, Französisch, Deutsch und Niederländisch, auf Bildschirmen, Handys und in PDF-Berichten, in der Stimme und in der eingebauten Hilfe.'],
       ['Stream Overlay oder Broadcast Studio?', 'Stream Overlay legt einen TV-Turm und eine Ergebnistafel über deine Kamera. Broadcast Studio bringt eigene Grafiken, die Regie, Sponsoren, OBS-Steuerung und die Handy-Fernbedienung dazu.'],
       ['Wann kann ich es haben?', 'Im Februar 2027. Lass uns deine E-Mail da, dann melden wir uns.'],
     ],

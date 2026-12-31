@@ -225,7 +225,7 @@ module.exports = {
       ['Do I need new hardware?', 'Not if you have a Trackmate interface or a Race Coordinator Arduino. APEX corrects them too. The APEX lap counter is an Arduino Uno or Mega with our program on it.'],
       ['Do I need internet at the track?', 'No. A Raspberry Pi can even make its own Wi-Fi for the phones and screens.'],
       ['Does a busy computer spoil the times?', 'No. The lap counter times every lap itself, and the computer only receives them. <a href="timing.html">See how the timing works</a>.'],
-      ['Which languages does it speak?', 'English, Spanish, Italian, French, German and Dutch, on screens, phones and PDF reports, and the voice too. The built-in help is in English, Spanish and Italian for now.'],
+      ['Which languages does it speak?', 'English, Spanish, Italian, French, German and Dutch, on screens, phones and PDF reports, in the voice and in the built-in help.'],
       ['Stream Overlay or Broadcast Studio?', 'Stream Overlay puts a TV tower and a results board over your camera. Broadcast Studio adds your own overlays, the director, sponsors, OBS control and the phone remote.'],
       ['When can I get it?', 'February 2027. Leave your email and we’ll tell you.'],
     ],

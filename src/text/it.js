@@ -224,7 +224,7 @@ module.exports = {
       ['Mi serve hardware nuovo?', 'No, se hai un’interfaccia Trackmate o un Arduino di Race Coordinator. APEX corregge anche quelli. Il contagiri APEX è un Arduino Uno o Mega con il nostro programma.'],
       ['Mi serve internet in pista?', 'No. Un Raspberry Pi può anche creare il suo Wi-Fi per telefoni e schermi.'],
       ['Un computer occupato rovina i tempi?', 'No. Il contagiri misura ogni giro da solo, e il computer lo riceve soltanto. <a href="timing.html">Guarda come funziona il cronometraggio</a>.'],
-      ['Quali lingue parla?', 'Inglese, spagnolo, italiano, francese, tedesco e olandese, su schermate, telefoni e rapporti PDF, e anche la voce. L’aiuto integrato per ora è in inglese, spagnolo e italiano.'],
+      ['Quali lingue parla?', 'Inglese, spagnolo, italiano, francese, tedesco e olandese, su schermate, telefoni e rapporti PDF, nella voce e nell’aiuto integrato.'],
       ['Stream Overlay o Broadcast Studio?', 'Stream Overlay mette una torre TV e un tabellone dei risultati sopra la telecamera. Broadcast Studio aggiunge le tue grafiche, la regia, gli sponsor, il controllo di OBS e il telecomando sul telefono.'],
       ['Quando potrò averlo?', 'A febbraio 2027. Lasciaci la tua email e ti avvisiamo.'],
     ],
