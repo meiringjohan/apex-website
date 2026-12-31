@@ -224,7 +224,7 @@ module.exports = {
       ['Heb ik nieuwe hardware nodig?', 'Niet als je een Trackmate-interface of een Arduino voor Race Coordinator hebt. APEX corrigeert die ook. De APEX-rondeteller is een Arduino Uno of Mega met ons programma erop.'],
       ['Heb ik internet nodig bij de baan?', 'Nee. Een Raspberry Pi kan zelfs zijn eigen wifi maken voor de telefoons en schermen.'],
       ['Bederft een drukke computer de tijden?', 'Nee. De rondeteller klokt elke ronde zelf, de computer ontvangt ze alleen. <a href="timing.html">Zo werkt de tijdmeting</a>.'],
-      ['Welke talen spreekt het?', 'Engels, Spaans, Italiaans, Frans, Duits en Nederlands, op schermen, telefoons en in pdf-rapporten, en ook de stem. De ingebouwde hulp is voorlopig in het Engels, Spaans en Italiaans.'],
+      ['Welke talen spreekt het?', 'Engels, Spaans, Italiaans, Frans, Duits en Nederlands, op schermen, telefoons en in pdf-rapporten, in de stem en in de ingebouwde hulp.'],
       ['Stream Overlay of Broadcast Studio?', 'Stream Overlay zet een tv-toren en een uitslagenbord over je camera. Broadcast Studio voegt je eigen graphics, de regie, sponsors, OBS-bediening en de afstandsbediening op je telefoon toe.'],
       ['Wanneer kan ik het krijgen?', 'In februari 2027. Laat je e-mail achter en we laten het je weten.'],
     ],

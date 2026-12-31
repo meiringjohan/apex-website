@@ -224,7 +224,7 @@ module.exports = {
       ['¿Necesito hardware nuevo?', 'No, si tienes una interfaz Trackmate o un Arduino de Race Coordinator. APEX también los corrige. El cuentavueltas APEX es un Arduino Uno o Mega con nuestro programa.'],
       ['¿Necesito internet en la pista?', 'No. Una Raspberry Pi puede incluso crear su propia wifi para los móviles y las pantallas.'],
       ['¿Un ordenador ocupado estropea los tiempos?', 'No. El cuentavueltas mide cada vuelta él mismo, y el ordenador solo la recibe. <a href="timing.html">Mira cómo funciona el cronometraje</a>.'],
-      ['¿Qué idiomas habla?', 'Inglés, español, italiano, francés, alemán y neerlandés, en pantallas, móviles e informes PDF, y también la voz. La ayuda integrada está por ahora en inglés, español e italiano.'],
+      ['¿Qué idiomas habla?', 'Inglés, español, italiano, francés, alemán y neerlandés, en pantallas, móviles e informes PDF, en la voz y en la ayuda integrada.'],
       ['¿Stream Overlay o Broadcast Studio?', 'Stream Overlay pone una torre de TV y un tablero de resultados sobre tu cámara. Broadcast Studio añade tus propios gráficos, el realizador, los patrocinadores, el control de OBS y el mando en el móvil.'],
       ['¿Cuándo podré tenerlo?', 'En febrero de 2027. Déjanos tu correo y te avisamos.'],
     ],
